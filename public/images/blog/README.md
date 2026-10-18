@@ -11,5 +11,8 @@ These assets are **original illustrations authored for MixTally**. The first fou
 | 10x10-concrete-volume-formula.webp | 1200x900 | Original vector illustration authored for MixTally (glyphs set in the system fonts Arial / Consolas) | MixTally | Original work, all rights reserved by the project |
 | ready-mix-vs-bagged-concrete.webp | 1200x900 | Original vector illustration authored for MixTally | MixTally | Original work, all rights reserved by the project |
 | how-much-paint-room.webp | 1536x1024 | Original article hero illustration authored for MixTally (article title, room scene and worked-example figures rendered into the artwork) | MixTally | Original work, all rights reserved by the project |
+| es-losa-3x3-m-hero.webp | 1200x630 | Placeholder hero image for Spanish 3x3 slab article | MixTally | Original work, all rights reserved by the project |
+| es-losa-3x3-m-calculo.webp | 1200x900 | Placeholder formula/steps diagram for Spanish 3x3 slab article | MixTally | Original work, all rights reserved by the project |
+| es-losa-3x3-m-premezclado-vs-sacos.webp | 1200x900 | Placeholder ready-mix vs bagged concrete illustration for Spanish 3x3 slab article | MixTally | Original work, all rights reserved by the project |
 
 No attribution to third parties is required because no third-party work is included. If any file is ever replaced with a sourced photograph, record the upstream URL, author and license in this table — the blog test asserts that every image referenced by the article registry is named here.

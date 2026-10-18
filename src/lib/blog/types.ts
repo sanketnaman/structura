@@ -127,6 +127,13 @@ export type ArticleBlock =
   | ArticleFaqBlock;
 
 export interface ArticleDefinition {
+  /** Primary authoring language of this article definition. Defaults to 'en' when omitted. */
+  lang: LocaleCode;
+  /**
+   * Optional group identifier connecting equivalent translations of the same
+   * article across different slugs/languages.
+   */
+  translationGroup?: string;
   /** URL segment under `/blog/`. ASCII, lowercase, hyphen-separated. */
   slug: string;
   category: ArticleCategory;
@@ -151,6 +158,8 @@ export interface ArticleDefinition {
   relatedArticleSlugs: string[];
   /** Rendered first on the listing page. */
   featured?: boolean;
+  /** When true and the article has an FAQ block, emits an FAQPage schema. */
+  includeFaqSchema?: boolean;
   /**
    * Complete translated content per non-English locale. Metadata that does
    * not vary by language (slug, category, dates, images, related references)

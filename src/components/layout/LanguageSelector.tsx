@@ -4,6 +4,14 @@ import { Check, ChevronDown, Globe } from 'lucide-react';
 import { useLocale } from '../../lib/i18n/context';
 import type { LocaleCode } from '../../lib/i18n/config';
 import { localizeHref, parseLocalePath } from '../../lib/i18n/routing';
+import {
+  articleBasePath,
+  articleSlugFromBasePath,
+  ARTICLE_REGISTRY,
+  getArticleBySlug,
+  hasArticleTranslation,
+  isArticleBasePath,
+} from '../../lib/blog/registry';
 
 interface LanguageSelectorProps {
   /**
@@ -56,11 +64,36 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   // Equivalent destination for every locale on the current page: swap only
   // the locale prefix of the current base path, keeping the query string
   // (e.g. ?unit=metric) and hash fragment intact. English stays unprefixed.
+  // When switching away from a single-language blog article that does not exist
+  // in the target locale, route to that locale's blog listing instead of a 404.
   const { basePath } = parseLocalePath(location.pathname);
   const hrefSuffix = `${location.search}${location.hash}`;
   const currentHref = `${location.pathname}${hrefSuffix}`;
+
+  const articleSlug = isArticleBasePath(basePath) ? articleSlugFromBasePath(basePath) : null;
+  const currentArticle = articleSlug ? getArticleBySlug(articleSlug) : undefined;
+
   const hrefs = locales.reduce((acc, item) => {
-    acc[item.code] = localizeHref(`${basePath}${hrefSuffix}`, item.code);
+    if (currentArticle) {
+      if (hasArticleTranslation(currentArticle, item.code)) {
+        acc[item.code] = localizeHref(`${basePath}${hrefSuffix}`, item.code);
+      } else if (currentArticle.translationGroup) {
+        const peer = ARTICLE_REGISTRY.find(
+          (a) =>
+            a.translationGroup === currentArticle.translationGroup &&
+            hasArticleTranslation(a, item.code),
+        );
+        if (peer) {
+          acc[item.code] = localizeHref(`${articleBasePath(peer.slug)}${hrefSuffix}`, item.code);
+        } else {
+          acc[item.code] = localizeHref('/blog', item.code);
+        }
+      } else {
+        acc[item.code] = localizeHref('/blog', item.code);
+      }
+    } else {
+      acc[item.code] = localizeHref(`${basePath}${hrefSuffix}`, item.code);
+    }
     return acc;
   }, {} as Record<LocaleCode, string>);
 

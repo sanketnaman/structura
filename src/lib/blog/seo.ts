@@ -5,6 +5,7 @@ import {
   articleBasePath,
   articleSlugFromBasePath,
   getArticleBySlug,
+  hasArticleTranslation,
   resolveArticleForLocale,
 } from './registry';
 import type { ArticleDefinition } from './types';
@@ -47,7 +48,7 @@ export function resolveArticleRouteSEO(
   if (!slug) return null;
 
   const english = getArticleBySlug(slug);
-  if (!english) return null;
+  if (!english || !hasArticleTranslation(english, locale)) return null;
 
   const article = resolveArticleForLocale(english, locale);
 

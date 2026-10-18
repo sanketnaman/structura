@@ -3,7 +3,14 @@ import { translate } from '../i18n/translate';
 import { localizePath } from '../i18n/routing';
 import { absoluteSiteUrl } from '../seo';
 import { siteConfig } from '../config/site';
-import { articleBasePath, articleSlugFromBasePath, getArticleBySlug, resolveArticleForLocale } from './registry';
+import {
+  articleBasePath,
+  articleSlugFromBasePath,
+  getArticleBySlug,
+  hasArticleTranslation,
+  resolveArticleForLocale,
+} from './registry';
+import type { ArticleFaqBlock } from './types';
 
 /**
  * JSON-LD builders for blog routes.
@@ -49,10 +56,10 @@ export function buildArticleSchemas(
   const slug = articleSlugFromBasePath(basePath);
   if (!slug) return [];
 
-  const english = getArticleBySlug(slug);
-  if (!english) return [];
+  const rawArticle = getArticleBySlug(slug);
+  if (!rawArticle || !hasArticleTranslation(rawArticle, locale)) return [];
 
-  const article = resolveArticleForLocale(english, locale);
+  const article = resolveArticleForLocale(rawArticle, locale);
 
   const canonicalUrl = absoluteSiteUrl(localizePath(locale, articleBasePath(article.slug)));
   const dateModified = article.updatedAt ?? article.publishedAt;
@@ -98,5 +105,27 @@ export function buildArticleSchemas(
     ],
   };
 
-  return [articleSchema, breadcrumbSchema];
+  const schemas: Record<string, unknown>[] = [articleSchema, breadcrumbSchema];
+
+  if (article.includeFaqSchema) {
+    const faqBlock = article.blocks.find(
+      (block): block is ArticleFaqBlock => block.type === 'faq',
+    );
+    if (faqBlock && faqBlock.items.length > 0) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqBlock.items.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      });
+    }
+  }
+
+  return schemas;
 }

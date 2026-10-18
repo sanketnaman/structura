@@ -1145,6 +1145,8 @@ const concreteVolumeDe: ArticleTranslation = {
 };
 
 const concreteVolumeArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'concrete-slab-volume',
   slug: 'how-to-calculate-concrete-volume-for-a-slab',
   category: 'concrete',
   title: 'How to Calculate Concrete Volume for a Slab',
@@ -2635,6 +2637,8 @@ const tenByTenSlabDe: ArticleTranslation = {
 };
 
 const tenByTenSlabArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'concrete-10x10-slab',
   slug: 'how-much-concrete-do-i-need-for-a-10x10-slab',
   category: 'concrete',
   title: 'How Much Concrete Do I Need for a 10x10 Slab?',
@@ -4414,6 +4418,8 @@ const paintRoomDe: ArticleTranslation = {
 };
 
 const paintRoomArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'paint-room-quantity',
   slug: 'how-much-paint-do-i-need-for-a-room',
   category: 'paint',
   title: 'How Much Paint Do I Need for a Room? Formula & Examples',
@@ -4826,22 +4832,24 @@ export function getArticleBySlug(slug: string): ArticleDefinition | undefined {
   return ARTICLE_REGISTRY.find((article) => article.slug === slug);
 }
 
-/** True when `article` is translated into `locale` (English always is). */
+/** True when `article` is available in `locale`. */
 export function hasArticleTranslation(
   article: ArticleDefinition,
   locale: LocaleCode,
 ): boolean {
-  return locale === DEFAULT_LOCALE || article.localized?.[locale as ArticleLocale] !== undefined;
+  if (article.lang === locale) return true;
+  return article.localized?.[locale as ArticleLocale] !== undefined;
 }
 
 /**
- * True when `article` is translated into every non-English locale, i.e. when
+ * True when `article` is available in every non-English locale, i.e. when
  * its five URLs can form a complete reciprocal hreflang cluster. A partial
  * translation set publishes localized URLs without advertising them, rather
  * than pointing hreflang at an alternation that does not exist.
  */
 export function hasFullArticleTranslationSet(article: ArticleDefinition): boolean {
-  return ARTICLE_LOCALES.every((code) => article.localized?.[code] !== undefined);
+  const allLocales: LocaleCode[] = ['en', ...ARTICLE_LOCALES];
+  return allLocales.every((code) => hasArticleTranslation(article, code));
 }
 
 /**
@@ -4854,14 +4862,14 @@ export function hasFullArticleTranslationSet(article: ArticleDefinition): boolea
  * reading time — while every language-invariant field (slug, category, dates,
  * image assets, related references) is inherited from the English definition.
  *
- * Falls back to the English article when a translation is missing, so a
- * partial registry can never render an empty page.
+ * When an article was authored directly in `locale` (e.g. `article.lang === locale`),
+ * it is returned directly as its primary copy.
  */
 export function resolveArticleForLocale(
   article: ArticleDefinition,
   locale: LocaleCode = DEFAULT_LOCALE,
 ): ArticleDefinition {
-  if (locale === DEFAULT_LOCALE) return article;
+  if (locale === article.lang) return article;
 
   const translation = article.localized?.[locale as ArticleLocale];
   if (!translation) return article;
@@ -4880,39 +4888,43 @@ export function resolveArticleForLocale(
   };
 }
 
-/** Every published article rendered in `locale` (English by default). */
+/** Every published article available in `locale` rendered in that language. */
 export function getArticles(locale: LocaleCode = DEFAULT_LOCALE): readonly ArticleDefinition[] {
-  return ARTICLE_REGISTRY.map((article) => resolveArticleForLocale(article, locale));
+  return ARTICLE_REGISTRY
+    .filter((article) => hasArticleTranslation(article, locale))
+    .map((article) => resolveArticleForLocale(article, locale));
 }
 
-/** The featured article rendered in `locale`, falling back to the first entry. */
+/** The featured article rendered in `locale`, falling back to the first available entry. */
 export function getFeaturedArticle(
   locale: LocaleCode = DEFAULT_LOCALE,
 ): ArticleDefinition | undefined {
-  const featured = ARTICLE_REGISTRY.find((article) => article.featured) ?? ARTICLE_REGISTRY[0];
+  const available = ARTICLE_REGISTRY.filter((article) => hasArticleTranslation(article, locale));
+  const featured = available.find((article) => article.featured) ?? available[0];
   return featured ? resolveArticleForLocale(featured, locale) : undefined;
 }
 
-/** Articles in `category` rendered in `locale`; an unknown category lists all. */
+/** Articles in `category` available in `locale`; an unknown category lists all available. */
 export function getArticlesByCategory(
   category: string | null,
   locale: LocaleCode = DEFAULT_LOCALE,
 ): ArticleDefinition[] {
+  const available = ARTICLE_REGISTRY.filter((article) => hasArticleTranslation(article, locale));
   const matches =
     !category || !isArticleCategory(category)
-      ? ARTICLE_REGISTRY
-      : ARTICLE_REGISTRY.filter((article) => article.category === category);
+      ? available
+      : available.filter((article) => article.category === category);
   return matches.map((article) => resolveArticleForLocale(article, locale));
 }
 
-/** Related articles for `article`, rendered in `locale`. */
+/** Related articles for `article`, available and rendered in `locale`. */
 export function getRelatedArticles(
   article: ArticleDefinition,
   locale: LocaleCode = DEFAULT_LOCALE,
 ): ArticleDefinition[] {
   return article.relatedArticleSlugs
     .map((slug) => getArticleBySlug(slug))
-    .filter((related): related is ArticleDefinition => Boolean(related))
+    .filter((related): related is ArticleDefinition => Boolean(related) && hasArticleTranslation(related, locale))
     .map((related) => resolveArticleForLocale(related, locale));
 }
 
@@ -4929,17 +4941,18 @@ export function localizedArticleRoutePatterns(): { path: string; locale: LocaleC
 }
 
 /**
- * Localized article URLs: `/es/blog/<slug>`, `/pt/blog/<slug>`, … Every one
- * of them renders the translated article, self-canonicalizes, advertises the
- * full reciprocal hreflang cluster and is published in the sitemap.
- *
- * Kept as an explicit list so the prerenderer can deduplicate them against
- * the sitemap paths and tests can enumerate the localized article set.
+ * Localized article URLs for locales where each article actually exists:
+ * `/es/blog/<slug>`, `/pt/blog/<slug>`, … Every one of them renders the
+ * translated article, self-canonicalizes, advertises the appropriate hreflang
+ * cluster and is published in the sitemap.
  */
 export function localizedArticleMirrorPaths(): string[] {
-  return ARTICLE_BASE_PATHS.flatMap((basePath) =>
-    LOCALIZED_PREFIX_CODES.map((locale) => localizePath(locale, basePath)),
-  );
+  return ARTICLE_REGISTRY.flatMap((article) => {
+    const basePath = articleBasePath(article.slug);
+    return LOCALIZED_PREFIX_CODES
+      .filter((locale) => hasArticleTranslation(article, locale))
+      .map((locale) => localizePath(locale, basePath));
+  });
 }
 
 function isValidIsoDate(value: string): boolean {
@@ -5094,17 +5107,19 @@ export function collectArticleRegistryErrors(): string[] {
       }
     }
 
-    const englishH2Ids = headingIdsOf(article.blocks);
+    const primaryH2Ids = headingIdsOf(article.blocks);
 
-    // Every non-English locale is mandatory: a partial translation set would
-    // publish an incomplete hreflang cluster, which search engines treat as a
-    // defect rather than as a partial language version.
+    // For English-authored articles, every non-English locale is mandatory to
+    // form a complete reciprocal hreflang cluster. Single-language articles
+    // validate translations only when present.
     for (const locale of ARTICLE_LOCALES) {
       const scope = ` [${locale}]`;
       const translation = article.localized?.[locale];
 
       if (!translation) {
-        errors.push(`article "${article.slug}"${scope}: missing translation`);
+        if (article.lang === 'en') {
+          errors.push(`article "${article.slug}"${scope}: missing translation`);
+        }
         continue;
       }
       if (!translation.title.trim()) {
@@ -5129,9 +5144,9 @@ export function collectArticleRegistryErrors(): string[] {
       }
 
       const translatedH2Ids = headingIdsOf(translation.blocks);
-      if (translatedH2Ids.join(' ') !== englishH2Ids.join(' ')) {
+      if (translatedH2Ids.join(' ') !== primaryH2Ids.join(' ')) {
         errors.push(
-          `article "${article.slug}"${scope}: H2 section ids [${translatedH2Ids.join(', ')}] do not match the English structure [${englishH2Ids.join(', ')}]`,
+          `article "${article.slug}"${scope}: H2 section ids [${translatedH2Ids.join(', ')}] do not match the primary structure [${primaryH2Ids.join(', ')}]`,
         );
       }
 

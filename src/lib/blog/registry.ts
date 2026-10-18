@@ -104,6 +104,30 @@ const PAINT_ROLLER_FIGURE = {
   height: 600,
 } as const;
 
+// TODO(replace placeholder image)
+const LOSA_3X3_HERO_IMAGE = {
+  src: '/images/blog/es-losa-3x3-m-hero.webp',
+  alt: 'Ilustración isométrica de una losa cuadrada de concreto de 3 por 3 metros con cotas de dimensiones',
+  width: 1200,
+  height: 630,
+} as const;
+
+// TODO(replace placeholder image)
+const LOSA_3X3_CALCULO_FIGURE = {
+  src: '/images/blog/es-losa-3x3-m-calculo.webp',
+  alt: 'Diagrama de los pasos para calcular el volumen de una losa multiplicando largo, ancho y espesor en metros',
+  width: 1200,
+  height: 900,
+} as const;
+
+// TODO(replace placeholder image)
+const LOSA_3X3_PREMEZCLADO_VS_SACOS_FIGURE = {
+  src: '/images/blog/es-losa-3x3-m-premezclado-vs-sacos.webp',
+  alt: 'Comparación visual de entrega entre camión de concreto premezclado y sacos de mezcla seca en obra',
+  width: 1200,
+  height: 900,
+} as const;
+
 const concreteVolumeEs: ArticleTranslation = {
   imageAlt: 'Losa de concreto recién vaciada que se nivela en una obra de construcción preparada',
   ogImageAlt: 'Losa de concreto recién vaciada que se nivela en una obra de construcción preparada',
@@ -4799,11 +4823,306 @@ const paintRoomArticle: ArticleDefinition = {
   },
 };
 
+// TODO(needs native review)
+const losa3x3Article: ArticleDefinition = {
+  lang: 'es',
+  slug: 'cuanto-concreto-necesito-para-una-losa-de-3x3-m',
+  category: 'concrete',
+  title: '¿Cuánto concreto necesito para una losa de 3x3 m?',
+  description:
+    'Una losa de 3x3 m a 10 cm necesita 0,90 m³ de concreto (0,99 m³ con 10 % de merma). Tabla por espesor, sacos, premezclado y cuánto pedir de más.',
+  excerpt:
+    'Una losa de 3x3 m a 10 cm necesita 0,90 m³ de concreto (0,99 m³ con 10 % de merma). Tabla por espesor, sacos, premezclado y cómo calcular el volumen paso a paso.',
+  publishedAt: '2026-10-18',
+  updatedAt: '2026-10-18',
+  readingTimeMinutes: 7,
+  image: LOSA_3X3_HERO_IMAGE,
+  ogImage: LOSA_3X3_HERO_IMAGE,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['concrete-slab-calculator'],
+  relatedArticleSlugs: [
+    'how-to-calculate-concrete-volume-for-a-slab',
+    'how-much-concrete-do-i-need-for-a-10x10-slab',
+  ],
+  blocks: [
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Respuesta rápida',
+      body: 'Una losa de 3 m × 3 m con 10 cm de espesor ocupa 9 m² y necesita 0,90 m³ de concreto. Con 10 % de merma, pide 0,99 m³ (casi 1 m³). Si la haces de 8, 12 o 15 cm, mira la tabla de más abajo.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Antes de llamar al proveedor o de comprar sacos necesitas un número claro: cuántos metros cúbicos de concreto pedir. Si pides de menos, te quedas a media colada y aparece una junta fría; si pides de más, pagas material que se va a la basura. Aquí lo calculas paso a paso con una losa de 3x3 m, ves cómo cambia según el espesor y cuántos sacos serían si lo preparas tú.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'como-calcular',
+      text: 'Cómo calcular el concreto de una losa',
+    },
+    {
+      type: 'paragraph',
+      text: 'El volumen de una losa rectangular es un producto de tres medidas, todas en metros:',
+    },
+    {
+      type: 'formula',
+      expression: 'Volumen (m³) = largo (m) × ancho (m) × espesor (m)',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Mide el largo y el ancho de la losa por la cara que va a quedar terminada: 3 m y 3 m. Comprueba que las esquinas están a escuadra comparando las dos diagonales; si miden lo mismo, el rectángulo es correcto.',
+        'Convierte el espesor a metros. 10 cm = 0,10 m.',
+        'Multiplica: 3 × 3 × 0,10 = 0,90 m³.',
+        'Agrega la merma (más abajo explicamos por qué): 0,90 × 1,10 = 0,99 m³.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'El error más común',
+      body: 'Poner el espesor en centímetros sin convertirlo. Si multiplicas 3 × 3 × 10 obtienes 90, que es cien veces más de lo que necesitas. Convierte siempre antes de multiplicar.',
+    },
+    {
+      type: 'figure',
+      src: LOSA_3X3_CALCULO_FIGURE.src,
+      alt: LOSA_3X3_CALCULO_FIGURE.alt,
+      caption: 'Cálculo paso a paso del volumen de una losa multiplicando largo, ancho y espesor en metros',
+      width: LOSA_3X3_CALCULO_FIGURE.width,
+      height: LOSA_3X3_CALCULO_FIGURE.height,
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'tabla-espesor',
+      text: 'Tabla: losa de 3x3 m según el espesor',
+    },
+    {
+      type: 'table',
+      headers: ['Espesor', 'Volumen base (m³)', 'Con 5 % de merma (m³)', 'Con 10 % de merma (m³)'],
+      rows: [
+        ['8 cm', '0,72', '0,76', '0,79'],
+        ['10 cm', '0,90', '0,95', '0,99'],
+        ['12 cm', '1,08', '1,13', '1,19'],
+        ['15 cm', '1,35', '1,42', '1,49'],
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Fíjate en la proporción: pasar de 10 a 15 cm no suma 5 cm «de más», suma el 50 % de concreto. El espesor es la medida que más pesa en la cantidad final, así que toma el dato del proyecto o de tu maestro de obra y no de una costumbre.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'que-espesor-elegir',
+      text: '¿Qué espesor elegir?',
+    },
+    {
+      type: 'paragraph',
+      text: 'Como referencia general (siempre manda lo que diga el proyecto o un ingeniero):',
+    },
+    {
+      type: 'list',
+      items: [
+        '8 a 10 cm: andadores, banquetas y patios de tránsito peatonal.',
+        '10 a 12 cm: cocheras de autos ligeros.',
+        '15 cm o más, normalmente con armado: tránsito de vehículos pesados o cargas concentradas.',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'La calculadora entrega cantidades de material; no verifica si una losa es suficiente para su uso. Para cargas importantes consulta a un ingeniero civil o estructural.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'otros-tamanos',
+      text: '¿Y si tu losa no mide 3x3 m?',
+    },
+    {
+      type: 'paragraph',
+      text: 'Misma fórmula. Estos son otros tamaños frecuentes con 10 cm de espesor:',
+    },
+    {
+      type: 'table',
+      headers: ['Medidas', 'Área', 'Volumen base (m³)', 'Con 10 % de merma (m³)'],
+      rows: [
+        ['3 × 3 m', '9 m²', '0,90', '0,99'],
+        ['3 × 4 m', '12 m²', '1,20', '1,32'],
+        ['3 × 5 m', '15 m²', '1,50', '1,65'],
+        ['4 × 4 m', '16 m²', '1,60', '1,76'],
+        ['4 × 5 m', '20 m²', '2,00', '2,20'],
+        ['5 × 5 m', '25 m²', '2,50', '2,75'],
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'cuantos-sacos-necesitas',
+      text: 'Cuántos sacos necesitas si preparas el concreto tú',
+    },
+    {
+      type: 'paragraph',
+      text: 'Con la mezcla seca en sacos, la cantidad depende de cuánto concreto rinde cada saco. Con el rendimiento que usa nuestra calculadora (un saco de 80 lb, unos 36,3 kg, rinde alrededor de 0,017 m³), esta losa necesita:',
+    },
+    {
+      type: 'table',
+      headers: ['Tipo de saco', 'Losa base (0,90 m³)', 'Con 10 % de merma (0,99 m³)'],
+      rows: [
+        ['80 lb (36,3 kg)', '53 sacos', '59 sacos'],
+        ['25 kg (aprox.)', '77 sacos', '85 sacos'],
+        ['40 kg (aprox.)', '49 sacos', '53 sacos'],
+        ['50 kg (aprox.)', '39 sacos', '43 sacos'],
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Los sacos de 25, 40 y 50 kg están calculados por peso con ese mismo rendimiento; es una aproximación. Usa siempre el rendimiento impreso en la etiqueta del saco que vayas a comprar, porque cambia según la marca y el tipo de mezcla. Y redondea siempre hacia arriba: no existe medio saco.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Un dato práctico que no se ve en la fórmula: 0,99 m³ de mezcla seca son unas **2,1 toneladas de sacos** que hay que acarrear, abrir, mezclar y colocar antes de que el concreto empiece a fraguar. Con una losa de este tamaño, eso es mucho trabajo para una sola persona.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'premezclado-o-sacos',
+      text: 'Premezclado o sacos: cuál conviene',
+    },
+    {
+      type: 'figure',
+      src: LOSA_3X3_PREMEZCLADO_VS_SACOS_FIGURE.src,
+      alt: LOSA_3X3_PREMEZCLADO_VS_SACOS_FIGURE.alt,
+      caption: 'Comparación entre entrega en camión premezclado y sacos de mezcla seca en obra',
+      width: LOSA_3X3_PREMEZCLADO_VS_SACOS_FIGURE.width,
+      height: LOSA_3X3_PREMEZCLADO_VS_SACOS_FIGURE.height,
+    },
+    {
+      type: 'table',
+      headers: ['Criterio', 'Concreto premezclado', 'Sacos de mezcla seca'],
+      rows: [
+        ['Unidad de pedido', 'Metros cúbicos (m³)', 'Cantidad de sacos'],
+        [
+          'Cantidad pequeña',
+          'Muchos proveedores piden un mínimo o cobran recargo por carga pequeña; confirma cómo funciona en tu zona',
+          'Compras exactamente lo que necesitas',
+        ],
+        ['Mano de obra', 'Llega listo y se descarga', 'Hay que mezclar y acarrear todo en obra'],
+        [
+          'Tiempo',
+          'Hay que colar de una vez',
+          'Puedes avanzar por tramos, pero con cuidado en las juntas',
+        ],
+        ['Sobrantes', 'Se pierde lo que sobre', 'Los sacos cerrados se guardan secos'],
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Ambas rutas usan la misma cantidad de concreto: la losa necesita 0,99 m³ sin importar cómo lo compres. Cambia el costo, el esfuerzo y la logística. Si preparas el concreto en obra con cemento, arena y grava, la dosificación depende de la resistencia que pida tu proyecto: consúltala con tu ingeniero o proveedor.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'cuanto-pedir-de-mas',
+      text: 'Cuánto pedir de más (y por qué)',
+    },
+    {
+      type: 'paragraph',
+      text: 'El volumen de la fórmula es el de una caja perfecta. Una losa real consume algo más por varias razones:',
+    },
+    {
+      type: 'list',
+      items: [
+        'El terreno compactado no queda perfectamente plano y algunas zonas quedan más hondas.',
+        'La cimbra (los moldes laterales) se abre un poco por la presión del concreto fresco.',
+        'Hay pérdidas al descargar, mover el material y al quedar restos en la revolvedora.',
+        'El acabado y el nivelado con regla también consumen volumen.',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Como guía: **5 %** si el terreno quedó muy bien nivelado y la cimbra es rígida, **10 %** como valor estándar y **15 % o más** si el terreno es irregular. Pedir justo es lo que más riesgo tiene: quedarte corto a mitad de la colada obliga a hacer una segunda entrega y deja una junta fría, un punto débil donde el concreto nuevo se une a concreto que ya empezó a endurecer.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'errores-comunes',
+      text: 'Errores comunes al calcular',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'No convertir centímetros a metros (el error de «cien veces más»).',
+        'Redondear antes de tiempo. Guarda todos los decimales y redondea solo el resultado final. Si usas 0,9 y luego «casi 1» para sacar los sacos, el error se acumula.',
+        'Usar un espesor «de costumbre». Un patio, una cochera y la base de un cobertizo pueden medir 3x3 m y necesitar cantidades muy distintas.',
+        'Calcular los sacos desde los m³ ya redondeados. Cuenta los sacos desde el volumen exacto y redondea hacia arriba al final.',
+        'Olvidar la merma o aplicarla dos veces.',
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'preguntas-frecuentes',
+      text: 'Preguntas frecuentes',
+    },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuántos m³ de concreto necesito para una losa de 3x3 m?',
+          answer:
+            'Con 10 cm de espesor, 0,90 m³. Con 10 % de merma, pide 0,99 m³. Con 12 cm son 1,08 m³ (1,19 m³ con 10 %), y con 15 cm, 1,35 m³ (1,49 m³ con 10 %).',
+        },
+        {
+          question: '¿Cuántos sacos de concreto necesito para una losa de 3x3 m?',
+          answer:
+            'Para 0,99 m³ (10 cm con 10 % de merma): 59 sacos de 80 lb (36,3 kg), o alrededor de 85, 53 o 43 sacos de 25, 40 o 50 kg. Comprueba el rendimiento de tu saco en la etiqueta.',
+        },
+        {
+          question: '¿Qué espesor debe tener una losa de 3x3 m?',
+          answer:
+            'Depende del uso. Para tránsito peatonal suelen bastar 8 a 10 cm; para un auto ligero, 10 a 12 cm. Para cargas pesadas, el espesor y el armado los define un proyecto.',
+        },
+        {
+          question: '¿Cuánto pesa un metro cúbico de concreto?',
+          answer:
+            'Aproximadamente 2400 kg cuando está fresco. Una losa de 0,99 m³ pesa unas 2,4 toneladas.',
+        },
+        {
+          question: '¿Cuánto me va a costar el concreto de la losa?',
+          answer:
+            'Multiplica los m³ que pidas (0,99 en este caso) por el precio por m³ de tu proveedor, y suma flete, bomba o recargos por carga pequeña si los hay. En la calculadora puedes activar la estimación de costo e ingresar la cotización de tu proveedor.',
+        },
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'calcula-tus-propias-medidas',
+      text: 'Calcula tus propias medidas',
+    },
+    {
+      type: 'paragraph',
+      text: 'Si tu losa tiene otro tamaño, otro espesor o quieres ver el volumen en 3D, usa la [calculadora de concreto para losa](/calculators/concrete-slab-calculator): ingresas largo, ancho, espesor y merma, y obtienes los m³ y los sacos al instante.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calculadora de concreto para losa',
+      body: 'Introduce largo, ancho, espesor y merma para ver el volumen base en m³, sacos necesarios y una losa 3D interactiva.',
+    },
+  ],
+};
+
 /** Every published article, in listing order (featured first, then newest). */
 export const ARTICLE_REGISTRY: readonly ArticleDefinition[] = Object.freeze([
   concreteVolumeArticle,
   tenByTenSlabArticle,
   paintRoomArticle,
+  losa3x3Article,
 ]);
 
 /** Base paths of every article, e.g. `/blog/how-to-calculate-...`. */

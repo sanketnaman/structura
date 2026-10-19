@@ -19,8 +19,11 @@ import { buildStructuredDataSchemas } from '../src/lib/structuredData';
 import { getLocaleDefinition } from '../src/lib/i18n/config';
 import { parseLocalePath } from '../src/lib/i18n/routing';
 import { translate } from '../src/lib/i18n/translate';
-import { BRICK_FAQ_QUESTION_KEYS } from '../src/lib/calculators/brick/faq';
-import { ARTICLE_REGISTRY, resolveArticleForLocale } from '../src/lib/blog/registry';
+import {
+  ARTICLE_REGISTRY,
+  hasFullArticleTranslationSet,
+  resolveArticleForLocale,
+} from '../src/lib/blog/registry';
 
 /**
  * Phase 4H-2 — static prerendering of every route.

@@ -4826,6 +4826,7 @@ const paintRoomArticle: ArticleDefinition = {
 // TODO(needs native review)
 const losa3x3Article: ArticleDefinition = {
   lang: 'es',
+  translationGroup: 'losa-3x3-es',
   slug: 'cuanto-concreto-necesito-para-una-losa-de-3x3-m',
   category: 'concrete',
   title: '¿Cuánto concreto necesito para una losa de 3x3 m?',

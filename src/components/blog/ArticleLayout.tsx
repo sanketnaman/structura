@@ -94,6 +94,7 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({ article }) => {
                 width={article.image.width}
                 height={article.image.height}
                 decoding="async"
+                loading="eager"
                 onError={(event) => {
                   event.currentTarget.style.display = 'none';
                 }}

@@ -120,6 +120,53 @@ describe('Brick Wall Calculator Engine', () => {
   });
 });
 
+describe('Blog post numbers: losa 3x3 m (es)', () => {
+  it('recomputes every number from calculateConcrete', () => {
+    const base = calculateConcreteSlab(3, 3, 10, 0, true);
+    expect(base.baseVolumeM3).toBe(0.9);
+
+    const waste5 = calculateConcreteSlab(3, 3, 10, 5, true);
+    expect(waste5.totalVolumeM3).toBeCloseTo(0.945, 3);
+
+    const waste10 = calculateConcreteSlab(3, 3, 10, 10, true);
+    expect(waste10.totalVolumeM3).toBeCloseTo(0.99, 2);
+
+    // 8 cm
+    const cm8 = calculateConcreteSlab(3, 3, 8, 0, true);
+    expect(cm8.baseVolumeM3).toBe(0.72);
+    const cm8w10 = calculateConcreteSlab(3, 3, 8, 10, true);
+    expect(cm8w10.totalVolumeM3).toBeCloseTo(0.792, 3);
+
+    // 12 cm
+    const cm12 = calculateConcreteSlab(3, 3, 12, 0, true);
+    expect(cm12.baseVolumeM3).toBe(1.08);
+    const cm12w10 = calculateConcreteSlab(3, 3, 12, 10, true);
+    expect(cm12w10.totalVolumeM3).toBeCloseTo(1.188, 3);
+
+    // 15 cm
+    const cm15 = calculateConcreteSlab(3, 3, 15, 0, true);
+    expect(cm15.baseVolumeM3).toBe(1.35);
+    const cm15w10 = calculateConcreteSlab(3, 3, 15, 10, true);
+    expect(cm15w10.totalVolumeM3).toBeCloseTo(1.485, 3);
+
+    // Other sizes at 10 cm
+    expect(calculateConcreteSlab(3, 4, 10, 0, true).baseVolumeM3).toBe(1.2);
+    expect(calculateConcreteSlab(3, 5, 10, 0, true).baseVolumeM3).toBe(1.5);
+    expect(calculateConcreteSlab(4, 4, 10, 0, true).baseVolumeM3).toBe(1.6);
+    expect(calculateConcreteSlab(4, 5, 10, 0, true).baseVolumeM3).toBe(2.0);
+    expect(calculateConcreteSlab(5, 5, 10, 0, true).baseVolumeM3).toBe(2.5);
+
+    // Bag counts derived from yield 0.017 m³ per 80 lb bag (36.3 kg)
+    // 0.99 / 0.017 ≈ 58.24 → 59
+    const yieldPerBag = 0.017;
+    expect(Math.ceil(0.99 / yieldPerBag)).toBe(59);
+    expect(Math.ceil(0.9 / yieldPerBag)).toBe(53);
+    // Weight: 0.99 m³ * 2400 kg/m³ ≈ 2376 kg ≈ 2.4 t → "unas 2,1 toneladas" refers to dry bag weight
+    // (approx 59 bags * 36.3 kg ≈ 2141 kg ≈ 2.1 t)
+    expect(Math.round(59 * 36.3)).toBe(2142);
+  });
+});
+
 describe('Paint Calculator Engine', () => {
   it('calculates paint volume with 2 coats for 14x12x9 room', () => {
     const result = calculatePaintCoverage(14, 12, 9, 2, false);

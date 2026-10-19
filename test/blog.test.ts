@@ -13,6 +13,7 @@ import {
   getArticlesByCategory,
   getFeaturedArticle,
   getRelatedArticles,
+  hasArticleTranslation,
   hasFullArticleTranslationSet,
   isArticleBasePath,
   localizedArticleMirrorPaths,
@@ -97,7 +98,8 @@ describe('Blog article registry integrity', () => {
     expect(ARTICLE_REGISTRY.length).toBeGreaterThanOrEqual(1);
     expect(ARTICLE_REGISTRY.filter((entry) => entry.featured)).toHaveLength(1);
     expect(getFeaturedArticle()).toBeDefined();
-    expect(getArticles()).toHaveLength(ARTICLE_REGISTRY.length);
+    expect(getArticles()).toHaveLength(ARTICLE_REGISTRY.filter((e) => e.lang === 'en').length);
+    expect(getArticles('es')).toHaveLength(ARTICLE_REGISTRY.filter((e) => hasArticleTranslation(e, 'es')).length);
   });
 
   it('keeps slugs ASCII-lowercase and derivable from their base path', () => {
@@ -157,13 +159,26 @@ describe('Blog article registry integrity', () => {
     for (const entry of ARTICLE_REGISTRY) {
       expect(ARTICLE_CATEGORIES).toContain(entry.category);
     }
-    expect(getArticlesByCategory(null)).toHaveLength(ARTICLE_REGISTRY.length);
+    expect(getArticlesByCategory(null)).toHaveLength(
+      ARTICLE_REGISTRY.filter((e) => e.lang === 'en').length,
+    );
+    expect(getArticlesByCategory(null, 'es')).toHaveLength(
+      ARTICLE_REGISTRY.filter((e) => hasArticleTranslation(e, 'es')).length,
+    );
     for (const category of ARTICLE_CATEGORIES) {
       expect(getArticlesByCategory(category).every((entry) => entry.category === category)).toBe(
         true,
       );
+      expect(getArticlesByCategory(category, 'es').every((entry) => entry.category === category)).toBe(
+        true,
+      );
     }
-    expect(getArticlesByCategory('not-a-category')).toHaveLength(ARTICLE_REGISTRY.length);
+    expect(getArticlesByCategory('not-a-category')).toHaveLength(
+      ARTICLE_REGISTRY.filter((e) => e.lang === 'en').length,
+    );
+    expect(getArticlesByCategory('not-a-category', 'es')).toHaveLength(
+      ARTICLE_REGISTRY.filter((e) => hasArticleTranslation(e, 'es')).length,
+    );
   });
 });
 
@@ -219,11 +234,24 @@ describe('Blog route derivation', () => {
     ]);
 
     const mirrors = localizedArticleMirrorPaths();
-    expect(mirrors).toHaveLength(ARTICLE_BASE_PATHS.length * 4);
-    for (const basePath of ARTICLE_BASE_PATHS) {
-      expect(mirrors).not.toContain(basePath);
+    const expectedMirrorCount = ARTICLE_REGISTRY.reduce((acc, article) => {
+      const basePath = articleBasePath(article.slug);
+      return (
+        acc +
+        ['es', 'pt', 'fr', 'de'].filter((l) =>
+          hasArticleTranslation(article, l as (typeof ARTICLE_LOCALES)[number]),
+        ).length
+      );
+    }, 0);
+    expect(mirrors).toHaveLength(expectedMirrorCount);
+    for (const article of ARTICLE_REGISTRY) {
+      const basePath = articleBasePath(article.slug);
       for (const locale of ['es', 'pt', 'fr', 'de'] as const) {
-        expect(mirrors).toContain(`/${locale}${basePath}`);
+        if (hasArticleTranslation(article, locale)) {
+          expect(mirrors).toContain(`/${locale}${basePath}`);
+        } else {
+          expect(mirrors).not.toContain(`/${locale}${basePath}`);
+        }
       }
     }
   });
@@ -237,8 +265,10 @@ describe('Blog route derivation', () => {
 });
 
 describe('Article translations', () => {
-  it('ships a complete translation set for every article', () => {
-    for (const entry of ARTICLE_REGISTRY) {
+  const multilingualArticles = ARTICLE_REGISTRY.filter((entry) => entry.lang === 'en');
+
+  it('ships a complete translation set for every multilingual article', () => {
+    for (const entry of multilingualArticles) {
       expect(hasFullArticleTranslationSet(entry), entry.slug).toBe(true);
       for (const locale of ARTICLE_LOCALES) {
         expect(entry.localized?.[locale], `${entry.slug}/${locale}`).toBeDefined();
@@ -246,15 +276,28 @@ describe('Article translations', () => {
     }
   });
 
-  it('returns the registry object untouched for English', () => {
-    for (const entry of ARTICLE_REGISTRY) {
+  it('identifies single-language articles correctly', () => {
+    const singleLang = ARTICLE_REGISTRY.filter((entry) => entry.lang !== 'en');
+    for (const entry of singleLang) {
+      expect(hasFullArticleTranslationSet(entry)).toBe(false);
+      expect(hasArticleTranslation(entry, entry.lang)).toBe(true);
+      for (const locale of ['en', 'es', 'pt', 'fr', 'de'] as const) {
+        if (locale !== entry.lang) {
+          expect(hasArticleTranslation(entry, locale)).toBe(false);
+        }
+      }
+    }
+  });
+
+  it('returns the registry object untouched for English articles', () => {
+    for (const entry of multilingualArticles) {
       expect(resolveArticleForLocale(entry, 'en')).toBe(entry);
       expect(getArticles('en')).toContain(entry);
     }
   });
 
   it('renders translated copy for every non-English locale', () => {
-    for (const entry of ARTICLE_REGISTRY) {
+    for (const entry of multilingualArticles) {
       for (const locale of ARTICLE_LOCALES) {
         const resolved = resolveArticleForLocale(entry, locale);
         const translation = entry.localized![locale]!;
@@ -286,7 +329,7 @@ describe('Article translations', () => {
     const figuresOf = (blocks: ArticleBlock[]) =>
       blocks.filter((block): block is FigureBlock => block.type === 'figure');
 
-    for (const entry of ARTICLE_REGISTRY) {
+    for (const entry of multilingualArticles) {
       const english = figuresOf(entry.blocks);
       for (const locale of ARTICLE_LOCALES) {
         const scope = `${entry.slug}/${locale}`;
@@ -310,7 +353,7 @@ describe('Article translations', () => {
   });
 
   it('keeps translated descriptions at or under 160 characters', () => {
-    for (const entry of ARTICLE_REGISTRY) {
+    for (const entry of multilingualArticles) {
       for (const locale of ARTICLE_LOCALES) {
         const { description } = entry.localized![locale]!;
         expect(description.trim().length, `${entry.slug}/${locale}`).toBeGreaterThan(0);
@@ -323,7 +366,7 @@ describe('Article translations', () => {
     const shape = (blocks: ArticleBlock[]) =>
       blocks.map((block) => (block.type === 'heading' ? `heading:${block.id}` : block.type));
 
-    for (const entry of ARTICLE_REGISTRY) {
+    for (const entry of multilingualArticles) {
       for (const locale of ARTICLE_LOCALES) {
         expect(shape(entry.localized![locale]!.blocks), `${entry.slug}/${locale}`).toEqual(
           shape(entry.blocks),
@@ -334,9 +377,10 @@ describe('Article translations', () => {
 
   it('resolves localized articles through the locale-aware listing helpers', () => {
     for (const locale of ['en', ...ARTICLE_LOCALES] as const) {
-      expect(getArticles(locale)).toHaveLength(ARTICLE_REGISTRY.length);
+      const expectedCount = ARTICLE_REGISTRY.filter((a) => hasArticleTranslation(a, locale)).length;
+      expect(getArticles(locale)).toHaveLength(expectedCount);
       expect(getFeaturedArticle(locale)).toBeDefined();
-      expect(getArticlesByCategory(null, locale)).toHaveLength(ARTICLE_REGISTRY.length);
+      expect(getArticlesByCategory(null, locale)).toHaveLength(expectedCount);
       const related = getRelatedArticles(ARTICLE_REGISTRY[0], locale);
       expect(related.length).toBeGreaterThan(0);
       for (const entry of related) {

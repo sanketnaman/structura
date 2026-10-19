@@ -126,7 +126,9 @@ describe('Blog post numbers: losa 3x3 m (es)', () => {
     expect(base.baseVolumeM3).toBe(0.9);
 
     const waste5 = calculateConcreteSlab(3, 3, 10, 5, true);
-    expect(waste5.totalVolumeM3).toBeCloseTo(0.945, 3);
+    // calculateConcreteSlab rounds to 2 decimals internally (roundTo).
+    // 3*3*0.10 = 0.9; +5% = 0.945 -> rounded to 0.95 by the function.
+    expect(waste5.totalVolumeM3).toBe(0.95);
 
     const waste10 = calculateConcreteSlab(3, 3, 10, 10, true);
     expect(waste10.totalVolumeM3).toBeCloseTo(0.99, 2);
@@ -135,19 +137,19 @@ describe('Blog post numbers: losa 3x3 m (es)', () => {
     const cm8 = calculateConcreteSlab(3, 3, 8, 0, true);
     expect(cm8.baseVolumeM3).toBe(0.72);
     const cm8w10 = calculateConcreteSlab(3, 3, 8, 10, true);
-    expect(cm8w10.totalVolumeM3).toBeCloseTo(0.792, 3);
+    expect(cm8w10.totalVolumeM3).toBe(0.79);
 
     // 12 cm
     const cm12 = calculateConcreteSlab(3, 3, 12, 0, true);
     expect(cm12.baseVolumeM3).toBe(1.08);
     const cm12w10 = calculateConcreteSlab(3, 3, 12, 10, true);
-    expect(cm12w10.totalVolumeM3).toBeCloseTo(1.188, 3);
+    expect(cm12w10.totalVolumeM3).toBe(1.19);
 
     // 15 cm
     const cm15 = calculateConcreteSlab(3, 3, 15, 0, true);
     expect(cm15.baseVolumeM3).toBe(1.35);
     const cm15w10 = calculateConcreteSlab(3, 3, 15, 10, true);
-    expect(cm15w10.totalVolumeM3).toBeCloseTo(1.485, 3);
+    expect(cm15w10.totalVolumeM3).toBe(1.49);
 
     // Other sizes at 10 cm
     expect(calculateConcreteSlab(3, 4, 10, 0, true).baseVolumeM3).toBe(1.2);

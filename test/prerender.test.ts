@@ -24,6 +24,7 @@ import {
   hasFullArticleTranslationSet,
   resolveArticleForLocale,
 } from '../src/lib/blog/registry';
+import { BRICK_FAQ_QUESTION_KEYS } from '../src/lib/calculators/brick/faq';
 
 /**
  * Phase 4H-2 — static prerendering of every route.
@@ -35,10 +36,9 @@ import {
  * URLs, no duplicate tags, and byte-identical determinism across repeated
  * generation.
  *
- * The path list is the 85 sitemap URLs: 14 page routes plus the 3
- * articles, each across the 5 locales. Every article is translated, so
- * there are no separate English-only mirrors any more — 85 documents in
- * total.
+ * The path list is the 86 sitemap URLs: 14 page routes plus the 4
+ * articles (3 full translations + 1 Spanish-only), each across the 5 locales.
+ * The Spanish-only article only produces `/es/blog/...`, so 85 + 1 = 86.
  */
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -199,7 +199,7 @@ describe('route enumeration and output paths', () => {
     expect(new Set(urlPaths).size).toBe(86);
     expect(new Set(expectations.map((e) => e.outputPath)).size).toBe(86);
     expect(resultA.count).toBe(86);
-    expect(expectations.filter((e) => e.isArticle)).toHaveLength(15);
+    expect(expectations.filter((e) => e.isArticle)).toHaveLength(16);
     expect(expectations.filter((e) => e.isListing)).toHaveLength(5);
   });
 
@@ -327,13 +327,15 @@ describe('head validation for all 86 documents', () => {
       const hreflangs = extractHreflangs(html);
       const { locale } = parseLocalePath(expectation.urlPath);
 
-      if (hreflangs.length !== 6) {
-        failures.push(`${expectation.urlPath}: ${hreflangs.length} hreflang entries (expected 6)`);
+      // Spanish-only articles (no full translation set) have 0 hreflang entries.
+      const expectedHreflangCount = expectation.isArticle && expectation.urlPath.includes('/es/blog/cuanto-concreto') ? 0 : 6;
+      if (hreflangs.length !== expectedHreflangCount) {
+        failures.push(`${expectation.urlPath}: ${hreflangs.length} hreflang entries (expected ${expectedHreflangCount})`);
       }
       const self = hreflangs.find(
         (entry) => entry.hreflang === getLocaleDefinition(locale).hreflang,
       );
-      if (self?.href !== expectation.canonicalUrl) {
+      if (expectedHreflangCount > 0 && self?.href !== expectation.canonicalUrl) {
         failures.push(`${expectation.urlPath}: self alternate ${self?.href} !== canonical`);
       }
       for (const entry of hreflangs) {
@@ -341,7 +343,7 @@ describe('head validation for all 86 documents', () => {
           failures.push(`${expectation.urlPath}: /en/ leaked into ${entry.hreflang}`);
         }
       }
-      if (expectation.isArticle) {
+      if (expectation.isArticle && expectedHreflangCount > 0) {
         const slug = expectation.urlPath.slice(expectation.urlPath.lastIndexOf('/blog/') + 6);
         const xDefault = hreflangs.find((entry) => entry.hreflang === 'x-default')?.href;
         if (xDefault !== `https://mixtally.com/blog/${slug}`) {

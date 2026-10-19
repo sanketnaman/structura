@@ -5242,10 +5242,10 @@ export function getRelatedArticles(
   article: ArticleDefinition,
   locale: LocaleCode = DEFAULT_LOCALE,
 ): ArticleDefinition[] {
-  return article.relatedArticleSlugs
+  const relatedArticles = article.relatedArticleSlugs
     .map((slug) => getArticleBySlug(slug))
-    .filter((related): related is ArticleDefinition => Boolean(related) && hasArticleTranslation(related, locale))
-    .map((related) => resolveArticleForLocale(related, locale));
+    .filter((related): related is ArticleDefinition => Boolean(related) && hasArticleTranslation(related, locale));
+  return relatedArticles.map((related) => resolveArticleForLocale(related, locale));
 }
 
 /**

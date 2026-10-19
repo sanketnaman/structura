@@ -231,6 +231,26 @@ describe('English stays unprefixed', () => {
   });
 });
 
+describe('Language switcher: single-language article (es losa 3x3)', () => {
+  it('switches away from /es/blog/cuanto-concreto... to each locale blog index', () => {
+    renderSelector('/es/blog/cuanto-concreto-necesito-para-una-losa-de-3x3-m');
+    const items = menuItems(openMenu());
+    expect(items).toHaveLength(5);
+    // Click English (index 0) -> should go to /blog (not 404)
+    const notCancelled = clickElement(items[0]);
+    expect(notCancelled).toBe(false);
+    expect(probe().pathname).toBe('/blog');
+    cleanup();
+
+    // Click Portuguese (index 2) -> /pt/blog
+    renderSelector('/es/blog/cuanto-concreto-necesito-para-una-losa-de-3x3-m');
+    const items2 = menuItems(openMenu());
+    clickElement(items2[2]);
+    expect(probe().pathname).toBe('/pt/blog');
+    cleanup();
+  });
+});
+
 describe('Locale precedence and storage behavior', () => {
   it('lets the URL locale win over a stored preference on a fresh load (reload)', () => {
     localStorage.setItem(LOCALE_STORAGE_KEY, 'fr');

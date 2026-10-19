@@ -13,6 +13,7 @@
     "test": "vitest run",
     "sitemap": "tsx scripts/generate-sitemap.ts",
     "build:ssr": "vite build --ssr src/entry-server.tsx --outDir node_modules/.cache/mixtally-ssr --emptyOutDir",
+    "check:blog-images": "tsx scripts/check-blog-placeholders.mts",
     "prerender": "npm run build:ssr && tsx scripts/prerender-cli.ts",
     "prebuild": "npm run sitemap",
     "postbuild": "npm run prerender",

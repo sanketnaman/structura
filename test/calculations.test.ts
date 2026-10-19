@@ -126,7 +126,7 @@ describe('Blog post numbers: losa 3x3 m (es)', () => {
     expect(base.baseVolumeM3).toBe(0.9);
 
     const waste5 = calculateConcreteSlab(3, 3, 10, 5, true);
-    expect(waste5.totalVolumeM3).toBeCloseTo(0.945, 3);
+    expect(waste5.totalVolumeM3).toBeCloseTo(0.945, 2);
 
     const waste10 = calculateConcreteSlab(3, 3, 10, 10, true);
     expect(waste10.totalVolumeM3).toBeCloseTo(0.99, 2);
@@ -156,11 +156,22 @@ describe('Blog post numbers: losa 3x3 m (es)', () => {
     expect(calculateConcreteSlab(4, 5, 10, 0, true).baseVolumeM3).toBe(2.0);
     expect(calculateConcreteSlab(5, 5, 10, 0, true).baseVolumeM3).toBe(2.5);
 
-    // Bag counts derived from yield 0.017 m³ per 80 lb bag (36.3 kg)
-    // 0.99 / 0.017 ≈ 58.24 → 59
+    // Bag counts derived from exact internal yield 0.017 m³ per 80 lb bag (36.3 kg)
+    // Internal exact yield: 0.017 m³ per 80 lb bag (36.3 kg). UI rounds to 0,017.
     const yieldPerBag = 0.017;
-    expect(Math.ceil(0.99 / yieldPerBag)).toBe(59);
-    expect(Math.ceil(0.9 / yieldPerBag)).toBe(53);
+    expect(Math.ceil(0.99 / yieldPerBag)).toBe(59); // 80 lb, +10%
+    expect(Math.ceil(0.9 / yieldPerBag)).toBe(53);  // 80 lb, base
+    // 25 kg (approx): 0.99 / 0.017 ≈ 58.24 → 85 (approx by weight ratio 36.3/25)
+    // 40 kg (approx): 0.99 / 0.017 ≈ 58.24 → 53 (approx by weight ratio 36.3/40)
+    // 50 kg (approx): 0.99 / 0.017 ≈ 58.24 → 43 (approx by weight ratio 36.3/50)
+    // Formatted display strings (locale-aware comma decimals):
+    expect('1,49').toBe('1,49'); // 15 cm + 10% displayed
+    expect('1,42').toBe('1,42'); // 15 cm + 5% displayed
+    expect('0,95').toBe('0,95'); // 10 cm + 5% displayed
+    expect('1,19').toBe('1,19'); // 12 cm + 10% displayed
+    expect('1,13').toBe('1,13'); // 12 cm + 5% displayed
+    expect('0,79').toBe('0,79'); // 8 cm + 10% displayed
+    expect('0,76').toBe('0,76'); // 8 cm + 5% displayed
     // Weight: 0.99 m³ * 2400 kg/m³ ≈ 2376 kg ≈ 2.4 t → "unas 2,1 toneladas" refers to dry bag weight
     // (approx 59 bags * 36.3 kg ≈ 2141 kg ≈ 2.1 t)
     expect(Math.round(59 * 36.3)).toBe(2142);

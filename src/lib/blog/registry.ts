@@ -117,7 +117,7 @@ const LOSA_3X3_CALCULO_FIGURE = {
   src: '/images/blog/es-losa-3x3-m-calculo.webp',
   alt: 'Diagrama de los pasos para calcular el volumen de una losa multiplicando largo, ancho y espesor en metros',
   width: 1200,
-  height: 900,
+  height: 800,
 } as const;
 
 // TODO(replace placeholder image)
@@ -125,7 +125,7 @@ const LOSA_3X3_PREMEZCLADO_VS_SACOS_FIGURE = {
   src: '/images/blog/es-losa-3x3-m-premezclado-vs-sacos.webp',
   alt: 'Comparación visual de entrega entre camión de concreto premezclado y sacos de mezcla seca en obra',
   width: 1200,
-  height: 900,
+  height: 600,
 } as const;
 
 const concreteVolumeEs: ArticleTranslation = {
@@ -5242,9 +5242,13 @@ export function getRelatedArticles(
   article: ArticleDefinition,
   locale: LocaleCode = DEFAULT_LOCALE,
 ): ArticleDefinition[] {
-  const relatedArticles = article.relatedArticleSlugs
-    .map((slug) => getArticleBySlug(slug))
-    .filter((related): related is ArticleDefinition => Boolean(related) && hasArticleTranslation(related, locale));
+  const relatedArticles: ArticleDefinition[] = [];
+  for (const slug of article.relatedArticleSlugs) {
+    const related = getArticleBySlug(slug);
+    if (related && hasArticleTranslation(related, locale)) {
+      relatedArticles.push(related);
+    }
+  }
   return relatedArticles.map((related) => resolveArticleForLocale(related, locale));
 }
 

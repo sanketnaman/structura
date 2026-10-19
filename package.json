@@ -17,7 +17,8 @@
     "prerender": "npm run build:ssr && tsx scripts/prerender-cli.ts",
     "prebuild": "npm run sitemap",
     "postbuild": "npm run prerender",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "check:blog-images:strict": "tsx scripts/check-blog-placeholders.mts --strict"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",

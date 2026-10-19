@@ -1893,7 +1893,7 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
       'Guías de cálculo con ejemplos resueltos para contratistas y presupuestadores: fórmulas, conversiones de unidades, cruce entre sistemas de unidades y consejos de pedido — cada ejemplo verificado con las calculadoras de MixTally.',
     'blog.filterNav': 'Filtrar artículos por categoría',
     'blog.filterAll': 'Todos los artículos',
-    'blog.category.concrete': 'Hormigón',
+    'blog.category.concrete': 'Concreto',
     'blog.category.masonry': 'Albañilería',
     'blog.category.paint': 'Pintura',
     'blog.category.estimation': 'Presupuestos',

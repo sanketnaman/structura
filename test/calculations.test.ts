@@ -126,7 +126,7 @@ describe('Blog post numbers: losa 3x3 m (es)', () => {
     expect(base.baseVolumeM3).toBe(0.9);
 
     const waste5 = calculateConcreteSlab(3, 3, 10, 5, true);
-    expect(waste5.totalVolumeM3).toBeCloseTo(0.945, 2);
+    expect(waste5.totalVolumeM3).toBeCloseTo(0.945, 3);
 
     const waste10 = calculateConcreteSlab(3, 3, 10, 10, true);
     expect(waste10.totalVolumeM3).toBeCloseTo(0.99, 2);

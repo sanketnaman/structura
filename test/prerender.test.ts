@@ -193,12 +193,12 @@ afterAll(() => {
 });
 
 describe('route enumeration and output paths', () => {
-  it('enumerates the 85 sitemap routes with unique output paths', () => {
-    expect(sitemapEntries()).toHaveLength(85);
-    expect(urlPaths).toHaveLength(85);
-    expect(new Set(urlPaths).size).toBe(85);
-    expect(new Set(expectations.map((e) => e.outputPath)).size).toBe(85);
-    expect(resultA.count).toBe(85);
+  it('enumerates the 86 sitemap routes with unique output paths (85 + 1 new es-only blog post)', () => {
+    expect(sitemapEntries()).toHaveLength(86);
+    expect(urlPaths).toHaveLength(86);
+    expect(new Set(urlPaths).size).toBe(86);
+    expect(new Set(expectations.map((e) => e.outputPath)).size).toBe(86);
+    expect(resultA.count).toBe(86);
     expect(expectations.filter((e) => e.isArticle)).toHaveLength(15);
     expect(expectations.filter((e) => e.isListing)).toHaveLength(5);
   });
@@ -250,7 +250,7 @@ describe('route enumeration and output paths', () => {
   });
 });
 
-describe('head validation for all 85 documents', () => {
+describe('head validation for all 86 documents', () => {
   it('matches the pure builders: lang, title, description, robots, canonical, hreflang', () => {
     const failures: string[] = [];
     for (const expectation of expectations) {
@@ -426,7 +426,7 @@ describe('head validation for all 85 documents', () => {
   });
 });
 
-describe('JSON-LD content for all 85 documents', () => {
+describe('JSON-LD content for all 86 documents', () => {
   it('emits exactly the builder schemas, parseable and with correct localized URLs', () => {
     const failures: string[] = [];
     for (const expectation of expectations) {
@@ -721,7 +721,7 @@ describe('genuine 404 document (404.html)', () => {
 describe('deterministic generation', () => {
   it('produces byte-identical files across repeated generation', () => {
     const second = prerender({ templateHtml: fixtureTemplate, outDir: outDirB, render });
-    expect(second.count).toBe(85);
+    expect(second.count).toBe(86);
     expect(second.notFoundFile).toBe('404.html');
 
     const failures: string[] = [];

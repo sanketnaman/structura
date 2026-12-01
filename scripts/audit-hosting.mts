@@ -6,11 +6,13 @@
  * Default baseURL: http://127.0.0.1:8787
  *
  * Verifies against the SAME pure builders the prerender pipeline uses:
- *   1. All sitemap routes -> 200 with exact locale content + SEO metadata.
- *   2. Locale-root redirects -> 307 to the slash form, final URL === canonical === sitemap.
+ *   1. All prerendered routes (86) -> 200 with exact locale content + SEO
+ *      metadata; robots and hreflang also checked against the indexability
+ *      policy directly (indexable = en/es, English-only legal pages).
+ *   2. Locale-root redirects -> 307 to the slash form, final URL === canonical.
  *   3. Flat deep path slash-strip redirect.
  *   4. Unknown route/asset -> genuine HTTP 404 (route body noindexed, asset not HTML).
- *   5. Real built assets, robots.txt, sitemap.xml -> 200.
+ *   5. Real built assets, robots.txt, sitemap.xml -> 200 (sitemap = indexable subset).
  *
  * Exits 1 when any check fails; prints exact URLs + evidence for each failure.
  */
@@ -19,7 +21,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSeoHeadSpec, getRouteSEO } from '../src/lib/seo';
 import { buildStructuredDataSchemas } from '../src/lib/structuredData';
-import { sitemapEntries } from '../src/lib/sitemap';
+import { isIndexableRoute } from '../src/lib/indexing';
+import { allRouteEntries, sitemapEntries } from '../src/lib/sitemap';
 import { translate } from '../src/lib/i18n/translate';
 
 const BASE = (process.argv[2] ?? 'http://127.0.0.1:8787').replace(/\/$/, '');
@@ -67,11 +70,13 @@ async function fetchRaw(url: string, manualRedirect = false): Promise<Probe> {
 const canonicalRe = /<link rel="canonical" href="([^"]*)"/;
 
 async function auditRoutes(): Promise<void> {
-  const entries = sitemapEntries();
-  console.log(`\n== 65-route audit against ${BASE} (${entries.length} sitemap URLs) ==`);
+  const entries = allRouteEntries();
+  console.log(`\n== ${entries.length}-route audit against ${BASE} (every prerendered route) ==`);
   for (const entry of entries) {
     const spec = buildSeoHeadSpec(getRouteSEO(new URL(entry.url).pathname));
     const urlPath = new URL(entry.url).pathname;
+    const indexable = isIndexableRoute(entry.locale, entry.basePath);
+    const expectedRobots = indexable ? 'index, follow' : 'noindex, follow';
     let res: Probe;
     try {
       res = await fetchRaw(urlPath);
@@ -98,7 +103,10 @@ async function auditRoutes(): Promise<void> {
     if (desc !== spec.description) fail(ctx(), 'meta description mismatch');
 
     const robots = meta(html, 'name', 'robots');
-    if (robots !== spec.robots) fail(ctx(), `robots "${robots}" !== "${spec.robots}"`);
+    if (robots !== expectedRobots)
+      fail(ctx(), `robots "${robots}" !== policy "${expectedRobots}"`);
+    if (spec.robots !== expectedRobots)
+      fail(ctx(), `builder robots "${spec.robots}" !== policy "${expectedRobots}"`);
 
     const canonical = extract(html, canonicalRe);
     const expectedCanonical = spec.canonicalUrl ? unescape(spec.canonicalUrl) : null;
@@ -121,9 +129,13 @@ async function auditRoutes(): Promise<void> {
     );
     if (actualHrefs !== expectedHrefs)
       fail(ctx(), `hreflang set mismatch (${hreflangs(html).length} entries)`);
+    if (!indexable && hreflangs(html).length !== 0)
+      fail(ctx(), `non-indexable route advertises ${hreflangs(html).length} hreflang entries`);
+    if (indexable && spec.hreflangs.length < 2)
+      fail(ctx(), `indexable route advertises ${spec.hreflangs.length} hreflang entries`);
 
     if (canonical !== entry.url)
-      fail(ctx(), `canonical ${canonical} !== sitemap ${entry.url}`);
+      fail(ctx(), `canonical ${canonical} !== route ${entry.url}`);
 
     if (count(html, /<title>/g) !== 1) fail(ctx(), `title count ${count(html, /<title>/g)}`);
     if (count(html, /<link rel="canonical"/g) !== (expectedCanonical ? 1 : 0))
@@ -173,7 +185,7 @@ async function auditRoutes(): Promise<void> {
 
 async function auditLocaleRoots(): Promise<void> {
   console.log('== locale-root redirect consistency ==');
-  for (const locale of ['es', 'pt', 'fr', 'de']) {
+  for (const locale of ['es', 'pt', 'fr', 'de'] as const) {
     const bare = `/${locale}`;
     const slash = `/${locale}/`;
     const expected = `https://mixtally.com${slash}`;
@@ -188,8 +200,19 @@ async function auditLocaleRoots(): Promise<void> {
     if (final.status !== 200) fail(slash, `expected 200, got ${final.status}`);
     const canonical = extract(final.body, canonicalRe);
     if (canonical !== expected) fail(slash, `canonical ${canonical} !== ${expected}`);
+
+    const expectedRobots = isIndexableRoute(locale, '/') ? 'index, follow' : 'noindex, follow';
+    const robots = meta(final.body, 'name', 'robots');
+    if (robots !== expectedRobots) fail(slash, `robots "${robots}" !== policy "${expectedRobots}"`);
+
+    // Only indexable locale homes belong to the hreflang cluster.
     const hreflangSelf = hreflangs(final.body).find((h) => h.hreflang === locale)?.href;
-    if (hreflangSelf !== expected) fail(slash, `hreflang self ${hreflangSelf} !== ${expected}`);
+    if (isIndexableRoute(locale, '/')) {
+      if (hreflangSelf !== expected) fail(slash, `hreflang self ${hreflangSelf} !== ${expected}`);
+    } else if (hreflangSelf !== undefined) {
+      fail(slash, `non-indexable home advertises self hreflang ${hreflangSelf}`);
+    }
+
     if (meta(final.body, 'property', 'og:url') !== expected)
       fail(slash, `og:url ${meta(final.body, 'property', 'og:url')} !== ${expected}`);
     ok();
@@ -266,12 +289,18 @@ async function auditStaticFiles(): Promise<void> {
   const res = await fetchRaw('/sitemap.xml');
   if (res.status !== 200) fail('/sitemap.xml', `expected 200, got ${res.status}`);
   const locs = [...res.body.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-  const expected = sitemapEntries().map((e) => e.url);
+  const expectedEntries = sitemapEntries();
+  const expected = expectedEntries.map((e) => e.url);
   const missing = expected.filter((u) => !locs.includes(u));
   const extra = locs.filter((u) => !expected.includes(u));
   if (missing.length) fail('/sitemap.xml', `missing locs: ${missing.join(', ')}`);
   if (extra.length) fail('/sitemap.xml', `unexpected locs: ${extra.join(', ')}`);
-  if (locs.length !== 65) fail('/sitemap.xml', `${locs.length} locs !== 65`);
+  if (locs.length !== expected.length)
+    fail('/sitemap.xml', `${locs.length} locs !== ${expected.length}`);
+  for (const entry of expectedEntries) {
+    if (!isIndexableRoute(entry.locale, entry.basePath))
+      fail('/sitemap.xml', `non-indexable entry listed: ${entry.url}`);
+  }
   ok();
 
   const robots = await fetchRaw('/robots.txt');

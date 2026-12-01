@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { sitemapEntries } from '../src/lib/sitemap';
+import { allRouteEntries } from '../src/lib/sitemap';
 import { localizedArticleMirrorPaths } from '../src/lib/blog/registry';
 import { buildSeoHeadSpec, getRouteSEO } from '../src/lib/seo';
 import { buildStructuredDataSchemas } from '../src/lib/structuredData';
@@ -38,7 +38,7 @@ export interface PrerenderOptions {
   outDir: string;
   /** Server renderer, normally the built SSR bundle's `render(url)`. */
   render: (urlPath: string) => string;
-  /** Route paths to render; defaults to the sitemap URLs (plus any article mirror not yet in it). */
+  /** Route paths to render; defaults to all app routes (plus any article mirror not yet among them). */
   urlPaths?: string[];
 }
 
@@ -239,10 +239,10 @@ export function buildDocument(templateHtml: string, urlPath: string, bodyHtml: s
   return html.replace(/<div id="root"><\/div>/, () => `<div id="root">${bodyHtml}</div>`);
 }
 
-/** Default route list: every sitemap URL plus any localized article mirror. */
+/** Default route list: every app route plus any localized article mirror. */
 export function defaultPrerenderPaths(): string[] {
-  const sitemapPaths = sitemapEntries().map((entry) => new URL(entry.url).pathname);
-  // Fully translated articles are already in the sitemap, so this loop is a
+  const sitemapPaths = allRouteEntries().map((entry) => new URL(entry.url).pathname);
+  // Fully translated articles are already in the route list, so this loop is a
   // no-op for them. It still guarantees that every localized article mirror
   // exists as a real document — a language switch must never land on a 404,
   // even if a translation set were ever incomplete.

@@ -12,6 +12,8 @@ interface SEOProps {
   description: string;
   canonicalPath?: string;
   noindex?: boolean;
+  /** Adds `nofollow` to a noindex directive (the 404 document); defaults to follow. */
+  nofollow?: boolean;
   /** Rendered locale — drives the runtime <html lang> attribute. */
   locale?: LocaleCode;
   /** Reciprocal hreflang alternates for the current page (none for 404s). */
@@ -27,6 +29,7 @@ export const SEO: React.FC<SEOProps> = ({
   description,
   canonicalPath,
   noindex = false,
+  nofollow,
   locale = DEFAULT_LOCALE,
   alternates = [],
   image,
@@ -40,6 +43,7 @@ export const SEO: React.FC<SEOProps> = ({
       description,
       canonicalPath,
       noindex,
+      nofollow,
       locale,
       alternates,
       image,
@@ -155,7 +159,7 @@ export const SEO: React.FC<SEOProps> = ({
       link.setAttribute('href', alternate.href);
       document.head.appendChild(link);
     });
-  }, [title, description, canonicalPath, noindex, locale, alternates, image, ogType]);
+  }, [title, description, canonicalPath, noindex, nofollow, locale, alternates, image, ogType]);
 
   return null;
 };

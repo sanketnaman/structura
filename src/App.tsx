@@ -155,6 +155,7 @@ function AppContent() {
         description={seo.description}
         canonicalPath={seo.canonicalPath}
         noindex={seo.noindex}
+        nofollow={seo.nofollow}
         locale={locale}
         alternates={seo.alternates}
         image={seo.image}

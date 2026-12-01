@@ -1,8 +1,9 @@
 import { siteConfig } from './config/site';
-import { getLocaleDefinition, LOCALES, LOCALIZED_PREFIX_CODES, type LocaleCode } from './i18n/config';
+import { DEFAULT_LOCALE, getLocaleDefinition, LOCALES, LOCALIZED_PREFIX_CODES, type LocaleCode } from './i18n/config';
 import { localizePath, parseLocalePath } from './i18n/routing';
-import { isArticleBasePath, articleSlugFromBasePath, getArticleBySlug, hasFullArticleTranslationSet } from './blog/registry';
+import { isArticleBasePath, articleSlugFromBasePath, getArticleBySlug, hasArticleTranslation } from './blog/registry';
 import { resolveArticleRouteSEO } from './blog/seo';
+import { isIndexableRoute } from './indexing';
 
 /**
  * Per-locale title/description overrides for a route.
@@ -50,6 +51,8 @@ export interface RouteSEO {
   /** Self-referencing localized path (never carries query parameters). */
   canonicalPath?: string;
   noindex?: boolean;
+  /** Adds `nofollow` to a noindex directive; defaults to follow. */
+  nofollow?: boolean;
   /** Locale derived from the URL — drives localized canonical/alternates. */
   locale: LocaleCode;
   /** Reciprocal hreflang alternates; empty for unknown/noindex routes. */
@@ -483,40 +486,56 @@ export function absoluteSiteUrl(path: string): string {
  * Reciprocal hreflang alternates for an equivalent page.
  *
  * Only generates links for routes that exist (the English registry keys), so
- * unknown paths never advertise nonexistent localized URLs. `x-default`
- * points at the unprefixed English URL.
+ * unknown paths never advertise nonexistent localized URLs. Non-indexable
+ * locales are dropped so hreflang never points at a noindex URL, and the
+ * cluster is abandoned entirely when fewer than two locales survive.
+ * `x-default` points at the unprefixed English URL and is only emitted when
+ * English itself is indexable for this path.
  */
 export function buildHreflangAlternates(basePath: string): HreflangAlternate[] {
   if (!Object.prototype.hasOwnProperty.call(seoRegistry, basePath)) return [];
-  const alternates: HreflangAlternate[] = LOCALES.map((locale) => ({
+  const localeAlternates = LOCALES.filter((locale) =>
+    isIndexableRoute(locale.code, basePath),
+  ).map((locale) => ({
     hreflang: locale.hreflang,
     href: absoluteSiteUrl(localizePath(locale.code, basePath)),
   }));
-  alternates.push({ hreflang: 'x-default', href: absoluteSiteUrl(basePath) });
-  return alternates;
+  if (localeAlternates.length < 2) return [];
+  if (isIndexableRoute(DEFAULT_LOCALE, basePath)) {
+    localeAlternates.push({ hreflang: 'x-default', href: absoluteSiteUrl(basePath) });
+  }
+  return localeAlternates;
 }
 
 /**
  * Reciprocal hreflang alternates for a blog article.
  *
- * Articles ship the same five-language translation set the rest of the site
- * uses, so they advertise the identical cluster: `en`, `es`, `pt`, `fr`, `de`
- * with `x-default` pointing at the unprefixed English URL. An article whose
- * translation set is incomplete publishes no hreflang at all, because claiming
- * an alternation that does not exist would be worse than claiming none.
+ * One alternate is emitted for every locale that both has a translation of
+ * the article and passes the indexability policy, so hreflang never points
+ * at a noindex URL. `x-default` points at the unprefixed English URL and is
+ * only emitted when English itself qualifies. When fewer than two locale
+ * alternates survive the cluster is abandoned entirely, because claiming an
+ * alternation that does not exist would be worse than claiming none.
  */
 export function buildArticleHreflangAlternates(basePath: string): HreflangAlternate[] {
   const slug = articleSlugFromBasePath(basePath);
   if (!slug) return [];
   const article = getArticleBySlug(slug);
-  if (!article || !hasFullArticleTranslationSet(article)) return [];
+  if (!article) return [];
 
-  const alternates: HreflangAlternate[] = LOCALES.map((locale) => ({
+  const localeAlternates = LOCALES.filter(
+    (locale) =>
+      hasArticleTranslation(article, locale.code) &&
+      isIndexableRoute(locale.code, basePath),
+  ).map((locale) => ({
     hreflang: locale.hreflang,
     href: absoluteSiteUrl(localizePath(locale.code, basePath)),
   }));
-  alternates.push({ hreflang: 'x-default', href: absoluteSiteUrl(basePath) });
-  return alternates;
+  if (localeAlternates.length < 2) return [];
+  if (isIndexableRoute(DEFAULT_LOCALE, basePath)) {
+    localeAlternates.push({ hreflang: 'x-default', href: absoluteSiteUrl(basePath) });
+  }
+  return localeAlternates;
 }
 
 function cleanPathname(pathname: string): string {
@@ -559,14 +578,16 @@ export function getRouteSEO(pathname: string): RouteSEO {
 
   const localized = entry.localized?.[locale];
 
+  const noindex = entry.noindex === true || !isIndexableRoute(locale, basePath);
+
   return {
     title: localized?.title ?? entry.title,
     description: localized?.description ?? entry.description,
     canonicalPath:
       entry.canonicalPath !== undefined ? localizePath(locale, basePath) : undefined,
-    noindex: entry.noindex,
+    noindex,
     locale,
-    alternates: entry.noindex ? [] : buildHreflangAlternates(basePath),
+    alternates: noindex ? [] : buildHreflangAlternates(basePath),
   };
 }
 
@@ -575,6 +596,7 @@ function notFoundSeo(locale: LocaleCode): RouteSEO {
     title: seoRegistry['404'].title,
     description: seoRegistry['404'].description,
     noindex: true,
+    nofollow: true,
     locale,
     alternates: [],
   };
@@ -650,7 +672,7 @@ export function buildSeoHeadSpec(seo: RouteSEO): SeoHeadSpec {
   return {
     title: seo.title,
     description: seo.description,
-    robots: seo.noindex ? 'noindex, nofollow' : 'index, follow',
+    robots: seo.noindex ? (seo.nofollow === true ? 'noindex, nofollow' : 'noindex, follow') : 'index, follow',
     canonicalUrl,
     htmlLang: getLocaleDefinition(seo.locale).htmlLang,
     og: {

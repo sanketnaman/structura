@@ -1,5 +1,6 @@
 import type { LocaleCode } from '../i18n/config';
 import { localizePath } from '../i18n/routing';
+import { isIndexableRoute } from '../indexing';
 import type { HreflangAlternate, RouteSEO } from '../seo';
 import {
   articleBasePath,
@@ -58,7 +59,7 @@ export function resolveArticleRouteSEO(
     // Self-referencing localized path: each language version is its own
     // canonical, which is what makes the hreflang cluster reciprocal.
     canonicalPath: localizePath(locale, articleBasePath(article.slug)),
-    noindex: false,
+    noindex: !isIndexableRoute(locale, basePath),
     locale,
     alternates,
     image: {

@@ -13,7 +13,8 @@ import {
   type PrerenderResult,
 } from '../scripts/prerender';
 import { render } from '../src/entry-server';
-import { sitemapEntries } from '../src/lib/sitemap';
+import { sitemapEntries, allRouteEntries } from '../src/lib/sitemap';
+import { isIndexableRoute } from '../src/lib/indexing';
 import { buildSeoHeadSpec, getRouteSEO } from '../src/lib/seo';
 import { buildStructuredDataSchemas } from '../src/lib/structuredData';
 import { getLocaleDefinition } from '../src/lib/i18n/config';
@@ -21,6 +22,8 @@ import { parseLocalePath } from '../src/lib/i18n/routing';
 import { translate } from '../src/lib/i18n/translate';
 import {
   ARTICLE_REGISTRY,
+  getArticleBySlug,
+  hasArticleTranslation,
   hasFullArticleTranslationSet,
   resolveArticleForLocale,
 } from '../src/lib/blog/registry';
@@ -36,9 +39,11 @@ import { BRICK_FAQ_QUESTION_KEYS } from '../src/lib/calculators/brick/faq';
  * URLs, no duplicate tags, and byte-identical determinism across repeated
  * generation.
  *
- * The path list is the 86 sitemap URLs: 14 page routes plus the 4
- * articles (3 full translations + 1 Spanish-only), each across the 5 locales.
- * The Spanish-only article only produces `/es/blog/...`, so 85 + 1 = 86.
+ * The path list is every registered route: 14 page routes plus the 4
+ * articles (3 full translations + 1 Spanish-only), each across the 5
+ * locales. The Spanish-only article only produces `/es/blog/...`, so
+ * 85 + 1 = 86. Prerender keeps all of them even though sitemap.xml now
+ * lists only the indexable en/es subset.
  */
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -193,8 +198,10 @@ afterAll(() => {
 });
 
 describe('route enumeration and output paths', () => {
-  it('enumerates the 86 sitemap routes with unique output paths (85 + 1 new es-only blog post)', () => {
-    expect(sitemapEntries()).toHaveLength(86);
+  it('enumerates all 86 prerender routes with unique output paths (85 + 1 new es-only blog post)', () => {
+    // Prerender builds every route; only the indexable subset reaches the sitemap.
+    expect(allRouteEntries()).toHaveLength(86);
+    expect(sitemapEntries()).toHaveLength(28);
     expect(urlPaths).toHaveLength(86);
     expect(new Set(urlPaths).size).toBe(86);
     expect(new Set(expectations.map((e) => e.outputPath)).size).toBe(86);
@@ -320,23 +327,45 @@ describe('head validation for all 86 documents', () => {
     expect(failures).toEqual([]);
   });
 
-  it('advertises the full 6-entry hreflang cluster on every document', () => {
+  it('advertises only the indexable hreflang cluster on every document', () => {
     const failures: string[] = [];
     for (const expectation of expectations) {
       const html = docFor(expectation.urlPath);
       const hreflangs = extractHreflangs(html);
-      const { locale } = parseLocalePath(expectation.urlPath);
+      const { locale, basePath } = parseLocalePath(expectation.urlPath);
 
-      // Spanish-only articles (no full translation set) have 0 hreflang entries.
-      const expectedHreflangCount = expectation.isArticle && expectation.urlPath.includes('/es/blog/cuanto-concreto') ? 0 : 6;
+      // Cluster members are the indexable locales (en, es) that actually
+      // exist for this path; fewer than two survivors means no cluster.
+      // Non-article routes only publish one when their own locale is
+      // indexable, articles publish the basePath cluster from any locale.
+      const members = (['en', 'es'] as const).filter((code) => {
+        if (!isIndexableRoute(code, basePath)) return false;
+        if (!expectation.isArticle) return true;
+        const article = getArticleBySlug(basePath.slice('/blog/'.length));
+        return article !== undefined && hasArticleTranslation(article, code);
+      });
+      const localeIsMember = members.some((code) => code === locale);
+      const clusterPublished =
+        (expectation.isArticle || isIndexableRoute(locale, basePath)) && members.length >= 2;
+      const expectedHreflangCount = clusterPublished ? members.length + 1 : 0;
+
       if (hreflangs.length !== expectedHreflangCount) {
         failures.push(`${expectation.urlPath}: ${hreflangs.length} hreflang entries (expected ${expectedHreflangCount})`);
       }
       const self = hreflangs.find(
         (entry) => entry.hreflang === getLocaleDefinition(locale).hreflang,
       );
-      if (expectedHreflangCount > 0 && self?.href !== expectation.canonicalUrl) {
-        failures.push(`${expectation.urlPath}: self alternate ${self?.href} !== canonical`);
+      if (expectedHreflangCount > 0) {
+        if (localeIsMember && self?.href !== expectation.canonicalUrl) {
+          failures.push(`${expectation.urlPath}: self alternate ${self?.href} !== canonical`);
+        }
+        if (!localeIsMember && self !== undefined) {
+          failures.push(`${expectation.urlPath}: ${locale} claims a self alternate while noindex`);
+        }
+        const xDefault = hreflangs.find((entry) => entry.hreflang === 'x-default')?.href;
+        if (xDefault !== `https://mixtally.com${basePath}`) {
+          failures.push(`${expectation.urlPath}: x-default ${xDefault}`);
+        }
       }
       for (const entry of hreflangs) {
         if (entry.href.includes('/en/')) {
@@ -344,11 +373,6 @@ describe('head validation for all 86 documents', () => {
         }
       }
       if (expectation.isArticle && expectedHreflangCount > 0) {
-        const slug = expectation.urlPath.slice(expectation.urlPath.lastIndexOf('/blog/') + 6);
-        const xDefault = hreflangs.find((entry) => entry.hreflang === 'x-default')?.href;
-        if (xDefault !== `https://mixtally.com/blog/${slug}`) {
-          failures.push(`${expectation.urlPath}: x-default ${xDefault}`);
-        }
         const bodyLang = getLocaleDefinition(locale).htmlLang;
         if (!html.includes(`<article lang="${bodyLang}"`)) {
           failures.push(`${expectation.urlPath}: article body is not marked lang="${bodyLang}"`);
@@ -487,19 +511,14 @@ describe('representative routes (all five locales)', () => {
     const html = docFor('/pt/privacy');
     expect(extractTitle(html)).toBe('Política de privacidade — MixTally');
     expect(extract(html, /<html lang="([^"]*)">/)).toBe('pt-BR');
-    expect(extractMeta(html, 'name', 'robots')).toBe('index, follow');
+    // English-only legal page: the Portuguese copy stays live but out of the index.
+    expect(extractMeta(html, 'name', 'robots')).toBe('noindex, follow');
     expect(extractRootContent(html)).toContain(translate('pt', 'privacy.title'));
     expect(extractRootContent(html)).toContain('href="/pt/');
     expect(extractRootContent(html)).not.toContain('href="/privacy"');
     expect(extractTaggedJsonLd(html)).toHaveLength(0);
-    expect(extractHreflangs(html)).toEqual([
-      { hreflang: 'en', href: 'https://mixtally.com/privacy' },
-      { hreflang: 'es', href: 'https://mixtally.com/es/privacy' },
-      { hreflang: 'pt', href: 'https://mixtally.com/pt/privacy' },
-      { hreflang: 'fr', href: 'https://mixtally.com/fr/privacy' },
-      { hreflang: 'de', href: 'https://mixtally.com/de/privacy' },
-      { hreflang: 'x-default', href: 'https://mixtally.com/privacy' },
-    ]);
+    // Fewer than two indexable locales survive for /privacy: no cluster.
+    expect(extractHreflangs(html)).toEqual([]);
   });
 
   it('/fr/calculators/paint-calculator — French calculator', () => {
@@ -569,7 +588,7 @@ describe('blog documents (listing, localized listing, English article, localized
     expect(extractTitle(html)).toBe('Construction Blog — MixTally');
     expect(extract(html, /<html lang="([^"]*)">/)).toBe('en');
     expect(extractMeta(html, 'name', 'robots')).toBe('index, follow');
-    expect(extractHreflangs(html)).toHaveLength(6);
+    expect(extractHreflangs(html)).toHaveLength(3);
 
     const root = extractRootContent(html);
     expect(root).toContain(translate('en', 'blog.title'));
@@ -588,7 +607,7 @@ describe('blog documents (listing, localized listing, English article, localized
     expect(unescapeHtml(extract(html, /<link\s+rel="canonical"\s+href="([^"]*)"/) ?? '')).toBe(
       'https://mixtally.com/es/blog',
     );
-    expect(extractHreflangs(html)).toHaveLength(6);
+    expect(extractHreflangs(html)).toHaveLength(3);
     expect(extractRootContent(html)).toContain(translate('es', 'blog.title'));
   });
 
@@ -600,7 +619,7 @@ describe('blog documents (listing, localized listing, English article, localized
     expect(unescapeHtml(extract(html, /<link\s+rel="canonical"\s+href="([^"]*)"/) ?? '')).toBe(
       `https://mixtally.com${articlePath}`,
     );
-    expect(extractHreflangs(html)).toHaveLength(6);
+    expect(extractHreflangs(html)).toHaveLength(3);
 
     const root = extractRootContent(html);
     expect(root).toContain('<article lang="en"');
@@ -623,7 +642,7 @@ describe('blog documents (listing, localized listing, English article, localized
     expect(unescapeHtml(extract(html, /<link\s+rel="canonical"\s+href="([^"]*)"/) ?? '')).toBe(
       `https://mixtally.com/de${articlePath}`,
     );
-    expect(extractHreflangs(html)).toHaveLength(6);
+    expect(extractHreflangs(html)).toHaveLength(3);
 
     const root = extractRootContent(html);
     expect(root).toContain('<article lang="de"');
@@ -655,9 +674,20 @@ describe('locale-home documents use the trailing-slash URL everywhere', () => {
 
       if (canonical !== expected) failures.push(`${locale}: canonical ${canonical}`);
       if (ogUrl !== expected) failures.push(`${locale}: og:url ${ogUrl}`);
-      if (selfAlternate !== expected) failures.push(`${locale}: hreflang ${selfAlternate}`);
-      if (!sitemapUrls.has(expected)) failures.push(`${locale}: sitemap missing ${expected}`);
       if (canonical.includes(`/en/`)) failures.push(`${locale}: /en/ leaked`);
+
+      // Only indexable locale homes carry a self alternate and a sitemap entry.
+      if (isIndexableRoute(locale, '/')) {
+        if (selfAlternate !== expected) failures.push(`${locale}: hreflang ${selfAlternate}`);
+        if (!sitemapUrls.has(expected)) failures.push(`${locale}: sitemap missing ${expected}`);
+      } else {
+        if (selfAlternate !== undefined) {
+          failures.push(`${locale}: unexpected self alternate ${selfAlternate}`);
+        }
+        if (sitemapUrls.has(expected)) {
+          failures.push(`${locale}: non-indexable home listed in sitemap`);
+        }
+      }
     }
     // English root stays slash-only; its sitemap entry matches too.
     const enHtml = docFor('/');
@@ -673,6 +703,30 @@ describe('locale-home documents use the trailing-slash URL everywhere', () => {
       'https://mixtally.com/es/privacy',
     );
     expect(extractMeta(html, 'property', 'og:url')).toBe('https://mixtally.com/es/privacy');
+  });
+});
+
+describe('non-indexable documents are prerendered but never indexable', () => {
+  const NON_INDEXABLE_DOCUMENTS = [
+    '/de/privacy',
+    '/pt/',
+    '/fr/calculators/paint-calculator',
+  ] as const;
+
+  it('ships noindex, follow, a self canonical and zero hreflang on each of them', () => {
+    const sitemapUrls = new Set(sitemapEntries().map((entry) => entry.url));
+
+    for (const urlPath of NON_INDEXABLE_DOCUMENTS) {
+      const html = docFor(urlPath);
+
+      expect(extractMeta(html, 'name', 'robots'), urlPath).toBe('noindex, follow');
+      expect(extractHreflangs(html), urlPath).toEqual([]);
+      expect(
+        unescapeHtml(extract(html, /<link\s+rel="canonical"\s+href="([^"]*)"/) ?? ''),
+        urlPath,
+      ).toBe(`https://mixtally.com${urlPath}`);
+      expect(sitemapUrls.has(`https://mixtally.com${urlPath}`), urlPath).toBe(false);
+    }
   });
 });
 

@@ -27,6 +27,7 @@ function renderSEO(pathname: string): void {
         description={seo.description}
         canonicalPath={seo.canonicalPath}
         noindex={seo.noindex}
+        nofollow={seo.nofollow}
         locale={seo.locale}
         alternates={seo.alternates}
         image={seo.image}
@@ -54,15 +55,16 @@ afterEach(async () => {
 });
 
 describe('SEO effect (client document.head behavior unchanged)', () => {
-  it('writes the full localized head for /pt/privacy', () => {
+  it('writes the localized head for /pt/privacy as a noindex, follow document', () => {
     renderSEO('/pt/privacy');
 
     expect(document.title).toBe('Política de privacidade — MixTally');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
       'Leia a política de privacidade do MixTally sobre uso do site, dados das calculadoras, cookies, análise de dados, publicidade e práticas de privacidade.',
     );
+    // /privacy is English-only in the index, so the Portuguese copy is noindex.
     expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
-      'index, follow',
+      'noindex, follow',
     );
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       'https://mixtally.com/pt/privacy',
@@ -86,10 +88,11 @@ describe('SEO effect (client document.head behavior unchanged)', () => {
       'Política de privacidade — MixTally',
     );
     expect(document.documentElement.lang).toBe('pt-BR');
-    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(6);
+    // Fewer than two indexable locales survive for /privacy, so no cluster.
+    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(0);
     expect(
-      document.querySelector('link[rel="alternate"][hreflang="x-default"]')?.getAttribute('href'),
-    ).toBe('https://mixtally.com/privacy');
+      document.querySelector('link[rel="alternate"][hreflang="x-default"]'),
+    ).toBeNull();
   });
 
   it('upserts in place (no duplicate tags) across route changes', () => {
@@ -99,7 +102,7 @@ describe('SEO effect (client document.head behavior unchanged)', () => {
     expect(document.title).toBe('Política de privacidad — MixTally');
     expect(document.querySelectorAll('meta[name="description"]')).toHaveLength(1);
     expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
-    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(6);
+    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(0);
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       'https://mixtally.com/es/privacy',
     );
@@ -117,6 +120,18 @@ describe('SEO effect (client document.head behavior unchanged)', () => {
     expect(document.querySelector('link[rel="canonical"]')).toBeNull();
     expect(document.querySelector('meta[property="og:url"]')).toBeNull();
     expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(0);
+  });
+
+  it('writes noindex, nofollow on a freshly hydrated 404 head', () => {
+    renderSEO('/definitely-not-a-page');
+
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
+      'noindex, nofollow',
+    );
+    expect(document.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(document.querySelector('meta[property="og:url"]')).toBeNull();
+    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(0);
+    expect(document.documentElement.lang).toBe('en');
   });
 
   it('writes the article og/twitter image set and removes it on the next route', () => {
@@ -145,7 +160,7 @@ describe('SEO effect (client document.head behavior unchanged)', () => {
     expect(
       document.querySelector('meta[name="twitter:image:alt"]')?.getAttribute('content'),
     ).toBe(article.ogImage.alt);
-    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(6);
+    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(3);
     expect(
       document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
     ).toBe(`https://mixtally.com/blog/${article.slug}`);

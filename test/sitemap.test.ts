@@ -13,6 +13,7 @@ import {
   localizedArticleMirrorPaths,
 } from '../src/lib/blog/registry';
 import { absoluteSiteUrl, getRouteSEO, seoRegistry } from '../src/lib/seo';
+import { isIndexableRoute } from '../src/lib/indexing';
 import { buildSitemapXml, sitemapEntries } from '../src/lib/sitemap';
 
 const DOMAIN = siteConfig.domain;
@@ -83,25 +84,32 @@ describe('sitemap.xml structure', () => {
 
 describe('sitemap URL set', () => {
   it('contains exactly 86 URLs', () => {
-    expect(locs).toHaveLength(86);
+    expect(locs).toHaveLength(28);
   });
 
   it('contains the expected URL count for every locale (14 pages + available articles)', () => {
     for (const locale of LOCALE_ORDER) {
       const forLocale = locs.filter((loc) => parseLocalePath(urlPath(loc)).locale === locale);
-      const articleCount = ARTICLE_REGISTRY.filter((a) => hasArticleTranslation(a, locale)).length;
-      expect(forLocale, locale).toHaveLength(PAGE_ROUTE_PATHS.length + articleCount);
+      const pageCount = PAGE_ROUTE_PATHS.filter((basePath) =>
+        isIndexableRoute(locale, basePath),
+      ).length;
+      const articleCount = ARTICLE_REGISTRY.filter(
+        (a) => hasArticleTranslation(a, locale) && isIndexableRoute(locale, `/blog/${a.slug}`),
+      ).length;
+      expect(forLocale, locale).toHaveLength(pageCount + articleCount);
     }
   });
 
   it('lists routes first then that locale’s articles, in PAGE_ROUTE_PATHS order', () => {
     const expected = LOCALE_ORDER.flatMap((locale) => {
-      const paths = PAGE_ROUTE_PATHS.map((basePath) =>
-        absoluteSiteUrl(localizePath(locale, basePath)),
+      const paths = PAGE_ROUTE_PATHS.filter((basePath) => isIndexableRoute(locale, basePath)).map(
+        (basePath) => absoluteSiteUrl(localizePath(locale, basePath)),
       );
       const articlesForLocale = ARTICLE_BASE_PATHS.filter((basePath) => {
         const article = getArticleBySlug(basePath.slice('/blog/'.length));
-        return article && hasArticleTranslation(article, locale);
+        return (
+          article && hasArticleTranslation(article, locale) && isIndexableRoute(locale, basePath)
+        );
       }).map((basePath) => absoluteSiteUrl(localizePath(locale, basePath)));
 
       return [...paths, ...articlesForLocale];
@@ -118,13 +126,7 @@ describe('sitemap URL set', () => {
 
   it('declares every locale home with a trailing slash (English root unchanged)', () => {
     const homeLocs = locs.filter((loc) => parseLocalePath(urlPath(loc)).basePath === '/');
-    expect(homeLocs).toEqual([
-      `${DOMAIN}/`,
-      `${DOMAIN}/es/`,
-      `${DOMAIN}/pt/`,
-      `${DOMAIN}/fr/`,
-      `${DOMAIN}/de/`,
-    ]);
+    expect(homeLocs).toEqual([`${DOMAIN}/`, `${DOMAIN}/es/`]);
     // …and no non-home URL carries a trailing slash.
     for (const loc of locs.filter((loc) => !homeLocs.includes(loc))) {
       expect(urlPath(loc).endsWith('/'), loc).toBe(false);
@@ -185,7 +187,10 @@ describe('sitemap routes are valid and canonical', () => {
         const article = getArticleBySlug(basePath.slice('/blog/'.length));
         return article && hasArticleTranslation(article, locale);
       });
-      const expectedBasePaths = [...PAGE_ROUTE_PATHS, ...articlesForLocale];
+      const expectedBasePaths = [
+        ...PAGE_ROUTE_PATHS.filter((basePath) => isIndexableRoute(locale, basePath)),
+        ...articlesForLocale.filter((basePath) => isIndexableRoute(locale, basePath)),
+      ];
       expect([...basePathSet].sort(), locale).toEqual([...expectedBasePaths].sort());
     }
     expect(registeredPath(`${DOMAIN}/`)).toBe('/');
@@ -197,7 +202,7 @@ describe('article URLs in the sitemap', () => {
     for (const locale of LOCALE_ORDER) {
       for (const article of ARTICLE_REGISTRY) {
         const url = absoluteSiteUrl(localizePath(locale, `/blog/${article.slug}`));
-        if (hasArticleTranslation(article, locale)) {
+        if (hasArticleTranslation(article, locale) && isIndexableRoute(locale, `/blog/${article.slug}`)) {
           expect(locs).toContain(url);
         } else {
           expect(locs).not.toContain(url);
@@ -210,7 +215,11 @@ describe('article URLs in the sitemap', () => {
   });
 
   it('lists every localized article mirror exactly once, with no category query string', () => {
-    for (const mirror of localizedArticleMirrorPaths()) {
+    const indexableMirrors = localizedArticleMirrorPaths().filter((mirror) => {
+      const { locale, basePath } = parseLocalePath(mirror);
+      return isIndexableRoute(locale, basePath);
+    });
+    for (const mirror of indexableMirrors) {
       expect(locs).toContain(`${DOMAIN}${mirror}`);
     }
     expect(locs.some((loc) => loc.includes('?'))).toBe(false);
@@ -220,13 +229,19 @@ describe('article URLs in the sitemap', () => {
     const urlBlocks = xml.match(/<url>[\s\S]*?<\/url>/g) ?? [];
     const blocksWithLastmod = urlBlocks.filter((block) => block.includes('<lastmod>'));
     const totalArticleTranslations = LOCALE_ORDER.reduce((sum, locale) => {
-      return sum + ARTICLE_REGISTRY.filter((a) => hasArticleTranslation(a, locale)).length;
+      return (
+        sum +
+        ARTICLE_REGISTRY.filter(
+          (a) => hasArticleTranslation(a, locale) && isIndexableRoute(locale, `/blog/${a.slug}`),
+        ).length
+      );
     }, 0);
     expect(blocksWithLastmod).toHaveLength(totalArticleTranslations);
 
     for (const locale of LOCALE_ORDER) {
       for (const article of ARTICLE_REGISTRY) {
         if (!hasArticleTranslation(article, locale)) continue;
+        if (!isIndexableRoute(locale, `/blog/${article.slug}`)) continue;
         const loc = absoluteSiteUrl(localizePath(locale, `/blog/${article.slug}`));
         const block = urlBlocks.find((candidate) => candidate.includes(`<loc>${loc}</loc>`));
         expect(block, loc).toBeDefined();
@@ -245,11 +260,16 @@ describe('article URLs in the sitemap', () => {
 describe('sitemap entries (generator)', () => {
   it('derives 86 entries from PAGE_ROUTE_PATHS plus the articles across the 5 locales', () => {
     const entries = sitemapEntries();
-    const totalArticles = LOCALE_ORDER.reduce(
-      (sum, loc) => sum + ARTICLE_REGISTRY.filter((a) => hasArticleTranslation(a, loc)).length,
+    const expectedCount = LOCALE_ORDER.reduce(
+      (sum, loc) =>
+        sum +
+        PAGE_ROUTE_PATHS.filter((basePath) => isIndexableRoute(loc, basePath)).length +
+        ARTICLE_REGISTRY.filter(
+          (a) => hasArticleTranslation(a, loc) && isIndexableRoute(loc, `/blog/${a.slug}`),
+        ).length,
       0,
     );
-    expect(entries).toHaveLength(PAGE_ROUTE_PATHS.length * LOCALE_ORDER.length + totalArticles);
+    expect(entries).toHaveLength(expectedCount);
     expect(entries.every((entry) => entry.url.startsWith(DOMAIN))).toBe(true);
     expect(new Set(entries.map((entry) => entry.url)).size).toBe(entries.length);
   });
@@ -257,7 +277,11 @@ describe('sitemap entries (generator)', () => {
   it('carries lastmod only on article entries', () => {
     const withLastmod = sitemapEntries().filter((entry) => entry.lastmod !== undefined);
     const totalArticles = LOCALE_ORDER.reduce(
-      (sum, loc) => sum + ARTICLE_REGISTRY.filter((a) => hasArticleTranslation(a, loc)).length,
+      (sum, loc) =>
+        sum +
+        ARTICLE_REGISTRY.filter(
+          (a) => hasArticleTranslation(a, loc) && isIndexableRoute(loc, `/blog/${a.slug}`),
+        ).length,
       0,
     );
     expect(withLastmod).toHaveLength(totalArticles);

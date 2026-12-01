@@ -134,7 +134,7 @@ describe('client effects over prerendered HTML', () => {
       canonicals: 1,
       ogTotal: 5,
       twitterTotal: 3,
-      hreflangs: 6,
+      hreflangs: 0,
       taggedJsonLd: 3,
       untaggedJsonLd: 1,
     });
@@ -153,13 +153,15 @@ describe('client effects over prerendered HTML', () => {
     expect(
       document.querySelector('meta[property="og:url"]')?.getAttribute('content'),
     ).toBe('https://mixtally.com/de/calculators/concrete-slab-calculator');
-    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(6);
+    // German is out of the index, so the calculator advertises no cluster.
+    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(0);
   });
 
   it('keeps head tags singular for a localized legal route (no JSON-LD routes)', () => {
     const before = adoptDocument(LEGAL_ROUTE);
     expect(before.taggedJsonLd).toBe(0);
-    expect(before.hreflangs).toBe(6);
+    // /pt/privacy is English-only in the index: no hreflang cluster at all.
+    expect(before.hreflangs).toBe(0);
     expect(document.documentElement.lang).toBe('pt-BR');
 
     runEffects(LEGAL_ROUTE);
@@ -169,7 +171,7 @@ describe('client effects over prerendered HTML', () => {
     expect(
       document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
     ).toBe('https://mixtally.com/pt/privacy');
-    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(6);
+    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(0);
   });
 
   it('replaces prerendered JSON-LD 1:1 when the route changes (never accumulates)', () => {

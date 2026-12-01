@@ -7,6 +7,7 @@ import {
   seoRegistry,
 } from '../src/lib/seo';
 import { buildStructuredDataSchemas } from '../src/lib/structuredData';
+import { isIndexableRoute } from '../src/lib/indexing';
 import { sitemapEntries } from '../src/lib/sitemap';
 import { siteConfig } from '../src/lib/config/site';
 import { ARTICLE_REGISTRY, articleBasePath, resolveArticleForLocale } from '../src/lib/blog/registry';
@@ -72,7 +73,9 @@ describe('Localized canonical URLs', () => {
         const seo = getRouteSEO(expected);
         expect(seo.canonicalPath, `${locale} ${basePath}`).toBe(expected);
         expect(seo.locale).toBe(locale);
-        expect(seo.noindex).toBeFalsy();
+        expect(seo.noindex, `${locale} ${basePath}`).toBe(
+          !isIndexableRoute(locale, basePath),
+        );
       }
     }
   });
@@ -138,43 +141,37 @@ describe('locale-home URLs consistently use the trailing slash', () => {
   });
 
   it('lists the trailing-slash locale homes in every hreflang cluster', () => {
-    // Home cluster: every locale home entry carries the trailing slash.
+    // Home cluster: only the indexable locales (en, es, x-default) carry an entry.
     const homeAlternates = buildSeoHeadSpec(getRouteSEO('/')).hreflangs;
+    expect(homeAlternates.map((a) => a.hreflang)).toEqual(['en', 'es', 'x-default']);
     for (const locale of LOCALIZED_LOCALES) {
       expect(homeAlternates.find((a) => a.hreflang === locale)?.href, locale).toBe(
-        `${DOMAIN}/${locale}/`,
+        locale === 'es' ? `${DOMAIN}/${locale}/` : undefined,
       );
     }
     expect(homeAlternates.find((a) => a.hreflang === 'en')?.href).toBe(`${DOMAIN}/`);
     expect(homeAlternates.find((a) => a.hreflang === 'x-default')?.href).toBe(`${DOMAIN}/`);
 
-    // Deep-page cluster: localized non-home URLs stay slash-free.
+    // Deep-page cluster: /privacy is English-only, so only one locale survives
+    // and the whole cluster is abandoned rather than claiming an alternation.
     const privacyAlternates = buildSeoHeadSpec(getRouteSEO('/privacy')).hreflangs;
+    expect(privacyAlternates).toEqual([]);
     for (const locale of LOCALIZED_LOCALES) {
-      expect(privacyAlternates.find((a) => a.hreflang === locale)?.href, locale).toBe(
-        `${DOMAIN}/${locale}/privacy`,
-      );
+      expect(privacyAlternates.find((a) => a.hreflang === locale)?.href, locale).toBeUndefined();
     }
-    expect(privacyAlternates.find((a) => a.hreflang === 'en')?.href).toBe(`${DOMAIN}/privacy`);
-    expect(privacyAlternates.find((a) => a.hreflang === 'x-default')?.href).toBe(
-      `${DOMAIN}/privacy`,
-    );
+    expect(privacyAlternates.find((a) => a.hreflang === 'en')?.href).toBeUndefined();
+    expect(privacyAlternates.find((a) => a.hreflang === 'x-default')?.href).toBeUndefined();
   });
 
   it('publishes the same trailing-slash URLs in the sitemap', () => {
     const homeEntries = sitemapEntries().filter((entry) => entry.basePath === '/');
-    expect(homeEntries.map((entry) => entry.url)).toEqual([
-      `${DOMAIN}/`,
+    expect(homeEntries.map((entry) => entry.url)).toEqual([`${DOMAIN}/`, `${DOMAIN}/es/`]);
+    expect(sitemapEntries().find((e) => e.locale === 'es' && e.basePath === '/')?.url).toBe(
       `${DOMAIN}/es/`,
-      `${DOMAIN}/pt/`,
-      `${DOMAIN}/fr/`,
-      `${DOMAIN}/de/`,
-    ]);
-    for (const locale of LOCALIZED_LOCALES) {
-      expect(sitemapEntries().find((e) => e.locale === locale && e.basePath === '/')?.url).toBe(
-        `${DOMAIN}/${locale}/`,
-      );
-    }
+    );
+    expect(sitemapEntries().find((e) => e.locale === 'pt' && e.basePath === '/')).toBeUndefined();
+    expect(sitemapEntries().find((e) => e.locale === 'fr' && e.basePath === '/')).toBeUndefined();
+    expect(sitemapEntries().find((e) => e.locale === 'de' && e.basePath === '/')).toBeUndefined();
   });
 
   it('emits the trailing-slash URL in the localized home JSON-LD', () => {
@@ -204,31 +201,23 @@ describe('hreflang alternates', () => {
     expect(alternates).toEqual([
       { hreflang: 'en', href: `${siteConfig.domain}${base}` },
       { hreflang: 'es', href: `${siteConfig.domain}/es${base}` },
-      { hreflang: 'pt', href: `${siteConfig.domain}/pt${base}` },
-      { hreflang: 'fr', href: `${siteConfig.domain}/fr${base}` },
-      { hreflang: 'de', href: `${siteConfig.domain}/de${base}` },
       { hreflang: 'x-default', href: `${siteConfig.domain}${base}` },
     ]);
   });
 
   it('generates the same reciprocal set from any member of the cluster', () => {
     const english = getRouteSEO('/guides').alternates;
-    for (const locale of LOCALIZED_LOCALES) {
-      expect(getRouteSEO(`/${locale}/guides`).alternates).toEqual(english);
+    expect(getRouteSEO('/es/guides').alternates).toEqual(english);
+    // pt/fr/de are out of the index, so they advertise no cluster at all.
+    for (const locale of ['pt', 'fr', 'de'] as const) {
+      expect(getRouteSEO(`/${locale}/guides`).alternates, locale).toEqual([]);
     }
-    expect(english).toHaveLength(6);
-    expect(english.map((entry) => entry.hreflang)).toEqual([
-      'en',
-      'es',
-      'pt',
-      'fr',
-      'de',
-      'x-default',
-    ]);
+    expect(english).toHaveLength(3);
+    expect(english.map((entry) => entry.hreflang)).toEqual(['en', 'es', 'x-default']);
     expect(english[0].href).toBe(`${siteConfig.domain}/guides`);
-    expect(english[5].href).toBe(`${siteConfig.domain}/guides`);
+    expect(english[2].href).toBe(`${siteConfig.domain}/guides`);
     expect(getRouteSEO('/').alternates[0].href).toBe(`${siteConfig.domain}/`);
-    expect(getRouteSEO('/es').alternates[5].href).toBe(`${siteConfig.domain}/`);
+    expect(getRouteSEO('/es').alternates[2].href).toBe(`${siteConfig.domain}/`);
   });
 
   it('always uses absolute https URLs without query parameters', () => {
@@ -473,23 +462,23 @@ describe('Article SEO (fully translated bodies)', () => {
       const path = locale === 'en' ? basePath : `/${locale}${basePath}`;
       const seo = getRouteSEO(path);
       const resolved = resolveArticleForLocale(article, locale);
+      const indexable = isIndexableRoute(locale, basePath);
 
       expect(seo.canonicalPath, path).toBe(path);
-      expect(seo.noindex, path).toBeFalsy();
+      expect(seo.noindex, path).toBe(!indexable);
       expect(seo.locale, path).toBe(locale);
       expect(seo.title, path).toBe(`${resolved.title} — MixTally`);
       expect(seo.description, path).toBe(resolved.description);
 
+      // The cluster is built from the English base path and only ever lists
+      // indexable members (en, es, x-default) — never pt/fr/de.
       expect(seo.alternates.map((entry) => entry.hreflang), path).toEqual([
         'en',
         'es',
-        'pt',
-        'fr',
-        'de',
         'x-default',
       ]);
       expect(seo.alternates.find((entry) => entry.hreflang === locale)?.href, path).toBe(
-        `${siteConfig.domain}${path}`,
+        indexable ? `${siteConfig.domain}${path}` : undefined,
       );
       expect(seo.alternates.find((entry) => entry.hreflang === 'x-default')?.href, path).toBe(
         `${siteConfig.domain}${basePath}`,

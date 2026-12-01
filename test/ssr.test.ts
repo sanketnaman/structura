@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '../src/entry-server';
 import { buildSeoHeadSpec, getRouteSEO } from '../src/lib/seo';
+import { isIndexableRoute } from '../src/lib/indexing';
 import { buildStructuredDataSchemas } from '../src/lib/structuredData';
 import { translate } from '../src/lib/i18n/translate';
 import { BRICK_FAQ_QUESTION_KEYS } from '../src/lib/calculators/brick/faq';
@@ -132,7 +133,9 @@ describe('buildSeoHeadSpec', () => {
     expect(spec.description).toBe(
       'Leia a política de privacidade do MixTally sobre uso do site, dados das calculadoras, cookies, análise de dados, publicidade e práticas de privacidade.',
     );
-    expect(spec.robots).toBe('index, follow');
+    expect(spec.robots).toBe(
+      isIndexableRoute('pt', '/privacy') ? 'index, follow' : 'noindex, follow',
+    );
     expect(spec.canonicalUrl).toBe('https://mixtally.com/pt/privacy');
     expect(spec.htmlLang).toBe('pt-BR');
     expect(spec.og).toEqual({
@@ -154,14 +157,9 @@ describe('buildSeoHeadSpec', () => {
   it('returns all six reciprocal hreflang entries for a localized route', () => {
     const spec = buildSeoHeadSpec(getRouteSEO('/pt/privacy'));
 
-    expect(spec.hreflangs).toEqual([
-      { hreflang: 'en', href: 'https://mixtally.com/privacy' },
-      { hreflang: 'es', href: 'https://mixtally.com/es/privacy' },
-      { hreflang: 'pt', href: 'https://mixtally.com/pt/privacy' },
-      { hreflang: 'fr', href: 'https://mixtally.com/fr/privacy' },
-      { hreflang: 'de', href: 'https://mixtally.com/de/privacy' },
-      { hreflang: 'x-default', href: 'https://mixtally.com/privacy' },
-    ]);
+    // `/pt/privacy` is not indexable (pt is out of the index and /privacy is
+    // English-only), so it must advertise no hreflang cluster at all.
+    expect(spec.hreflangs).toEqual([]);
   });
 
   it('keeps the English home canonical on the trailing-slash root form', () => {
@@ -170,7 +168,7 @@ describe('buildSeoHeadSpec', () => {
     expect(spec.canonicalUrl).toBe('https://mixtally.com/');
     expect(spec.og.url).toBe('https://mixtally.com/');
     expect(spec.htmlLang).toBe('en');
-    expect(spec.hreflangs).toHaveLength(6);
+    expect(spec.hreflangs).toHaveLength(3);
     expect(spec.hreflangs.find((a) => a.hreflang === 'x-default')?.href).toBe(
       'https://mixtally.com/',
     );

@@ -456,7 +456,7 @@ describe('Article SEO (fully translated bodies)', () => {
   const article = ARTICLE_REGISTRY[0];
   const basePath = articleBasePath(article.slug);
 
-  it('self-canonicalizes each locale with its own copy and the full hreflang cluster', () => {
+  it('self-canonicalizes each locale with its own copy and the policy hreflang cluster', () => {
     const locales = ['en', ...LOCALIZED_LOCALES] as const;
     for (const locale of locales) {
       const path = locale === 'en' ? basePath : `/${locale}${basePath}`;
@@ -471,17 +471,16 @@ describe('Article SEO (fully translated bodies)', () => {
       expect(seo.description, path).toBe(resolved.description);
 
       // The cluster is built from the English base path and only ever lists
-      // indexable members (en, es, x-default) — never pt/fr/de.
-      expect(seo.alternates.map((entry) => entry.hreflang), path).toEqual([
-        'en',
-        'es',
-        'x-default',
-      ]);
+      // indexable members (en, es, x-default) — never pt/fr/de. A non-indexable
+      // article route advertises no cluster at all.
+      expect(seo.alternates.map((entry) => entry.hreflang), path).toEqual(
+        indexable ? ['en', 'es', 'x-default'] : [],
+      );
       expect(seo.alternates.find((entry) => entry.hreflang === locale)?.href, path).toBe(
         indexable ? `${siteConfig.domain}${path}` : undefined,
       );
       expect(seo.alternates.find((entry) => entry.hreflang === 'x-default')?.href, path).toBe(
-        `${siteConfig.domain}${basePath}`,
+        indexable ? `${siteConfig.domain}${basePath}` : undefined,
       );
       for (const alternate of seo.alternates) {
         expect(alternate.href, alternate.href).not.toContain('/en/');

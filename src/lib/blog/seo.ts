@@ -22,8 +22,8 @@ import type { ArticleDefinition } from './types';
  *    English, `/es/blog/<slug>` for Spanish, and so on;
  *  - the title, description and social text come from the localized copy, so
  *    `<title>` and `og:description` match the rendered language;
- *  - `alternates` carries the full reciprocal hreflang cluster (`en`, `es`,
- *    `pt`, `fr`, `de` plus `x-default` → English). It is assembled by
+ *  - `alternates` carries the en, es and x-default cluster for indexable
+ *    locales, and is empty for non-indexable (noindex) routes. It is assembled by
  *    `buildArticleHreflangAlternates` in `lib/seo.ts` and passed in here, so
  *    this module keeps a type-only dependency on `../seo` and introduces no
  *    runtime import cycle with the SEO registry.
@@ -61,7 +61,7 @@ export function resolveArticleRouteSEO(
     canonicalPath: localizePath(locale, articleBasePath(article.slug)),
     noindex: !isIndexableRoute(locale, basePath),
     locale,
-    alternates,
+    alternates: !isIndexableRoute(locale, basePath) ? [] : alternates,
     image: {
       src: article.ogImage.src,
       width: article.ogImage.width,

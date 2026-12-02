@@ -30,6 +30,7 @@ import {
 } from '../src/lib/blog/types';
 import { articleSeoTitle, resolveArticleRouteSEO } from '../src/lib/blog/seo';
 import { getRouteSEO } from '../src/lib/seo';
+import { isIndexableRoute } from '../src/lib/indexing';
 import { localizePath } from '../src/lib/i18n/routing';
 import { siteConfig } from '../src/lib/config/site';
 
@@ -394,7 +395,7 @@ describe('Article translations', () => {
 });
 
 describe('Article SEO resolution', () => {
-  it('self-canonicalizes per locale with the localized copy and full hreflang', () => {
+  it('self-canonicalizes per locale with the localized copy and policy hreflang', () => {
     for (const locale of ['en', 'es', 'pt', 'fr', 'de'] as const) {
       const seo = getRouteSEO(localizePath(locale, articleBasePath(article.slug)));
       const resolved = resolveArticleForLocale(article, locale);
@@ -403,7 +404,8 @@ describe('Article SEO resolution', () => {
       expect(seo.description, locale).toBe(resolved.description);
       expect(seo.canonicalPath, locale).toBe(localizePath(locale, articleBasePath(article.slug)));
       expect(seo.locale, locale).toBe(locale);
-      expect(seo.noindex, locale).toBe(false);
+      const indexable = isIndexableRoute(locale, articleBasePath(article.slug));
+      expect(seo.noindex, locale).toBe(!indexable);
       expect(seo.ogType, locale).toBe('article');
       expect(seo.image, locale).toEqual({
         src: resolved.ogImage.src,
@@ -412,20 +414,19 @@ describe('Article SEO resolution', () => {
         alt: resolved.ogImage.alt,
       });
 
-      expect(seo.alternates.map((entry) => entry.hreflang), locale).toEqual([
-        'en',
-        'es',
-        'pt',
-        'fr',
-        'de',
-        'x-default',
-      ]);
+      expect(seo.alternates.map((entry) => entry.hreflang), locale).toEqual(
+        indexable ? ['en', 'es', 'x-default'] : [],
+      );
       expect(
         seo.alternates.find((entry) => entry.hreflang === locale)?.href,
         locale,
-      ).toBe(`${siteConfig.domain}${localizePath(locale, articleBasePath(article.slug))}`);
+      ).toBe(
+        indexable
+          ? `${siteConfig.domain}${localizePath(locale, articleBasePath(article.slug))}`
+          : undefined,
+      );
       expect(seo.alternates.find((entry) => entry.hreflang === 'x-default')?.href, locale).toBe(
-        `${siteConfig.domain}${articleBasePath(article.slug)}`,
+        indexable ? `${siteConfig.domain}${articleBasePath(article.slug)}` : undefined,
       );
       for (const alternate of seo.alternates) {
         expect(alternate.href.startsWith(`${siteConfig.domain}/`), alternate.href).toBe(true);

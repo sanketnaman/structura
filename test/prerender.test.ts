@@ -336,8 +336,8 @@ describe('head validation for all 86 documents', () => {
 
       // Cluster members are the indexable locales (en, es) that actually
       // exist for this path; fewer than two survivors means no cluster.
-      // Non-article routes only publish one when their own locale is
-      // indexable, articles publish the basePath cluster from any locale.
+      // A cluster is published only when the document's own route is
+      // indexable — noindex documents never advertise hreflang.
       const members = (['en', 'es'] as const).filter((code) => {
         if (!isIndexableRoute(code, basePath)) return false;
         if (!expectation.isArticle) return true;
@@ -346,7 +346,7 @@ describe('head validation for all 86 documents', () => {
       });
       const localeIsMember = members.some((code) => code === locale);
       const clusterPublished =
-        (expectation.isArticle || isIndexableRoute(locale, basePath)) && members.length >= 2;
+        isIndexableRoute(locale, basePath) && members.length >= 2;
       const expectedHreflangCount = clusterPublished ? members.length + 1 : 0;
 
       if (hreflangs.length !== expectedHreflangCount) {
@@ -642,7 +642,8 @@ describe('blog documents (listing, localized listing, English article, localized
     expect(unescapeHtml(extract(html, /<link\s+rel="canonical"\s+href="([^"]*)"/) ?? '')).toBe(
       `https://mixtally.com/de${articlePath}`,
     );
-    expect(extractHreflangs(html)).toHaveLength(3);
+    // de is out of the index, so the localized article advertises no cluster.
+    expect(extractHreflangs(html)).toHaveLength(0);
 
     const root = extractRootContent(html);
     expect(root).toContain('<article lang="de"');
@@ -711,6 +712,8 @@ describe('non-indexable documents are prerendered but never indexable', () => {
     '/de/privacy',
     '/pt/',
     '/fr/calculators/paint-calculator',
+    '/fr/blog/how-much-paint-do-i-need-for-a-room',
+    '/de/blog/how-to-calculate-concrete-volume-for-a-slab',
   ] as const;
 
   it('ships noindex, follow, a self canonical and zero hreflang on each of them', () => {

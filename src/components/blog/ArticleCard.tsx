@@ -57,17 +57,70 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, featured = fa
   const href = localizePath(locale, articleBasePath(article.slug));
   const published = formatArticleDate(article.publishedAt, locale);
 
+  if (featured) {
+    return (
+      <article className="group grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] overflow-hidden rounded-tech-lg border border-paper-300 dark:border-charcoal-750 bg-white dark:bg-charcoal-850 shadow-tech-card transition-all hover:border-accent/60 hover:shadow-md">
+        <Link
+          to={href}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="relative flex items-center justify-center overflow-hidden bg-paper-100 dark:bg-charcoal-900 aspect-[3/2] border-b lg:border-b-0 lg:border-r border-paper-200 dark:border-charcoal-750"
+        >
+          <img
+            src={article.image.src}
+            alt=""
+            width={article.image.width}
+            height={article.image.height}
+            loading="eager"
+            decoding="async"
+            onError={(event) => {
+              event.currentTarget.style.display = 'none';
+            }}
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </Link>
+
+        <div className="flex flex-1 flex-col justify-center gap-3 p-6 lg:p-8">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-micro font-mono uppercase tracking-wider">
+            <span className="inline-flex items-center rounded-tech bg-accent/10 px-2 py-0.5 text-accent font-semibold">
+              {t(CATEGORY_LABEL_KEYS[article.category])}
+            </span>
+            <span className="text-slate-500 dark:text-slate-400">{published}</span>
+            <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
+              <Clock className="w-3 h-3" />
+              {t('blog.readingTime', { minutes: article.readingTimeMinutes })}
+            </span>
+          </div>
+
+          <h2 className="text-heading-lg font-bold text-slate-900 dark:text-white leading-snug">
+            <Link to={href} className="hover:text-accent transition-colors">
+              {article.title}
+            </Link>
+          </h2>
+
+          <p className="text-caption text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+            {article.excerpt}
+          </p>
+
+          <Link
+            to={href}
+            className="mt-2 inline-flex items-center gap-1.5 text-caption font-mono font-medium text-accent hover:underline"
+          >
+            {t('blog.readArticle')} <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </article>
+    );
+  }
+
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-tech-lg border border-paper-300 dark:border-charcoal-750 bg-white dark:bg-charcoal-850 shadow-tech-card transition-colors hover:border-accent/60">
+    <article className="group flex h-full flex-col overflow-hidden rounded-tech-lg border border-paper-300 dark:border-charcoal-750 bg-white dark:bg-charcoal-850 shadow-tech-card transition-all hover:border-accent/60 hover:shadow-md">
       <Link
         to={href}
         tabIndex={-1}
         aria-hidden="true"
-        className={`relative block overflow-hidden bg-paper-200 dark:bg-charcoal-900 ${
-          featured ? 'h-56 sm:h-72' : 'h-44'
-        }`}
+        className="relative flex items-center justify-center overflow-hidden bg-paper-100 dark:bg-charcoal-900 aspect-[3/2] border-b border-paper-200 dark:border-charcoal-750"
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/45 via-transparent to-transparent z-10" />
         <img
           src={article.image.src}
           alt=""
@@ -78,13 +131,13 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, featured = fa
           onError={(event) => {
             event.currentTarget.style.display = 'none';
           }}
-          className="h-full w-full object-cover transition-transform duration-500"
+          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
         />
       </Link>
 
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-micro font-mono uppercase tracking-wider">
-          <span className="text-accent">{t(CATEGORY_LABEL_KEYS[article.category])}</span>
+      <div className="flex flex-1 flex-col gap-2.5 p-5">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-micro font-mono uppercase tracking-wider">
+          <span className="text-accent font-semibold">{t(CATEGORY_LABEL_KEYS[article.category])}</span>
           <span className="text-slate-500 dark:text-slate-400">{published}</span>
           <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
             <Clock className="w-3 h-3" />
@@ -92,25 +145,19 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, featured = fa
           </span>
         </div>
 
-        <h2
-          className={
-            featured
-              ? 'text-heading-lg font-bold text-slate-900 dark:text-white'
-              : 'text-heading-md font-bold text-slate-900 dark:text-white'
-          }
-        >
+        <h2 className="text-heading-md font-bold text-slate-900 dark:text-white leading-snug">
           <Link to={href} className="hover:text-accent transition-colors">
             {article.title}
           </Link>
         </h2>
 
-        <p className="text-caption text-slate-600 dark:text-slate-400 leading-relaxed">
+        <p className="text-caption text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
           {article.excerpt}
         </p>
 
         <Link
           to={href}
-          className="mt-auto inline-flex items-center gap-1.5 pt-1 text-caption font-mono text-accent hover:underline"
+          className="mt-auto inline-flex items-center gap-1.5 pt-2 text-caption font-mono font-medium text-accent hover:underline"
         >
           {t('blog.readArticle')} <ArrowRight className="w-3.5 h-3.5" />
         </Link>

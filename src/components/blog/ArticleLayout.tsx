@@ -58,7 +58,10 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({ article }) => {
       />
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12 lg:items-start">
-        <article lang={contentLang} className="min-w-0 space-y-8">
+        <article
+          lang={contentLang}
+          className="min-w-0 space-y-8 bg-paper-50/95 dark:bg-charcoal-900/90 border border-paper-300 dark:border-charcoal-750 rounded-tech-lg p-6 sm:p-8 lg:p-10 shadow-tech-card"
+        >
           <header className="space-y-4 border-b border-paper-300 dark:border-charcoal-750 pb-6">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-micro font-mono uppercase tracking-wider">
               <span className="text-accent">{t(CATEGORY_LABEL_KEYS[article.category])}</span>

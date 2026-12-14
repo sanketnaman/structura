@@ -14,5 +14,7 @@ These assets are **original illustrations authored for MixTally**. The first fou
 | es-losa-3x3-m-hero.webp | 1200x630 | Placeholder hero image for Spanish 3x3 slab article | MixTally | Original work, all rights reserved by the project |
 | es-losa-3x3-m-calculo.webp | 1200x900 | Placeholder formula/steps diagram for Spanish 3x3 slab article | MixTally | Original work, all rights reserved by the project |
 | es-losa-3x3-m-premezclado-vs-sacos.webp | 1200x900 | Placeholder ready-mix vs bagged concrete illustration for Spanish 3x3 slab article | MixTally | Original work, all rights reserved by the project |
+| how-many-bricks-fire-pit-hero.webp | 1200x800 | Original isometric hero illustration authored for MixTally fire pit brick quantity article | MixTally | Original work, all rights reserved by the project |
+| fire-pit-centerline-coursing.webp | 1200x800 | Original centerline diameter and running-bond coursing diagram authored for MixTally | MixTally | Original work, all rights reserved by the project |
 
 No attribution to third parties is required because no third-party work is included. If any file is ever replaced with a sourced photograph, record the upstream URL, author and license in this table — the blog test asserts that every image referenced by the article registry is named here.

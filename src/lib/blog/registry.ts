@@ -128,6 +128,21 @@ const LOSA_3X3_PREMEZCLADO_VS_SACOS_FIGURE = {
   height: 600,
 } as const;
 
+/** Original local illustrations authored for the fire-pit bricks article. */
+const FIRE_PIT_HERO_IMAGE = {
+  src: '/images/blog/how-many-bricks-fire-pit-hero.webp',
+  alt: 'Isometric architectural illustration of a 6-course circular red-brick fire pit on a compacted gravel pad with 36 in inside diameter and 96 bricks callouts',
+  width: 1200,
+  height: 800,
+} as const;
+
+const FIRE_PIT_COURSING_FIGURE = {
+  src: '/images/blog/fire-pit-centerline-coursing.webp',
+  alt: 'Top-down and cutaway cross-section diagram of a circular brick fire pit showing centerline diameter, 3/8 in mortar joints, running-bond courses, and an inner steel fire ring liner',
+  width: 1200,
+  height: 800,
+} as const;
+
 const concreteVolumeEs: ArticleTranslation = {
   imageAlt: 'Losa de concreto recién vaciada que se nivela en una obra de construcción preparada',
   ogImageAlt: 'Losa de concreto recién vaciada que se nivela en una obra de construcción preparada',
@@ -5118,12 +5133,1123 @@ const losa3x3Article: ArticleDefinition = {
   ],
 };
 
+const firePitBricksEs: ArticleTranslation = {
+  imageAlt: 'Muro de ladrillo rojo en aparejo de soga con juntas de mortero uniformes',
+  ogImageAlt: 'Muro de ladrillo rojo en aparejo de soga con juntas de mortero uniformes',
+  title: '¿Cuántos ladrillos necesito para hacer una fogata?',
+  description:
+    'Una fogata circular de 90 cm (36 in) y 6 hiladas necesita unos 96 ladrillos (106 con 10 % de merma). Fórmula, tabla por diámetro y consejos de seguridad.',
+  excerpt:
+    'Calcula cuántos ladrillos lleva una fogata circular o cuadrada según su diámetro, altura de hiladas, juntas de mortero y un 10 % de margen para cortes.',
+  readingTimeMinutes: 8,
+  blocks: [
+    {
+      type: 'heading',
+      level: 2,
+      id: 'quick-answer',
+      text: 'Respuesta rápida: una fogata estándar de 36 pulgadas (90 cm)',
+    },
+    {
+      type: 'paragraph',
+      text: 'Para una fogata circular clásica de 36 pulgadas (91 cm) de diámetro interior y 6 hiladas de altura (unos 40 cm / 15,75 in con juntas de mortero de 3/8 in), necesitas aproximadamente 96 ladrillos modulares estándar (16 ladrillos por hilada). Con un 10 % de margen para cortes y piezas dañadas, pide 106 ladrillos (o redondea a 110).',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Resumen del cálculo rápido',
+      body: 'Diámetro interior: 36 in (91 cm) · Pared de una hoja (4 in / 10 cm) · Diámetro medio: 40 in · Circunferencia media: 125,7 in · 16 ladrillos por hilada × 6 hiladas = 96 ladrillos base → 106 ladrillos con 10 % de desperdicio.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Si tu proyecto es más pequeño, más alto o cuadrado, la cantidad cambia rápido. A continuación tienes la fórmula exacta para cualquier diámetro o forma, una tabla de referencia rápida y las reglas de seguridad térmica para elegir el ladrillo correcto.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'round-fire-pit-formula',
+      text: 'Cómo calcular los ladrillos de una fogata circular',
+    },
+    {
+      type: 'paragraph',
+      text: 'Una fogata redonda es un cilindro hueco. El error más habitual es medir solo el diámetro interior o solo el exterior. Si usas el diámetro interior te quedarás corto; si usas el exterior comprarás de más y las juntas quedarán muy abiertas. La medida correcta es el diámetro medio (de centro a centro de la pared):',
+    },
+    {
+      type: 'formula',
+      expression: 'Diámetro medio = Diámetro interior + Espesor del muro',
+      note: 'Para un ladrillo modular estándar de 3,625 in de ancho (4 in nominales), suma 4 in (10 cm) al diámetro interior.',
+    },
+    {
+      type: 'formula',
+      expression: 'Circunferencia media = π × Diámetro medio',
+    },
+    {
+      type: 'formula',
+      expression: 'Ladrillos por hilada = ⌈ Circunferencia media ÷ Largo efectivo del ladrillo ⌉',
+      note: 'Un ladrillo modular de 7,625 in con junta de 3/8 in tiene un largo efectivo de 8 in (20,3 cm).',
+    },
+    {
+      type: 'formula',
+      expression: 'Total de ladrillos = (Ladrillos por hilada × Número de hiladas) × (1 + % desperdicio)',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Define el diámetro interior libre donde arderá la leña (normalmente entre 30 y 42 pulgadas, o 75 a 105 cm).',
+        'Suma el ancho de una hilada (unos 10 cm / 4 in) para obtener el diámetro medio.',
+        'Multiplica por 3,1416 para obtener la circunferencia media y divide entre el largo del ladrillo más su junta (8 in o 20,3 cm). Redondea hacia arriba al entero más cercano.',
+        'Multiplica por la cantidad de hiladas (4 hiladas ≈ 27 cm, 6 hiladas ≈ 40 cm, 8 hiladas ≈ 53 cm) y añade un 10 % de margen.',
+      ],
+    },
+    {
+      type: 'figure',
+      src: FIRE_PIT_COURSING_FIGURE.src,
+      alt: 'Detalle de hiladas de ladrillo trabadas con juntas horizontales y verticales uniformes',
+      caption: 'Las hiladas trabadas (aparejo de soga) reparten el esfuerzo térmico y evitan juntas verticales continuas.',
+      width: FIRE_PIT_COURSING_FIGURE.width,
+      height: FIRE_PIT_COURSING_FIGURE.height,
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'bricks-by-diameter-table',
+      text: 'Tabla de ladrillos según el diámetro de la fogata',
+    },
+    {
+      type: 'paragraph',
+      text: 'Esta tabla asume ladrillos modulares estándar (7,625 × 2,25 × 3,625 in) con juntas de 3/8 in (largo efectivo de 8 in / 20,3 cm) y muro simple de 4 in:',
+    },
+    {
+      type: 'table',
+      headers: ['Diámetro interior', 'Ladrillos / hilada', '4 hiladas (~27 cm)', '6 hiladas (~40 cm)', '8 hiladas (~53 cm)', '6 hiladas + 10 %'],
+      rows: [
+        ['24 in (61 cm)', '11', '44', '66', '88', '73'],
+        ['30 in (76 cm)', '14', '56', '84', '112', '93'],
+        ['36 in (91 cm)', '16', '64', '96', '128', '106'],
+        ['42 in (107 cm)', '18', '72', '108', '144', '119'],
+        ['48 in (122 cm)', '21', '84', '126', '168', '139'],
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'square-and-rectangular-fire-pits',
+      text: 'Fogatas cuadradas y rectangulares',
+    },
+    {
+      type: 'paragraph',
+      text: 'Si prefieres líneas rectas y cero juntas en cuña, el cálculo es todavía más sencillo: suma los cuatro lados por su línea media y divide entre el largo efectivo del ladrillo.',
+    },
+    {
+      type: 'formula',
+      expression: 'Perímetro medio = 2 × (Largo medio + Ancho medio)',
+    },
+    {
+      type: 'paragraph',
+      text: 'Por ejemplo, una fogata cuadrada de 36 × 36 in interiores con muros de 4 in tiene lados medios de 40 × 40 in. Su perímetro medio es 160 in. Dividido entre 8 in da exactamente 20 ladrillos por hilada: 120 ladrillos para 6 hiladas (o 132 con un 10 % de desperdicio). En aparejo trabado, las esquinas alternan el sentido del ladrillo en cada hilada.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'brick-mortar-calculator',
+      title: 'Calcula ladrillos y mortero en la calculadora de albañilería',
+      body: 'Introduce el perímetro de tu fogata como largo del muro, la altura total deseada y el tamaño de tu ladrillo para obtener piezas y sacos de mortero.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'brick-type-and-heat-safety',
+      text: 'Qué tipo de ladrillo usar y seguridad térmica',
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'No expongas ladrillo común o adoquín de concreto al fuego directo',
+      body: 'Los ladrillos de arcilla comunes y los bloques de jardín retienen humedad y pueden astillarse o estallar con el calor directo. Usa ladrillo refractario en la cara interior o instala un anillo metálico protector.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Ladrillo refractario (9 × 4,5 × 2,5 in): soporta fuego directo sin agrietarse. Úsalo para revestir el interior o construir toda la fogata.',
+        'Ladrillo macizo de arcilla cocida: apto para la capa exterior si proteges el interior con un anillo de acero o revestimiento refractario.',
+        'Bloques curvos de muro (pavers): ideales para instalación en seco en el anillo exterior, siempre con aro metálico interior.',
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'mortar-and-waste-allowance',
+      text: 'Mortero necesario y porcentaje de desperdicio',
+    },
+    {
+      type: 'paragraph',
+      text: 'Una fogata circular de 36 pulgadas y 6 hiladas tiene unos 13 pies cuadrados (1,2 m²) de muro. Con juntas de 3/8 in necesitarás aproximadamente 2 a 3 sacos de mortero de 80 lb (36 kg). Para las juntas expuestas al fuego, emplea mortero refractario en lugar de mortero Portland común.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Si armas la fogata en seco sin mortero, no necesitas sacos, pero añade igualmente un 5 % a 10 % extra de ladrillos para reemplazar piezas desportilladas y ajustar el cierre de cada anillo.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'common-mistakes',
+      text: 'Errores frecuentes al estimar ladrillos para una fogata',
+    },
+    {
+      type: 'list',
+      items: [
+        'Calcular con el diámetro interior en lugar del diámetro medio, lo que deja el anillo corto por 2 o 3 ladrillos por hilada.',
+        'Olvidar la altura real de la junta: sin mortero, 6 hiladas miden 13,5 in (34 cm); con juntas de 3/8 in suben a 15,75 in (40 cm).',
+        'No dejar ranuras de ventilación en la primera hilada si usas fogata de leña, lo que reduce el tiro y aumenta el humo.',
+        'Construir directamente sobre césped sin una base compactada de grava triturada de 10 a 15 cm.',
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'faq',
+      text: 'Preguntas frecuentes',
+    },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuántos ladrillos lleva una fogata circular de 3 pies?',
+          answer:
+            'Una fogata de 3 pies (36 in / 91 cm) de diámetro interior y 6 hiladas de alto requiere 96 ladrillos modulares estándar (16 por hilada). Con un 10 % de margen, compra 106 a 110 ladrillos.',
+        },
+        {
+          question: '¿Puedo hacer una fogata sin mortero?',
+          answer:
+            'Sí, sobre todo con bloques curvos o ladrillo refractario de peso alto sobre una base nivelada de grava, siempre que mantengas una altura moderada (4 a 6 hiladas) y uses un anillo metálico interior.',
+        },
+        {
+          question: '¿Cuántas hiladas debe tener una fogata de ladrillo?',
+          answer:
+            'Lo habitual es entre 5 y 6 hiladas (33 a 40 cm de altura) para contener bien las brasas sin bloquear el calor hacia quienes están sentados alrededor.',
+        },
+        {
+          question: '¿Puedo usar bloques de muro de contención o adoquines de concreto?',
+          answer:
+            'Solo para el anillo exterior y si los proteges por dentro con un aro metálico de acero o ladrillo refractario. El concreto y los adoquines comunes pueden astillarse o estallar con el fuego directo.',
+        },
+        {
+          question: '¿A qué distancia de la casa, deck o cerca debe ir una fogata?',
+          answer:
+            'La mayoría de las ordenanzas locales en EE. UU. y guías de seguridad recomiendan al menos 10 a 25 pies (3 a 7,5 m) de distancia respecto a la vivienda, pérgolas, cercas de madera y ramas bajas.',
+        },
+        {
+          question: '¿Necesito una base de grava debajo de la fogata?',
+          answer:
+            'Sí. Una cama compactada de 4 a 6 pulgadas (10 a 15 cm) de grava triturada drena el agua de lluvia, evita asentamientos irregulares y reduce las grietas por heladas.',
+        },
+        {
+          question: '¿Cuántos ladrillos trae un pallet y cuánto cuesta el proyecto?',
+          answer:
+            'Un pallet estándar trae unos 500 a 530 ladrillos modulares, pero para una fogata de 36 pulgadas solo necesitas 106–110 piezas sueltas. A un costo aproximado de $0,75–$1,50 USD por ladrillo de arcilla, el material de ladrillo ronda los $85–$165 USD más $15–$30 USD de mortero y grava.',
+        },
+      ],
+    },
+  ],
+};
+
+const firePitBricksPt: ArticleTranslation = {
+  imageAlt: 'Parede de tijolo vermelho em amarração comum com juntas de argamassa uniformes',
+  ogImageAlt: 'Parede de tijolo vermelho em amarração comum com juntas de argamassa uniformes',
+  title: 'Quantos tijolos preciso para fazer uma fogueira?',
+  description:
+    'Uma fogueira circular de 90 cm (36 pol) e 6 fiadas precisa de cerca de 96 tijolos (106 com 10% de perda). Fórmula, tabela por diâmetro e segurança térmica.',
+  excerpt:
+    'Calcule quantos tijolos vai usar numa fogueira redonda ou quadrada conforme o diâmetro, número de fiadas, junta de argamassa e 10% de margem.',
+  readingTimeMinutes: 8,
+  blocks: [
+    {
+      type: 'heading',
+      level: 2,
+      id: 'quick-answer',
+      text: 'Resposta rápida: fogueira padrão de 36 polegadas (90 cm)',
+    },
+    {
+      type: 'paragraph',
+      text: 'Para uma fogueira circular padrão de 36 polegadas (91 cm) de diâmetro interno e 6 fiadas de altura (cerca de 40 cm / 15,75 pol com juntas de 3/8 pol), você precisa de aproximadamente 96 tijolos modulares padrão (16 tijolos por fiada). Com 10% de margem para cortes e quebras, compre 106 tijolos (ou arredonde para 110).',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Resumo do cálculo rápido',
+      body: 'Diâmetro interno: 36 pol (91 cm) · Parede simples (4 pol / 10 cm) · Diâmetro médio: 40 pol · Circunferência média: 125,7 pol · 16 tijolos por fiada × 6 fiadas = 96 tijolos base → 106 tijolos com 10% de perda.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Se a sua fogueira for menor, mais alta ou quadrada, a quantidade muda bastante. Abaixo estão a fórmula exata para qualquer medida, uma tabela por diâmetro e os cuidados térmicos na escolha do tijolo.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'round-fire-pit-formula',
+      text: 'Como calcular tijolos para uma fogueira redonda',
+    },
+    {
+      type: 'paragraph',
+      text: 'Uma fogueira circular é um cilindro oco. Usar só o diâmetro interno subestima o material, enquanto usar o diâmetro externo superestima. O valor correto é o diâmetro médio (centro a centro da parede):',
+    },
+    {
+      type: 'formula',
+      expression: 'Diâmetro médio = Diâmetro interno + Espessura da parede',
+      note: 'Para um tijolo modular padrão de 3,625 pol de largura (4 pol nominais), some 4 pol (10 cm) ao diâmetro interno.',
+    },
+    {
+      type: 'formula',
+      expression: 'Circunferência média = π × Diâmetro médio',
+    },
+    {
+      type: 'formula',
+      expression: 'Tijolos por fiada = ⌈ Circunferência média ÷ Comprimento efetivo do tijolo ⌉',
+      note: 'Um tijolo modular de 7,625 pol com junta de 3/8 pol tem comprimento efetivo de 8 pol (20,3 cm).',
+    },
+    {
+      type: 'formula',
+      expression: 'Total de tijolos = (Tijolos por fiada × Número de fiadas) × (1 + % perda)',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Defina o diâmetro interno livre para a lenha (normalmente 30 a 42 pol, ou 75 a 105 cm).',
+        'Some a largura da parede (cerca de 10 cm / 4 pol) para achar o diâmetro médio.',
+        'Multiplique por 3,1416 para obter a circunferência média e divida pelo comprimento do tijolo com junta (8 pol ou 20,3 cm), arredondando para cima.',
+        'Multiplique pelo número de fiadas (4 fiadas ≈ 27 cm, 6 fiadas ≈ 40 cm, 8 fiadas ≈ 53 cm) e acrescente 10% de margem.',
+      ],
+    },
+    {
+      type: 'figure',
+      src: FIRE_PIT_COURSING_FIGURE.src,
+      alt: 'Detalhe de fiadas de tijolos em amarração desencontrada com juntas uniformes',
+      caption: 'A amarração desencontrada distribui a dilatação térmica e evita juntas verticais contínuas.',
+      width: FIRE_PIT_COURSING_FIGURE.width,
+      height: FIRE_PIT_COURSING_FIGURE.height,
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'bricks-by-diameter-table',
+      text: 'Tabela de tijolos por diâmetro da fogueira',
+    },
+    {
+      type: 'paragraph',
+      text: 'Valores calculados para tijolos modulares padrão (7,625 × 2,25 × 3,625 pol) com junta de 3/8 pol (comprimento efetivo de 8 pol / 20,3 cm) em parede simples:',
+    },
+    {
+      type: 'table',
+      headers: ['Diâmetro interno', 'Tijolos / fiada', '4 fiadas (~27 cm)', '6 fiadas (~40 cm)', '8 fiadas (~53 cm)', '6 fiadas + 10%'],
+      rows: [
+        ['24 pol (61 cm)', '11', '44', '66', '88', '73'],
+        ['30 pol (76 cm)', '14', '56', '84', '112', '93'],
+        ['36 pol (91 cm)', '16', '64', '96', '128', '106'],
+        ['42 pol (107 cm)', '18', '72', '108', '144', '119'],
+        ['48 pol (122 cm)', '21', '84', '126', '168', '139'],
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'square-and-rectangular-fire-pits',
+      text: 'Fogueiras quadradas e retangulares',
+    },
+    {
+      type: 'paragraph',
+      text: 'Em projetos quadrados ou retangulares, basta somar o perímetro médio dos quatro lados e dividir pelo comprimento efetivo do tijolo:',
+    },
+    {
+      type: 'formula',
+      expression: 'Perímetro médio = 2 × (Comprimento médio + Largura média)',
+    },
+    {
+      type: 'paragraph',
+      text: 'Por exemplo, uma fogueira quadrada com 36 × 36 pol internos e paredes de 4 pol tem lados médios de 40 × 40 pol e perímetro médio de 160 pol. Dividindo por 8 pol, são exatos 20 tijolos por fiada: 120 tijolos para 6 fiadas (ou 132 com 10% de perda).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'brick-mortar-calculator',
+      title: 'Calcule tijolos e argamassa na calculadora de alvenaria',
+      body: 'Informe o perímetro da fogueira como comprimento da parede e a altura total para obter a quantidade exata de tijolos e sacos de argamassa.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'brick-type-and-heat-safety',
+      text: 'Tipo de tijolo e segurança térmica',
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Evite tijolo comum ou bloco de concreto sob fogo direto',
+      body: 'Tijolos comuns e blocos paisagísticos retêm umidade e podem lascar ou rachar com calor intenso. Use tijolo refratário na face interna ou instale um anel metálico.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Tijolo refratário (9 × 4,5 × 2,5 pol): resiste ao fogo direto sem trincar; ideal para revestir o interior.',
+        'Tijolo maciço de barro cozido: funciona na camada externa quando protegido internamente por anel de aço ou revestimento refratário.',
+        'Blocos curvos de muro: práticos para montagem a seco, sempre com anel metálico interno.',
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'mortar-and-waste-allowance',
+      text: 'Argamassa necessária e margem de perda',
+    },
+    {
+      type: 'paragraph',
+      text: 'Uma fogueira de 36 pol com 6 fiadas soma cerca de 1,2 m² (13 sq ft) de alvenaria. Com juntas de 3/8 pol, reserve cerca de 2 a 3 sacos de 36 kg (80 lb) de argamassa. Nas juntas em contato com as chamas, utilize argamassa refratária.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Mesmo numa montagem a seco sem argamassa, inclua de 5% a 10% de tijolos extras para substituir peças lascadas e ajustar o fechamento dos anéis.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'common-mistakes',
+      text: 'Erros comuns ao calcular tijolos para fogueira',
+    },
+    {
+      type: 'list',
+      items: [
+        'Usar o diâmetro interno em vez do diâmetro médio, faltando 2 a 3 tijolos por fiada.',
+        'Ignorar a espessura da junta na altura final (6 fiadas secas têm ~34 cm; com argamassa chegam a ~40 cm).',
+        'Esquecer aberturas de entrada de ar na primeira fiada, o que gera excesso de fumaça.',
+        'Assentar os tijolos direto na grama sem base compactada de brita de 10 a 15 cm.',
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'faq',
+      text: 'Perguntas frequentes',
+    },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quantos tijolos vai em uma fogueira de 3 pés (90 cm)?',
+          answer:
+            'Uma fogueira de 36 pol (91 cm) de diâmetro interno com 6 fiadas consome 96 tijolos modulares padrão (16 por fiada). Com 10% de margem, compre de 106 a 110 tijolos.',
+        },
+        {
+          question: 'Posso montar uma fogueira de tijolos sem argamassa?',
+          answer:
+            'Sim, especialmente com blocos de contenção curvos ou tijolos refratários pesados sobre base nivelada de brita, mantendo altura de 4 a 6 fiadas e um anel metálico interno.',
+        },
+        {
+          question: 'Qual a altura ideal de uma fogueira de tijolos?',
+          answer:
+            'Entre 5 e 6 fiadas (33 a 40 cm) costuma ser o ideal para conter as brasas com segurança sem bloquear o calor para quem está sentado ao redor.',
+        },
+        {
+          question: 'Posso usar blocos de muro de arrimo ou pavers de concreto?',
+          answer:
+            'Apenas no anel externo e com um anel de aço ou revestimento refratário por dentro. Blocos de concreto comuns podem lascar ou estourar sob fogo direto.',
+        },
+        {
+          question: 'Qual a distância segura da casa, deck ou cerca?',
+          answer:
+            'As normas municipais nos EUA e recomendações de segurança geralmente exigem de 10 a 25 pés (3 a 7,5 m) de distância de casas, decks de madeira, cercas e árvores.',
+        },
+        {
+          question: 'Preciso fazer uma base de brita sob a fogueira?',
+          answer:
+            'Sim. Uma camada compactada de 10 a 15 cm (4 a 6 pol) de brita garante drenagem, evita recalques e reduz trincas no inverno.',
+        },
+        {
+          question: 'Quantos tijolos vêm num pallet e quanto custa?',
+          answer:
+            'Um pallet padrão nos EUA tem cerca de 500 a 530 tijolos modulares, mas uma fogueira de 36 pol usa apenas 106–110 unidades avulsas — em média US$ 85–165 pelos tijolos de barro, mais US$ 15–30 de argamassa e brita.',
+        },
+      ],
+    },
+  ],
+};
+
+const firePitBricksFr: ArticleTranslation = {
+  imageAlt: 'Mur de briques rouges en appareil à joints décalés avec joints de mortier réguliers',
+  ogImageAlt: 'Mur de briques rouges en appareil à joints décalés avec joints de mortier réguliers',
+  title: 'Combien de briques faut-il pour construire un foyer extérieur ?',
+  description:
+    'Un foyer circulaire de 90 cm sur 6 rangs demande environ 96 briques (106 avec 10 % de perte). Formule, tableau des diamètres et sécurité thermique.',
+  excerpt:
+    'Calculez le nombre exact de briques pour un foyer rond ou carré selon le diamètre, le nombre de rangs, les joints de mortier et 10 % de marge.',
+  readingTimeMinutes: 8,
+  blocks: [
+    {
+      type: 'heading',
+      level: 2,
+      id: 'quick-answer',
+      text: 'Réponse rapide : un foyer standard de 36 pouces (90 cm)',
+    },
+    {
+      type: 'paragraph',
+      text: 'Pour un foyer circulaire classique de 36 pouces (91 cm) de diamètre intérieur sur 6 rangs de hauteur (environ 40 cm / 15,75 po avec des joints de 3/8 po), il faut environ 96 briques modulaires standard (16 briques par rang). En ajoutant 10 % de marge pour les coupes et la casse, prévoyez 106 briques (ou arrondissez à 110).',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Résumé du calcul rapide',
+      body: 'Diamètre intérieur : 36 po (91 cm) · Paroi simple (4 po / 10 cm) · Diamètre moyen : 40 po · Circonférence moyenne : 125,7 po · 16 briques par rang × 6 rangs = 96 briques de base → 106 briques avec 10 % de perte.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Si votre foyer est plus petit, plus haut ou carré, la quantité change vite. Voici la formule exacte pour toutes les dimensions, un tableau par diamètre et les précautions thermiques essentielles.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'round-fire-pit-formula',
+      text: 'Comment calculer les briques d’un foyer circulaire',
+    },
+    {
+      type: 'paragraph',
+      text: 'Un foyer rond est un cylindre creux. Calculer uniquement sur le diamètre intérieur sous-estime la quantité ; calculer sur le diamètre extérieur la surestime. Utilisez toujours le diamètre moyen (au centre de la paroi) :',
+    },
+    {
+      type: 'formula',
+      expression: 'Diamètre moyen = Diamètre intérieur + Épaisseur de la paroi',
+      note: 'Pour une brique modulaire standard de 3,625 po de large (4 po nominaux), ajoutez 4 po (10 cm) au diamètre intérieur.',
+    },
+    {
+      type: 'formula',
+      expression: 'Circonférence moyenne = π × Diamètre moyen',
+    },
+    {
+      type: 'formula',
+      expression: 'Briques par rang = ⌈ Circonférence moyenne ÷ Longueur utile de la brique ⌉',
+      note: 'Une brique modulaire de 7,625 po avec un joint de 3/8 po donne une longueur utile de 8 po (20,3 cm).',
+    },
+    {
+      type: 'formula',
+      expression: 'Total de briques = (Briques par rang × Nombre de rangs) × (1 + % de perte)',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Choisissez le diamètre intérieur utile pour le feu (en général 30 à 42 po, soit 75 à 105 cm).',
+        'Ajoutez l’épaisseur d’une rangée (environ 10 cm / 4 po) pour obtenir le diamètre moyen.',
+        'Multipliez par 3,1416 pour trouver la circonférence moyenne, puis divisez par la longueur d’une brique avec joint (8 po ou 20,3 cm) en arrondissant à l’entier supérieur.',
+        'Multipliez par le nombre de rangs (4 rangs ≈ 27 cm, 6 rangs ≈ 40 cm, 8 rangs ≈ 53 cm) et ajoutez 10 % de marge.',
+      ],
+    },
+    {
+      type: 'figure',
+      src: FIRE_PIT_COURSING_FIGURE.src,
+      alt: 'Détail de rangs de briques posés à joints décalés avec joints réguliers',
+      caption: 'La pose à joints décalés répartit les contraintes thermiques et évite les joints verticaux alignés.',
+      width: FIRE_PIT_COURSING_FIGURE.width,
+      height: FIRE_PIT_COURSING_FIGURE.height,
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'bricks-by-diameter-table',
+      text: 'Tableau des briques selon le diamètre du foyer',
+    },
+    {
+      type: 'paragraph',
+      text: 'Ce tableau suppose des briques modulaires standard (7,625 × 2,25 × 3,625 po) avec joints de 3/8 po (longueur utile 8 po / 20,3 cm) en paroi simple :',
+    },
+    {
+      type: 'table',
+      headers: ['Diamètre intérieur', 'Briques / rang', '4 rangs (~27 cm)', '6 rangs (~40 cm)', '8 rangs (~53 cm)', '6 rangs + 10 %'],
+      rows: [
+        ['24 po (61 cm)', '11', '44', '66', '88', '73'],
+        ['30 po (76 cm)', '14', '56', '84', '112', '93'],
+        ['36 po (91 cm)', '16', '64', '96', '128', '106'],
+        ['42 po (107 cm)', '18', '72', '108', '144', '119'],
+        ['48 po (122 cm)', '21', '84', '126', '168', '139'],
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'square-and-rectangular-fire-pits',
+      text: 'Foyers carrés et rectangulaires',
+    },
+    {
+      type: 'paragraph',
+      text: 'Pour un foyer carré ou rectangulaire, additionnez les quatre côtés à l’axe de la paroi et divisez par la longueur utile de la brique :',
+    },
+    {
+      type: 'formula',
+      expression: 'Périmètre moyen = 2 × (Longueur moyenne + Largeur moyenne)',
+    },
+    {
+      type: 'paragraph',
+      text: 'Par exemple, un foyer carré de 36 × 36 po intérieurs avec des murs de 4 po a des côtés moyens de 40 × 40 po et un périmètre moyen de 160 po. Divisé par 8 po, cela donne exactement 20 briques par rang : 120 briques pour 6 rangs (132 avec 10 % de perte).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'brick-mortar-calculator',
+      title: 'Estimez briques et mortier avec le calculateur de maçonnerie',
+      body: 'Saisissez le périmètre du foyer comme longueur de mur et la hauteur totale pour obtenir le nombre de briques et de sacs de mortier.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'brick-type-and-heat-safety',
+      text: 'Choix des briques et sécurité thermique',
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'N’exposez pas de brique ordinaire ou de pavé béton au feu direct',
+      body: 'Les briques de parement standard et les blocs de jardin retiennent l’humidité et peuvent éclater sous l’effet d’une forte chaleur. Utilisez des briques réfractaires à l’intérieur ou un anneau en acier.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Brique réfractaire (9 × 4,5 × 2,5 po) : résiste aux flammes directes sans fissurer ; idéale pour le doublage intérieur.',
+        'Brique pleine en terre cuite : utilisable pour l’anneau extérieur si l’intérieur est protégé par un anneau métallique ou réfractaire.',
+        'Blocs courbes de muret : pratiques pour un montage à sec avec un insert métallique intérieur.',
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'mortar-and-waste-allowance',
+      text: 'Quantité de mortier et marge de perte',
+    },
+    {
+      type: 'paragraph',
+      text: 'Un foyer circulaire de 36 pouces sur 6 rangs représente environ 1,2 m² (13 pi²) de maçonnerie. Avec des joints de 3/8 po, prévoyez 2 à 3 sacs de 36 kg (80 lb) de mortier. Pour les joints exposés au feu, utilisez du mortier réfractaire.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Même pour une pose à sec sans mortier, ajoutez 5 % à 10 % de briques supplémentaires pour remplacer les pièces ébréchées et ajuster la fermeture des anneaux.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'common-mistakes',
+      text: 'Erreurs courantes lors du calcul',
+    },
+    {
+      type: 'list',
+      items: [
+        'Calculer sur le diamètre intérieur au lieu du diamètre moyen (il manque 2 à 3 briques par rang).',
+        'Oublier l’épaisseur des joints dans la hauteur totale (6 rangs à sec ≈ 34 cm ; avec mortier ≈ 40 cm).',
+        'Omettre des ouvertures de tirage d’air au premier rang, ce qui augmente la fumée.',
+        'Poser les briques directement sur la pelouse sans lit de gravier compacté de 10 à 15 cm.',
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'faq',
+      text: 'Foire aux questions',
+    },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Combien de briques pour un foyer de 90 cm (3 pieds) ?',
+          answer:
+            'Un foyer de 36 po (91 cm) de diamètre intérieur sur 6 rangs demande 96 briques modulaires standard (16 par rang). Avec 10 % de marge, achetez 106 à 110 briques.',
+        },
+        {
+          question: 'Peut-on construire un foyer en briques sans mortier ?',
+          answer:
+            'Oui, surtout avec des blocs courbes lourds ou des briques réfractaires sur une base de gravier de niveau, en limitant la hauteur à 4–6 rangs et avec un anneau métallique intérieur.',
+        },
+        {
+          question: 'Quelle hauteur prévoir pour un foyer extérieur ?',
+          answer:
+            'Entre 5 et 6 rangs (33 à 40 cm) offrent un bon compromis pour contenir les braises tout en laissant rayonner la chaleur vers les personnes assises.',
+        },
+        {
+          question: 'Peut-on utiliser des blocs de muret ou pavés en béton ?',
+          answer:
+            'Uniquement pour l’anneau extérieur, avec un insert en acier ou des briques réfractaires à l’intérieur. Le béton ordinaire peut éclater sous la chaleur directe.',
+        },
+        {
+          question: 'À quelle distance de la maison, terrasse ou clôture l’installer ?',
+          answer:
+            'La plupart des règlements locaux nord-américains recommandent au moins 10 à 25 pieds (3 à 7,5 m) de toute construction, terrasse en bois, clôture ou branche basse.',
+        },
+        {
+          question: 'Faut-il un lit de gravier sous le foyer en briques ?',
+          answer:
+            'Oui : une base compactée de 10 à 15 cm (4 à 6 po) de gravier concassé assure le drainage et évite le tassement et les fissures dues au gel.',
+        },
+        {
+          question: 'Combien de briques contient une palette et quel est le coût ?',
+          answer:
+            'Une palette standard compte environ 500 à 530 briques modulaires, mais un foyer de 36 po n’en demande que 106 à 110 à l’unité — soit environ 85 à 165 $ US de briques, plus 15 à 30 $ US pour le mortier et le gravier.',
+        },
+      ],
+    },
+  ],
+};
+
+const firePitBricksDe: ArticleTranslation = {
+  imageAlt: 'Rote Ziegelmauer im Läuferverband mit gleichmäßigen Mörtelfugen',
+  ogImageAlt: 'Rote Ziegelmauer im Läuferverband mit gleichmäßigen Mörtelfugen',
+  title: 'Wie viele Steine braucht man für eine Feuerstelle?',
+  description:
+    'Eine runde Feuerstelle mit 90 cm Innendurchmesser und 6 Lagen braucht ca. 96 Steine (106 mit 10 % Verschnitt). Formel, Tabelle und Hitzeschutz-Tipps.',
+  excerpt:
+    'Berechnen Sie die genaue Steinzahl für runde oder eckige Feuerstellen nach Durchmesser, Lagenzahl, Fugenbreite und 10 % Reserve.',
+  readingTimeMinutes: 8,
+  blocks: [
+    {
+      type: 'heading',
+      level: 2,
+      id: 'quick-answer',
+      text: 'Kurzantwort: Standard-Feuerstelle mit 90 cm (36 Zoll)',
+    },
+    {
+      type: 'paragraph',
+      text: 'Für eine klassische runde Feuerstelle mit 36 Zoll (91 cm) Innendurchmesser und 6 Steinlagen Höhe (ca. 40 cm / 15,75 Zoll bei 3/8 Zoll Mörtelfuge) benötigen Sie etwa 96 Standard-Modulziegel (16 Steine pro Lage). Mit 10 % Reserve für Zuschnitt und Bruch bestellen Sie 106 Steine (oder auf 110 aufrunden).',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Kurzrechnung im Überblick',
+      body: 'Innendurchmesser: 36 Zoll (91 cm) · Einreihige Wand (4 Zoll / 10 cm) · Mittlerer Durchmesser: 40 Zoll · Mittlerer Umfang: 125,7 Zoll · 16 Steine pro Lage × 6 Lagen = 96 Basissteine → 106 Steine mit 10 % Reserve.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Bei kleineren, höheren oder quadratischen Feuerstellen ändert sich der Bedarf deutlich. Unten finden Sie die genaue Formel, eine Größentabelle und wichtige Hinweise zur Hitzebeständigkeit.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'round-fire-pit-formula',
+      text: 'Steinbedarf für eine runde Feuerstelle berechnen',
+    },
+    {
+      type: 'paragraph',
+      text: 'Eine runde Feuerstelle ist ein Hohlzylinder. Wer nur mit dem Innendurchmesser rechnet, kauft zu wenig; der Außendurchmesser führt zu Überschuss. Maßgeblich ist der mittlere Durchmesser (Wandmitte zu Wandmitte):',
+    },
+    {
+      type: 'formula',
+      expression: 'Mittlerer Durchmesser = Innendurchmesser + Wandstärke',
+      note: 'Bei einem Standard-Modulziegel von 3,625 Zoll Breite (4 Zoll Nennmaß) addieren Sie 4 Zoll (10 cm) zum Innendurchmesser.',
+    },
+    {
+      type: 'formula',
+      expression: 'Mittlerer Umfang = π × Mittlerer Durchmesser',
+    },
+    {
+      type: 'formula',
+      expression: 'Steine pro Lage = ⌈ Mittlerer Umfang ÷ Effektive Steinlänge ⌉',
+      note: 'Ein 7,625-Zoll-Ziegel plus 3/8-Zoll-Mörtelfuge ergibt eine effektive Länge von 8 Zoll (20,3 cm).',
+    },
+    {
+      type: 'formula',
+      expression: 'Gesamtsteine = (Steine pro Lage × Lagenzahl) × (1 + Verschnitt-% )',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Legen Sie den freien Innendurchmesser für das Feuer fest (meist 30 bis 42 Zoll bzw. 75 bis 105 cm).',
+        'Addieren Sie eine Steinbreite (ca. 10 cm / 4 Zoll) für den mittleren Durchmesser.',
+        'Multiplizieren Sie mit 3,1416 für den mittleren Umfang und teilen Sie durch die effektive Steinlänge (8 Zoll bzw. 20,3 cm), aufgerundet auf ganze Steine.',
+        'Multiplizieren Sie mit der gewünschten Lagenzahl (4 Lagen ≈ 27 cm, 6 Lagen ≈ 40 cm, 8 Lagen ≈ 53 cm) und rechnen Sie 10 % Reserve hinzu.',
+      ],
+    },
+    {
+      type: 'figure',
+      src: FIRE_PIT_COURSING_FIGURE.src,
+      alt: 'Detailaufnahme versetzter Ziegellagen mit gleichmäßigen Lager- und Stoßfugen',
+      caption: 'Der versetzte Läuferverband verteilt Wärmespannungen und vermeidet durchgehende Stoßfugen.',
+      width: FIRE_PIT_COURSING_FIGURE.width,
+      height: FIRE_PIT_COURSING_FIGURE.height,
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'bricks-by-diameter-table',
+      text: 'Steintabelle nach Durchmesser der Feuerstelle',
+    },
+    {
+      type: 'paragraph',
+      text: 'Diese Tabelle gilt für Standard-Modulziegel (7,625 × 2,25 × 3,625 Zoll) mit 3/8-Zoll-Fuge (8 Zoll / 20,3 cm effektive Länge) in einreihiger Bauweise:',
+    },
+    {
+      type: 'table',
+      headers: ['Innendurchmesser', 'Steine / Lage', '4 Lagen (~27 cm)', '6 Lagen (~40 cm)', '8 Lagen (~53 cm)', '6 Lagen + 10 %'],
+      rows: [
+        ['24 Zoll (61 cm)', '11', '44', '66', '88', '73'],
+        ['30 Zoll (76 cm)', '14', '56', '84', '112', '93'],
+        ['36 Zoll (91 cm)', '16', '64', '96', '128', '106'],
+        ['42 Zoll (107 cm)', '18', '72', '108', '144', '119'],
+        ['48 Zoll (122 cm)', '21', '84', '126', '168', '139'],
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'square-and-rectangular-fire-pits',
+      text: 'Quadratische und rechteckige Feuerstellen',
+    },
+    {
+      type: 'paragraph',
+      text: 'Bei geraden Seiten berechnen Sie den mittleren Umfang aller vier Wände und teilen ihn durch die effektive Steinlänge:',
+    },
+    {
+      type: 'formula',
+      expression: 'Mittlerer Umfang = 2 × (Mittlere Länge + Mittlere Breite)',
+    },
+    {
+      type: 'paragraph',
+      text: 'Eine quadratische Feuerstelle mit 36 × 36 Zoll Innenmaß und 4-Zoll-Wänden hat z. B. 40 × 40 Zoll Mittelmaß und 160 Zoll Umfang. Geteilt durch 8 Zoll ergibt das genau 20 Steine pro Lage: 120 Steine für 6 Lagen (132 mit 10 % Reserve).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'brick-mortar-calculator',
+      title: 'Steine und Mörtel im Mauerwerksrechner prüfen',
+      body: 'Geben Sie den Umfang Ihrer Feuerstelle als Wandlänge und die gewünschte Gesamthöhe ein, um Steinzahl und Mörtelsäcke zu berechnen.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'brick-type-and-heat-safety',
+      text: 'Steinwahl und Hitzeschutz',
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Normale Ziegel oder Betonsteine nicht direkter Flamme aussetzen',
+      body: 'Gewöhnliche Vormauerziegel und Gartenbetonsteine speichern Feuchtigkeit und können bei starker Hitze abplatzen oder reißen. Innen Schamottesteine oder einen Stahlring einsetzen.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Schamottesteine (9 × 4,5 × 2,5 Zoll): halten direktem Feuer ohne Risse stand und eignen sich für die Innenauskleidung.',
+        'Volltonziegel (hartgebrannt): für den äußeren Ring geeignet, sofern ein Stahlring oder Schamottefutter die Hitze abschirmt.',
+        'Konische Mauersteine: ideal für trockenes Stapeln im Außenring in Kombination mit einem Metall-Feuerring.',
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'mortar-and-waste-allowance',
+      text: 'Mörtelbedarf und Verschnittzuschlag',
+    },
+    {
+      type: 'paragraph',
+      text: 'Eine 36-Zoll-Feuerstelle mit 6 Lagen hat rund 1,2 m² (13 sq ft) Wandfläche. Bei 3/8-Zoll-Fugen benötigen Sie etwa 2 bis 3 Säcke à 36 kg (80 lb) Mörtel. Im direkten Feuerbereich sollten Sie feuerfesten Schamottemörtel verwenden.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Auch beim Trockenbau ohne Mörtel empfiehlt sich ein Zuschlag von 5 % bis 10 % für abgeplatzte Kanten und saubere Ringschlüsse.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'common-mistakes',
+      text: 'Häufige Fehler bei der Steinberechnung',
+    },
+    {
+      type: 'list',
+      items: [
+        'Nur den Innendurchmesser statt des mittleren Durchmessers verwenden — es fehlen 2–3 Steine pro Lage.',
+        'Fugenhöhe vergessen: 6 Lagen trocken sind ca. 34 cm hoch, mit 3/8-Zoll-Mörtelfugen ca. 40 cm.',
+        'Zuluftöffnungen in der untersten Lage weglassen, was zu starker Rauchentwicklung führt.',
+        'Ohne verdichtetes 10–15 cm Schotterbett direkt auf Rasen bauen.',
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'faq',
+      text: 'Häufig gestellte Fragen',
+    },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Wie viele Steine braucht eine 90-cm-Feuerstelle?',
+          answer:
+            'Eine runde Feuerstelle mit 36 Zoll (91 cm) Innendurchmesser und 6 Lagen benötigt 96 Standard-Modulziegel (16 pro Lage). Mit 10 % Reserve kaufen Sie 106 bis 110 Steine.',
+        },
+        {
+          question: 'Kann man eine Feuerstelle ohne Mörtel bauen?',
+          answer:
+            'Ja, besonders mit schweren konischen Mauersteinen oder Schamotte auf einem ebenen Schotterbett, solange die Höhe bei 4–6 Lagen bleibt und innen ein Metallring sitzt.',
+        },
+        {
+          question: 'Wie hoch sollte eine gemauerte Feuerstelle sein?',
+          answer:
+            'Meist sind 5 bis 6 Lagen (33 bis 40 cm) optimal, um Glut sicher einzufassen, ohne die Strahlungswärme für Sitzende abzuschirmen.',
+        },
+        {
+          question: 'Kann man Beton-Pflastersteine oder Mauerblöcke verwenden?',
+          answer:
+            'Nur für den äußeren Ring und zusammen mit einem Stahleinsatz oder Schamottesteinen innen. Normaler Beton kann bei direkter Flamme abplatzen.',
+        },
+        {
+          question: 'Welcher Abstand zu Haus, Holzterrasse oder Zaun ist nötig?',
+          answer:
+            'Die meisten US-Gemeindeordnungen und Sicherheitsregeln verlangen mindestens 10 bis 25 Fuß (3 bis 7,5 m) Abstand zu Gebäuden, Holzdecks, Zäunen und Bäumen.',
+        },
+        {
+          question: 'Braucht eine gemauerte Feuerstelle ein Schotterbett?',
+          answer:
+            'Ja. Ein verdichtetes 10 bis 15 cm (4–6 Zoll) starkes Schotterbett sorgt für Entwässerung und verhindert Setzungen sowie Frostschäden.',
+        },
+        {
+          question: 'Wie viele Steine sind auf einer Palette und was kostet das Projekt?',
+          answer:
+            'Eine US-Standardpalette fasst etwa 500 bis 530 Modulziegel; für eine 36-Zoll-Feuerstelle reichen 106–110 Einzelsteine (ca. 85–165 US-$ für Tonziegel plus 15–30 US-$ für Mörtel und Schotter).',
+        },
+      ],
+    },
+  ],
+};
+
+const firePitBricksArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'fire-pit-bricks-quantity',
+  slug: 'how-many-bricks-do-i-need-to-make-a-fire-pit',
+  category: 'masonry',
+  title: 'How Many Bricks Do I Need to Make a Fire Pit?',
+  description:
+    'A standard 36-inch round fire pit needs about 96 bricks for 6 courses (106 with 10% waste). Formula, diameter chart, square pits, and heat-safety tips.',
+  excerpt:
+    'Work out the exact brick count for round or square fire pits using centerline circumference, brick size, mortar joints, course height, and a 10% allowance.',
+  publishedAt: '2026-12-14',
+  readingTimeMinutes: 8,
+  image: FIRE_PIT_HERO_IMAGE,
+  ogImage: FIRE_PIT_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['brick-mortar-calculator'],
+  relatedArticleSlugs: [],
+  localized: {
+    es: firePitBricksEs,
+    pt: firePitBricksPt,
+    fr: firePitBricksFr,
+    de: firePitBricksDe,
+  },
+  blocks: [
+    {
+      type: 'heading',
+      level: 2,
+      id: 'quick-answer',
+      text: 'Quick answer: a standard 36-inch round fire pit',
+    },
+    {
+      type: 'paragraph',
+      text: 'For a classic 36-inch (3 ft / 91 cm) inside-diameter round fire pit built 6 courses high (about 15.75 inches tall with 3/8-inch mortar joints), you need 96 standard modular bricks — 16 bricks per course. Adding a 10% allowance for cuts, chips, and breakage brings the order to 106 bricks (or 110 rounded up to a clean bundle).',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Quick-math summary for a 36-inch pit',
+      body: 'Inside diameter: 36 in · Single-wythe wall thickness: 4 in nominal (3.625 in actual) · Centerline diameter: 40 in · Centerline circumference: 125.7 in · 16 bricks per course × 6 courses = 96 base bricks → 106 bricks with 10% waste.',
+    },
+    {
+      type: 'paragraph',
+      text: 'If you are building a smaller 24-inch patio pit, a wider 48-inch gathering pit, a square pit, or a taller seating-height wall, the brick count changes quickly. Below is the exact geometry formula, a diameter lookup table, mortar quantities, and critical heat-safety rules.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'round-fire-pit-formula',
+      text: 'How to calculate bricks for a round fire pit',
+    },
+    {
+      type: 'paragraph',
+      text: 'A round fire pit is a hollow cylinder. Measuring only the inside diameter undercounts the bricks you need; measuring only the outside diameter overcounts and leaves wide gaps on the outer face. The accurate reference is the centerline diameter — halfway through the brick wall:',
+    },
+    {
+      type: 'formula',
+      expression: 'Centerline diameter = Inside diameter + Wall thickness',
+      note: 'For a standard modular brick (3.625 in wide, 4 in nominal), add 4 inches (10 cm) to your inside diameter.',
+    },
+    {
+      type: 'formula',
+      expression: 'Centerline circumference = π × Centerline diameter',
+    },
+    {
+      type: 'formula',
+      expression: 'Bricks per course = ⌈ Centerline circumference ÷ Effective brick length ⌉',
+      note: 'A 7.625 in modular brick plus a 3/8 in (0.375 in) mortar joint equals an 8 in (203 mm) effective length.',
+    },
+    {
+      type: 'formula',
+      expression: 'Total bricks = (Bricks per course × Number of courses) × (1 + Waste %)',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Choose your inside fire-bowl diameter (most backyard pits range from 30 to 42 inches).',
+        'Add one wall width (4 inches nominal for a single-wythe brick ring) to get the centerline diameter.',
+        'Multiply by 3.1416 to find the centerline circumference, then divide by 8 inches (or 7.625 inches if dry-stacking) and round up to a whole brick.',
+        'Multiply by the number of courses (4 courses ≈ 10.5 in, 6 courses ≈ 15.75 in, 8 courses ≈ 21 in) and add 10% for waste.',
+      ],
+    },
+    {
+      type: 'figure',
+      src: FIRE_PIT_COURSING_FIGURE.src,
+      alt: FIRE_PIT_COURSING_FIGURE.alt,
+      caption: 'Staggered running-bond courses distribute thermal expansion and avoid continuous vertical head joints.',
+      width: FIRE_PIT_COURSING_FIGURE.width,
+      height: FIRE_PIT_COURSING_FIGURE.height,
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'bricks-by-diameter-table',
+      text: 'Brick count chart by fire pit diameter',
+    },
+    {
+      type: 'paragraph',
+      text: 'This reference table uses standard US modular bricks (7.625 × 2.25 × 3.625 in) laid in a single 4-inch wythe with 3/8-inch mortar joints (8-inch effective length, 2.625-inch course height):',
+    },
+    {
+      type: 'table',
+      headers: ['Inside diameter', 'Bricks / course', '4 courses (~10.5 in)', '6 courses (~15.75 in)', '8 courses (~21 in)', '6 courses + 10% waste'],
+      rows: [
+        ['24 in (61 cm)', '11', '44', '66', '88', '73'],
+        ['30 in (76 cm)', '14', '56', '84', '112', '93'],
+        ['36 in (91 cm)', '16', '64', '96', '128', '106'],
+        ['42 in (107 cm)', '18', '72', '108', '144', '119'],
+        ['48 in (122 cm)', '21', '84', '126', '168', '139'],
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'square-and-rectangular-fire-pits',
+      text: 'Square and rectangular fire pits',
+    },
+    {
+      type: 'paragraph',
+      text: 'Square and rectangular fire pits avoid wedge-shaped outer gaps and are even simpler to estimate. Compute the centerline perimeter of all four walls and divide by the effective brick length:',
+    },
+    {
+      type: 'formula',
+      expression: 'Centerline perimeter = 2 × (Centerline length + Centerline width)',
+    },
+    {
+      type: 'paragraph',
+      text: 'For example, a 36 × 36-inch inside square pit with 4-inch walls has centerline sides of 40 × 40 inches, giving a 160-inch perimeter. Divided by 8 inches, that is exactly 20 bricks per course — 120 base bricks for 6 courses, or 132 bricks with a 10% allowance. Alternate the corner overlap on each course to lock the walls together in running bond.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'brick-mortar-calculator',
+      title: 'Check brick & mortar quantities in the Brick Calculator',
+      body: 'Enter your fire pit centerline perimeter as the wall length and your total course height to get exact brick counts, mortar bags, and cost estimates.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'brick-type-and-heat-safety',
+      text: 'Choosing the right brick and heat safety',
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Do not expose standard clay bricks or concrete pavers to direct flames',
+      body: 'Regular landscaping pavers and porous clay face bricks trap moisture. Under high fire temperatures, trapped steam can cause them to spall, crack, or pop violently. Line the firebox with firebrick or a steel fire pit ring.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Firebrick (refractory brick, typically 9 × 4.5 × 2.5 in): engineered to withstand direct flame without cracking. Because firebricks are longer (9 in vs 7.625 in), a 36-inch ring uses roughly 14 firebricks per course instead of 16 modular bricks.',
+        'Solid clay brick: safe for the outer decorative shell when paired with an interior steel insert or refractory firebrick liner.',
+        'Curved retaining-wall blocks: convenient for dry-stacking, provided you install a heavy-gauge steel fire ring inside.',
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'mortar-and-waste-allowance',
+      text: 'Mortar bags and waste allowance',
+    },
+    {
+      type: 'paragraph',
+      text: 'A 36-inch round fire pit standing 6 courses high has roughly 13 sq ft of wall face. With standard 3/8-inch mortar joints, expect to use 2 to 3 bags of 80 lb (36 kg) pre-blended mortar. For any mortar joints directly exposed to fire or lining firebricks, use heat-rated refractory mortar instead of standard Type N or Type S masonry mortar.',
+    },
+    {
+      type: 'paragraph',
+      text: 'If you are dry-stacking without mortar, skip the mortar bags but still order 5% to 10% extra bricks so you can discard chipped edges and fine-tune the final closure of each ring.',
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'common-mistakes',
+      text: 'Common mistakes when estimating fire pit bricks',
+    },
+    {
+      type: 'list',
+      items: [
+        'Using the inside diameter instead of the centerline diameter, which leaves you short by 2 to 3 bricks per course.',
+        'Forgetting mortar joint thickness in the height calculation: 6 dry-stacked courses sit at 13.5 inches, whereas 6 mortared courses reach 15.75 inches.',
+        'Skipping air-intake gaps in the bottom course for wood-burning pits, which starves the fire of oxygen and creates heavy smoke.',
+        'Building directly on grass or topsoil instead of a compacted 4-to-6-inch crushed gravel base, causing uneven settling and cracked joints.',
+      ],
+    },
+    {
+      type: 'heading',
+      level: 2,
+      id: 'faq',
+      text: 'Frequently asked questions',
+    },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'How many bricks do I need for a 3-foot round fire pit?',
+          answer:
+            'A 3-foot (36-inch) inside-diameter fire pit that is 6 courses tall requires 96 standard modular bricks (16 per course). Ordering 106 to 110 bricks gives you a safe 10% buffer for cuts and breakage.',
+        },
+        {
+          question: 'Can I build a brick fire pit without mortar?',
+          answer:
+            'Yes, dry-stacking works well with heavy curved landscape blocks or dense firebricks on a level gravel base, as long as you keep the height modest (4 to 6 courses) and use a steel fire ring liner.',
+        },
+        {
+          question: 'How many courses high should a brick fire pit be?',
+          answer:
+            'Five to six courses (about 13 to 16 inches high) is the sweet spot for most backyard pits — tall enough to contain embers and block wind, but low enough to let heat reach seated guests.',
+        },
+        {
+          question: 'Can I use Home Depot or Lowe’s retaining wall blocks for a fire pit?',
+          answer:
+            'Yes for the outer ring, as long as you line the inside with a steel fire pit ring or refractory firebrick. Standard concrete retaining wall blocks and pavers can crack or pop violently if exposed to direct flames.',
+        },
+        {
+          question: 'How far should a brick fire pit be from my house, deck, or fence?',
+          answer:
+            'Most US city codes, fire departments, and HOAs require at least 10 to 25 feet of clearance from houses, wooden decks, sheds, fences, and low-hanging tree branches. Always check your local municipal burn ordinance before building.',
+        },
+        {
+          question: 'Do I need a gravel base under a brick fire pit?',
+          answer:
+            'Yes. Laying 4 to 6 inches of compacted crushed gravel (or paver base) over landscape fabric prevents frost heave, keeps rainwater draining properly, and stops mortar joints from cracking over time.',
+        },
+        {
+          question: 'How many bricks are on a pallet, and how much does a brick fire pit cost?',
+          answer:
+            'A standard US pallet holds roughly 500 to 530 modular bricks, so for a 36-inch fire pit you only need 106 to 110 individual bricks — no full pallet required. At about $0.75 to $1.50 per clay brick, expect $85 to $165 for the bricks plus $15 to $30 for mortar and gravel.',
+        },
+      ],
+    },
+  ],
+};
+
 /** Every published article, in listing order (featured first, then newest). */
 export const ARTICLE_REGISTRY: readonly ArticleDefinition[] = Object.freeze([
   concreteVolumeArticle,
   tenByTenSlabArticle,
   paintRoomArticle,
   losa3x3Article,
+  firePitBricksArticle,
 ]);
 
 /** Base paths of every article, e.g. `/blog/how-to-calculate-...`. */

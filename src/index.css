@@ -75,23 +75,21 @@
     overflow-wrap: break-word;
   }
 
-  /* Site-wide architectural drafting grid (light = graphite on warm off-white) */
+  /* Site-wide architectural drafting grid (subtle hairline for clean text legibility) */
   :root {
-    --grid-primary: rgba(30, 41, 59, 0.11);
-    --grid-secondary: rgba(30, 41, 59, 0.05);
-    --grid-size: 56px;
+    --grid-primary: rgba(15, 23, 42, 0.032);
+    --grid-size: 64px;
   }
   .dark {
-    --grid-primary: rgba(255, 255, 255, 0.045);
-    --grid-secondary: rgba(255, 255, 255, 0.018);
-    --grid-size: 56px;
+    --grid-primary: rgba(255, 255, 255, 0.024);
+    --grid-size: 64px;
   }
   @media (max-width: 640px) {
     :root {
-      --grid-size: 40px;
+      --grid-size: 48px;
     }
     .dark {
-      --grid-size: 40px;
+      --grid-size: 48px;
     }
   }
 }
@@ -101,14 +99,8 @@
 .tech-grid {
   background-image:
     linear-gradient(to right, var(--grid-primary) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-primary) 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-secondary) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-secondary) 1px, transparent 1px);
-  background-size:
-    var(--grid-size) var(--grid-size),
-    var(--grid-size) var(--grid-size),
-    calc(var(--grid-size) / 4) calc(var(--grid-size) / 4),
-    calc(var(--grid-size) / 4) calc(var(--grid-size) / 4);
+    linear-gradient(to bottom, var(--grid-primary) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
 }
 
 /* Tabular figures for construction metrics & measurements */

@@ -198,15 +198,15 @@ afterAll(() => {
 });
 
 describe('route enumeration and output paths', () => {
-  it('enumerates all 86 prerender routes with unique output paths (85 + 1 new es-only blog post)', () => {
+  it('enumerates all 91 prerender routes with unique output paths', () => {
     // Prerender builds every route; only the indexable subset reaches the sitemap.
-    expect(allRouteEntries()).toHaveLength(86);
-    expect(sitemapEntries()).toHaveLength(28);
-    expect(urlPaths).toHaveLength(86);
-    expect(new Set(urlPaths).size).toBe(86);
-    expect(new Set(expectations.map((e) => e.outputPath)).size).toBe(86);
-    expect(resultA.count).toBe(86);
-    expect(expectations.filter((e) => e.isArticle)).toHaveLength(16);
+    expect(allRouteEntries()).toHaveLength(91);
+    expect(sitemapEntries()).toHaveLength(30);
+    expect(urlPaths).toHaveLength(91);
+    expect(new Set(urlPaths).size).toBe(91);
+    expect(new Set(expectations.map((e) => e.outputPath)).size).toBe(91);
+    expect(resultA.count).toBe(91);
+    expect(expectations.filter((e) => e.isArticle)).toHaveLength(21);
     expect(expectations.filter((e) => e.isListing)).toHaveLength(5);
   });
 
@@ -780,7 +780,7 @@ describe('genuine 404 document (404.html)', () => {
 describe('deterministic generation', () => {
   it('produces byte-identical files across repeated generation', () => {
     const second = prerender({ templateHtml: fixtureTemplate, outDir: outDirB, render });
-    expect(second.count).toBe(86);
+    expect(second.count).toBe(91);
     expect(second.notFoundFile).toBe('404.html');
 
     const failures: string[] = [];

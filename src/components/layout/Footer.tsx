@@ -17,9 +17,15 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-2 space-y-3">
             <Link
               to={viewToPath('overview')}
-              className="inline-block text-left text-heading-sm font-bold tracking-tight text-slate-900 dark:text-slate-100 font-sans hover:opacity-80 transition-opacity"
+              className="inline-flex items-center hover:opacity-85 transition-opacity"
             >
-              MixTally
+              <img
+                src="/images/logo/MIXTALLY_%20Logo.svg"
+                alt="MixTally"
+                width={210}
+                height={70}
+                className="h-12 sm:h-14 w-auto object-contain"
+              />
             </Link>
             <p className="text-caption text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
               {t('footer.tagline')}

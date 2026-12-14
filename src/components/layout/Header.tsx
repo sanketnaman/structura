@@ -48,12 +48,16 @@ export const Header: React.FC<HeaderProps> = ({
           <Link
             to={viewToPath('overview')}
             onClick={closeMenus}
-            className="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-opacity hover:opacity-85"
+            className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded transition-opacity hover:opacity-85"
             aria-label={t('header.homepageLabel')}
           >
-            <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 font-sans">
-              MixTally
-            </span>
+            <img
+              src="/images/logo/MIXTALLY_%20Logo.svg"
+              alt="MixTally"
+              width={210}
+              height={70}
+              className="h-12 sm:h-14 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Navigation Links */}

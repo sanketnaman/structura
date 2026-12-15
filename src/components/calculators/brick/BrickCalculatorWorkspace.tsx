@@ -1,7 +1,10 @@
-import React, { useState, useId, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useId, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ConstructionScene } from '../../3d/ConstructionScene';
-import { BrickWall } from '../../3d/BrickWall';
+
+const BrickWall = lazy(() =>
+  import('../../3d/BrickWall').then((m) => ({ default: m.BrickWall })),
+);
 import { calculateBrick } from '../../../lib/calculators/brick/calculator';
 import type { UnitSystem } from '../../../types/layout';
 import { formatNumber } from '../../../lib/calculators/common/math';
@@ -532,16 +535,18 @@ export const BrickCalculatorWorkspace: React.FC<BrickCalculatorWorkspaceProps> =
               className="w-full h-[400px] sm:h-[480px] lg:h-[500px]"
               cameraPosition={[6.0, 4.0, 7.5]}
             >
-              <BrickWall
-                length={wallLength}
-                height={wallHeight}
-                unit={unitSystem}
-                isDoubleWythe={wythes === 2}
-                brickLength={brickLength}
-                brickHeight={brickHeight}
-                jointThickness={jointThickness}
-                labelLocale={locale}
-              />
+              <Suspense fallback={null}>
+                <BrickWall
+                  length={wallLength}
+                  height={wallHeight}
+                  unit={unitSystem}
+                  isDoubleWythe={wythes === 2}
+                  brickLength={brickLength}
+                  brickHeight={brickHeight}
+                  jointThickness={jointThickness}
+                  labelLocale={locale}
+                />
+              </Suspense>
             </ConstructionScene>
 
             <div className="flex items-center justify-between text-micro text-slate-500 px-1 font-mono">

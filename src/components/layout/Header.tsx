@@ -52,10 +52,12 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label={t('header.homepageLabel')}
           >
             <img
-              src="/images/logo/MIXTALLY_%20Logo.svg"
+              src="/images/logo/mixtally-logo.webp"
               alt="MixTally"
               width={210}
               height={70}
+              decoding="async"
+              fetchPriority="high"
               className="h-12 sm:h-14 w-auto object-contain"
             />
           </Link>

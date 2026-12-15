@@ -1,7 +1,10 @@
-import React, { useState, useId, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useId, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ConstructionScene } from '../../3d/ConstructionScene';
-import { RoomModel } from '../../3d/RoomModel';
+
+const RoomModel = lazy(() =>
+  import('../../3d/RoomModel').then((m) => ({ default: m.RoomModel })),
+);
 import { calculatePaint, METRIC_PACKS } from '../../../lib/calculators/paint/calculator';
 import type { UnitSystem } from '../../../types/layout';
 import { formatNumber } from '../../../lib/calculators/common/math';
@@ -534,16 +537,18 @@ export const PaintCalculatorWorkspace: React.FC<PaintCalculatorWorkspaceProps> =
               className="w-full h-[400px] sm:h-[480px] lg:h-[500px]"
               cameraPosition={[6.2, 5.0, 7.8]}
             >
-              <RoomModel
-                length={roomLength}
-                width={roomWidth}
-                height={wallHeight}
-                unit={unitSystem}
-                coats={coats}
-                doorsCount={doorsCount}
-                windowsCount={windowsCount}
-                labelLocale={locale}
-              />
+              <Suspense fallback={null}>
+                <RoomModel
+                  length={roomLength}
+                  width={roomWidth}
+                  height={wallHeight}
+                  unit={unitSystem}
+                  coats={coats}
+                  doorsCount={doorsCount}
+                  windowsCount={windowsCount}
+                  labelLocale={locale}
+                />
+              </Suspense>
             </ConstructionScene>
 
             <div className="flex items-center justify-between text-micro text-slate-500 px-1 font-mono">

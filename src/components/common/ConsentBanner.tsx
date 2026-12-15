@@ -19,7 +19,7 @@ export const ConsentBanner: React.FC = () => {
       if (typeof window !== 'undefined' && window.localStorage) {
         const savedConsent = window.localStorage.getItem('mixtally_cookie_consent');
         if (!savedConsent) {
-          const timer = setTimeout(() => setIsVisible(true), 800);
+          const timer = setTimeout(() => setIsVisible(true), 3500);
           return () => clearTimeout(timer);
         }
       }

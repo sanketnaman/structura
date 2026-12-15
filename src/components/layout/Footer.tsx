@@ -20,10 +20,12 @@ export const Footer: React.FC = () => {
               className="inline-flex items-center hover:opacity-85 transition-opacity"
             >
               <img
-                src="/images/logo/MIXTALLY_%20Logo.svg"
+                src="/images/logo/mixtally-logo.webp"
                 alt="MixTally"
                 width={210}
                 height={70}
+                loading="lazy"
+                decoding="async"
                 className="h-12 sm:h-14 w-auto object-contain"
               />
             </Link>

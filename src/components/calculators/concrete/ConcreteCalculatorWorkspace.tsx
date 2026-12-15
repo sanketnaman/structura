@@ -1,7 +1,10 @@
-import React, { useState, useEffect, useId } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useId } from 'react';
 import { Link } from 'react-router-dom';
 import { ConstructionScene } from '../../3d/ConstructionScene';
-import { ConcreteSlab } from '../../3d/ConcreteSlab';
+
+const ConcreteSlab = lazy(() =>
+  import('../../3d/ConcreteSlab').then((m) => ({ default: m.ConcreteSlab })),
+);
 import {
   calculateConcreteSlab,
   calculateConcreteCost,
@@ -600,14 +603,16 @@ export const ConcreteCalculatorWorkspace: React.FC<ConcreteCalculatorWorkspacePr
               className="w-full h-[380px] sm:h-[440px] lg:h-[480px]"
               cameraPosition={[6.8, 5.2, 7.8]}
             >
-              <ConcreteSlab
-                length={length}
-                width={width}
-                thickness={thickness}
-                unit={unitSystem}
-                showSubgrade
-                labelLocale={locale}
-              />
+              <Suspense fallback={null}>
+                <ConcreteSlab
+                  length={length}
+                  width={width}
+                  thickness={thickness}
+                  unit={unitSystem}
+                  showSubgrade
+                  labelLocale={locale}
+                />
+              </Suspense>
             </ConstructionScene>
           </div>
 

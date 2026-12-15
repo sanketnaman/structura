@@ -1,9 +1,11 @@
-import React, { useRef, Suspense } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Grid } from '@react-three/drei';
+import React, { useRef, Suspense, lazy, useEffect, useState } from 'react';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { RotateCcw, Eye } from 'lucide-react';
 import { useLocale } from '../../lib/i18n/context';
+
+const ConstructionCanvas = lazy(() =>
+  import('./ConstructionCanvas').then((m) => ({ default: m.ConstructionCanvas })),
+);
 
 interface ConstructionSceneProps {
   children: React.ReactNode;
@@ -22,7 +24,12 @@ export const ConstructionScene: React.FC<ConstructionSceneProps> = ({
 }) => {
   const { t } = useLocale();
   const controlsRef = useRef<OrbitControlsImpl>(null);
+  const [isClient, setIsClient] = useState(false);
   const sceneTitle = title ?? t('scene.interactiveModel');
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleResetCamera = () => {
     if (controlsRef.current) {
@@ -60,60 +67,18 @@ export const ConstructionScene: React.FC<ConstructionSceneProps> = ({
         <span>{t('scene.zoomHint')}</span>
       </div>
 
-      {/* Canvas Scene */}
-      <Canvas
-        shadows
-        camera={{ position: cameraPosition, fov: 42 }}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      >
+      {/* Canvas Scene (client-only lazy WebGL so SSR keeps 2D HUD and main bundle stays light) */}
+      {isClient && (
         <Suspense fallback={null}>
-          {/* Subtle Architectural Studio Lighting */}
-          <ambientLight intensity={0.7} />
-          <directionalLight
-            position={[8, 12, 6]}
-            intensity={1.2}
-            castShadow
-            shadow-mapSize={[1024, 1024]}
-            shadow-camera-near={1}
-            shadow-camera-far={30}
-            shadow-camera-left={-8}
-            shadow-camera-right={8}
-            shadow-camera-top={8}
-            shadow-camera-bottom={-8}
-          />
-          <directionalLight position={[-6, 6, -6]} intensity={0.4} color="#94A3B8" />
-
-          {/* Construction Drafting Grid Floor */}
-          {showGrid && (
-            <Grid
-              position={[0, -0.07, 0]}
-              args={[24, 24]}
-              cellSize={0.5}
-              cellThickness={0.6}
-              cellColor="#94A3B8"
-              sectionSize={2.5}
-              sectionThickness={1.2}
-              sectionColor="#64748B"
-              fadeDistance={20}
-              fadeStrength={1.5}
-            />
-          )}
-
-          {/* Child Construction Mesh Primitives */}
-          {children}
-
-          {/* Camera Orbit Controls */}
-          <OrbitControls
-            ref={controlsRef}
-            enableDamping
-            dampingFactor={0.06}
-            maxPolarAngle={Math.PI / 2.05} // Prevent camera going below ground
-            minDistance={3.5}
-            maxDistance={22}
-            target={[0, 0.4, 0]}
-          />
+          <ConstructionCanvas
+            cameraPosition={cameraPosition}
+            showGrid={showGrid}
+            controlsRef={controlsRef}
+          >
+            {children}
+          </ConstructionCanvas>
         </Suspense>
-      </Canvas>
+      )}
     </div>
   );
 };

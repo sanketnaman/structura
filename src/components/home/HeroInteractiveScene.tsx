@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ConstructionScene } from '../3d/ConstructionScene';
-import { ConcreteSlab } from '../3d/ConcreteSlab';
+import { LazyHero3DCanvas } from './LazyHero3DCanvas';
 import { calculateConcrete } from '../../lib/calculators/concrete/calculator';
 import type { UnitSystem } from '../../types/layout';
 import { formatNumber } from '../../lib/calculators/common/math';
@@ -166,17 +165,14 @@ export const HeroInteractiveScene: React.FC<HeroInteractiveSceneProps> = ({
             <div className="absolute bottom-3 left-3 z-20 w-3 h-3 border-b-2 border-l-2 border-accent pointer-events-none" />
             <div className="absolute bottom-3 right-3 z-20 w-3 h-3 border-b-2 border-r-2 border-accent pointer-events-none" />
 
-            <div className="w-full aspect-[4/3]">
-              <ConstructionScene cameraPosition={[7, 5.5, 8]}>
-                <ConcreteSlab
-                  length={heroLength}
-                  width={heroWidth}
-                  thickness={heroThickness}
-                  unit={unitSystem}
-                  labelLocale={locale}
-                />
-              </ConstructionScene>
-            </div>
+            <LazyHero3DCanvas
+              length={heroLength}
+              width={heroWidth}
+              thickness={heroThickness}
+              unit={unitSystem}
+              labelLocale={locale}
+              loadingLabel={t('hero.viewport')}
+            />
 
             {/* Viewport Overlay Metadata */}
             <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2 rounded-tech bg-charcoal-950/90 backdrop-blur-md border border-charcoal-700/60 text-white text-micro font-mono pointer-events-none">

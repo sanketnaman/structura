@@ -19,8 +19,21 @@ export const ConsentBanner: React.FC = () => {
       if (typeof window !== 'undefined' && window.localStorage) {
         const savedConsent = window.localStorage.getItem('mixtally_cookie_consent');
         if (!savedConsent) {
-          const timer = setTimeout(() => setIsVisible(true), 3500);
-          return () => clearTimeout(timer);
+          const show = () => setIsVisible(true);
+          const events: (keyof WindowEventMap)[] = ['scroll', 'pointerdown', 'keydown'];
+          const onInteract = () => {
+            show();
+            events.forEach((ev) => window.removeEventListener(ev, onInteract));
+          };
+          events.forEach((ev) => window.addEventListener(ev, onInteract, { once: true, passive: true }));
+          const timer = setTimeout(() => {
+            events.forEach((ev) => window.removeEventListener(ev, onInteract));
+            show();
+          }, 12000);
+          return () => {
+            clearTimeout(timer);
+            events.forEach((ev) => window.removeEventListener(ev, onInteract));
+          };
         }
       }
     } catch {

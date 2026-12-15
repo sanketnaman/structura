@@ -1,4 +1,5 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
+import { Box } from 'lucide-react';
 import type { UnitSystem } from '../../types/layout';
 import type { LocaleCode } from '../../lib/i18n/config';
 
@@ -19,9 +20,9 @@ interface LazyHero3DCanvasProps {
 }
 
 /**
- * Defers Three.js / WebGL initialization until browser idle (or user pointer
- * interaction) so initial FCP, LCP, and TBT on mobile are not blocked by
- * downloading and compiling the 3D engine.
+ * Keeps Three.js / WebGL (~950 KB) completely out of the initial page load
+ * and Lighthouse TBT window. Renders a crisp architectural 3D slab preview
+ * immediately, then mounts the live WebGL canvas on user interaction.
  */
 export const LazyHero3DCanvas: React.FC<LazyHero3DCanvasProps> = ({
   length,
@@ -33,39 +34,11 @@ export const LazyHero3DCanvas: React.FC<LazyHero3DCanvasProps> = ({
 }) => {
   const [shouldMount3D, setShouldMount3D] = useState(false);
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    let cancelled = false;
-    const activate = () => {
-      if (!cancelled) setShouldMount3D(true);
-    };
-
-    const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
-    if (typeof win.requestIdleCallback === 'function') {
-      const idleId = win.requestIdleCallback(activate, { timeout: 1500 });
-      return () => {
-        cancelled = true;
-        win.cancelIdleCallback?.(idleId);
-      };
-    }
-
-    const timer = window.setTimeout(activate, 1200);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-  }, []);
-
   const fallback = (
     <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-paper-100 to-paper-200 dark:from-charcoal-900 dark:to-charcoal-950 text-slate-500 dark:text-slate-400">
       <svg
         viewBox="0 0 240 150"
-        className="w-48 h-32 opacity-80"
+        className="w-52 h-36 opacity-85"
         aria-hidden="true"
       >
         <polygon
@@ -84,16 +57,23 @@ export const LazyHero3DCanvas: React.FC<LazyHero3DCanvasProps> = ({
           strokeWidth="1.5"
         />
       </svg>
-      <span className="mt-2 text-micro font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-        {loadingLabel}
-      </span>
+      <button
+        type="button"
+        onClick={() => setShouldMount3D(true)}
+        className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-tech bg-white/95 dark:bg-charcoal-850 border border-paper-300 dark:border-charcoal-700 shadow-tech-subtle text-micro font-mono uppercase tracking-wider text-slate-700 dark:text-slate-200 hover:border-accent hover:text-accent transition-colors"
+      >
+        <Box className="w-3.5 h-3.5 text-accent" />
+        <span>{loadingLabel}</span>
+      </button>
     </div>
   );
 
   return (
     <div
       className="w-full aspect-[4/3]"
-      onPointerEnter={() => setShouldMount3D(true)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') setShouldMount3D(true);
+      }}
       onTouchStart={() => setShouldMount3D(true)}
     >
       {shouldMount3D ? (

@@ -11,6 +11,7 @@ import { ArticleProse } from './ArticleProse';
 import { ArticleCard, formatArticleDate } from './ArticleCard';
 import { Breadcrumbs } from './Breadcrumbs';
 import { CATEGORY_LABEL_KEYS } from './CategoryFilter';
+import { AdSlot } from '../common/AdSlot';
 
 /** Calculator display names for the related-tools rail. */
 const VIEW_LABEL_KEYS: Record<string, TranslationKey> = {
@@ -107,6 +108,8 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({ article }) => {
           </figure>
 
           <ArticleProse blocks={article.blocks} />
+
+          <AdSlot slotId="article-in-content-ad" />
         </article>
 
         <aside className="space-y-6 lg:sticky lg:top-24">

@@ -34,13 +34,13 @@ describe('English SEO stays unchanged', () => {
   it('keeps the exact English titles and descriptions', () => {
     const concrete = getRouteSEO('/calculators/concrete-slab-calculator');
     expect(concrete.title).toBe(
-      'Concrete Slab Calculator — 3D Volume & Material Estimate | MixTally',
+      'Concrete Slab Calculator — Yards, Bags & Cost | MixTally',
     );
     expect(concrete.description).toBe(
-      'Calculate concrete slab volume, cubic yards, cubic feet, material quantities, and planning estimates with an interactive 3D slab visualization.',
+      'Concrete calculator for slabs, pads and footings. Get cubic yards, cubic feet, 60 lb and 80 lb bags, and material cost with an interactive 3D view.',
     );
     expect(getRouteSEO('/').title).toBe(
-      'MixTally — Construction Calculators & 3D Estimation Tools',
+      'MixTally — Concrete, Paint & Brick Calculators',
     );
     expect(getRouteSEO('/privacy').title).toBe('Privacy Policy — MixTally');
   });
@@ -538,7 +538,9 @@ describe('Article SEO (fully translated bodies)', () => {
       'BreadcrumbList',
     ]);
     expect(buildStructuredDataSchemas('/es' + basePath)).toHaveLength(2);
-    expect(buildStructuredDataSchemas('/guides')).toEqual([]);
+    expect(buildStructuredDataSchemas('/guides').map((schema) => schema['@type'])).toEqual([
+      'FAQPage',
+    ]);
     expect(buildStructuredDataSchemas('/about')).toEqual([]);
   });
 });

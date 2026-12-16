@@ -323,6 +323,40 @@ export const en = {
   'guides.paintBullet2': 'Standard residential windows deduct approximately 15 sq ft (1.4 m²).',
   'guides.paintBullet3': 'Unprimed or textured surfaces consume 20% to 30% more paint on the first coat.',
   'guides.paintAlt': 'Painter rolling a coat of blue paint onto an interior wall',
+  'guides.concreteExample':
+    'Worked example: a 20 × 10 ft patio slab at 4 inches thick. Convert thickness to feet (4 ÷ 12 = 0.333 ft), multiply 20 × 10 × 0.333 = 66.67 ft³, then divide by 27 to get 2.47 cubic yards. Add a 10% allowance for an uneven subgrade and spillage to reach 2.72 cubic yards, then round up and order 2.75 or 3 cubic yards. At 0.60 ft³ per 80 lb bag, 1 cubic yard needs about 45 bags if you mix by hand.',
+  'guides.concreteTip':
+    'Before the truck arrives, confirm the PSI strength (3,000–3,500 for patios, 4,000 for driveways), the delivery window, and the reach of the chute. Have helpers, a bull float, a straightedge, and curing water ready. Never add water to the truck to stretch the pour; it lowers strength and causes cracking.',
+  'guides.masonryExample':
+    'Worked example: a 10 × 8 ft single-wythe brick wall. The gross area is 80 sq ft. Subtract a 3 × 4 ft window (12 sq ft) to get 68 sq ft of net brickwork. Multiply by 6.75 to 7.0 modular bricks per sq ft for 459 to 476 bricks, then add 5% for cuts and breakage to order about 480 to 500 bricks. Plan roughly one 70 lb bag of mortar for every 35 bricks and check the bag rate for your mortar type.',
+  'guides.masonryTip':
+    'Coursing geometry matters more than the brick count alone. Measure the opening, lay a dry course to check the joint width, and keep bed joints a uniform 3/8 inch. Use bricks from one lot so color and size stay consistent. For tall walls, confirm reinforcement and grouting with your local building code before ordering material.',
+  'guides.paintExample':
+    'Worked example: a 12 × 12 ft bedroom with 8 ft ceilings. The perimeter is 4 × 12 = 48 ft, so the wall area is 48 × 8 = 384 sq ft. Deduct a 21 sq ft door and a 15 sq ft window to get 348 sq ft. Two coats at 375 sq ft per gallon need (348 × 2) ÷ 375 = 1.86 gallons, so buy 2 gallons of finish paint. Add about 1 gallon of primer on bare drywall and a quart of semi-gloss enamel for the door and trim.',
+  'guides.paintTip':
+    'Buy all paint for one color from the same batch. Paint is mixed in batches, and slight tone differences show on large walls. Keep 10% extra for touch-ups and write the tint code on the lid. For dark or vivid colors, use a tinted primer and expect a third coat.',
+  'guides.faqTitle': 'Frequently asked questions about material calculations',
+  'guides.faq1Question': 'How many bags of concrete do I need for 1 cubic yard?',
+  'guides.faq1Answer':
+    'One cubic yard needs 45 bags of 80 lb concrete or 60 bags of 60 lb concrete. Each 80 lb bag yields about 0.60 ft³ and each 60 lb bag about 0.45 ft³.',
+  'guides.faq2Question': 'How much concrete do I need for a 10×10 slab?',
+  'guides.faq2Answer':
+    'A 10×10 ft slab at 4 inches thick needs 1.23 cubic yards before waste, or 1.36 cubic yards with a 10% allowance (about 62 bags of 80 lb concrete). At 6 inches thick it needs 1.85 cubic yards, or 2.04 cubic yards with waste.',
+  'guides.faq3Question': 'How many bricks do I need for 100 square feet?',
+  'guides.faq3Answer':
+    'For a single-wythe wall with 3/8 inch mortar joints, plan 675 to 700 modular bricks per 100 sq ft. Add 5% for cuts and breakage, which brings the order to about 710 to 740 bricks.',
+  'guides.faq4Question': 'How many 8×8×16 cinder blocks are in a square foot?',
+  'guides.faq4Answer':
+    'A standard 8×8×16 CMU block with a 3/8 inch mortar joint covers 128 sq in, so there are 1.125 blocks per square foot. A 100 sq ft wall needs 113 blocks before waste, or about 119 with 5% extra.',
+  'guides.faq5Question': 'How much paint do I need for a bedroom?',
+  'guides.faq5Answer':
+    'A standard 12×12 ft bedroom with 8 ft ceilings has about 330 to 350 sq ft of net wall area after doors and windows. Two coats need about 2 gallons of paint, plus 1 to 1.5 gallons of primer on bare drywall.',
+  'guides.faq6Question': 'How much does a quart of paint cover?',
+  'guides.faq6Answer':
+    'One quart (32 oz) covers about 85 to 100 sq ft in one coat, or 42 to 50 sq ft in two coats on smooth drywall. That is enough for a door and its frame or a small piece of trim.',
+  'guides.faq7Question': 'How much does 1 gallon of paint cover?',
+  'guides.faq7Answer':
+    'One gallon covers about 350 to 400 sq ft in one coat on smooth, previously painted drywall, or 175 to 200 sq ft in two coats. Rough stucco, brick, and unpainted wood drop coverage to 200 to 275 sq ft per gallon.',
 
   // ── About page ───────────────────────────────────────────────────────
   'about.eyebrow': 'About The Platform',
@@ -554,6 +588,13 @@ export const en = {
   'paint.imperial': 'Imperial (ft / gal)',
   'paint.metric': 'Metric (m / L)',
   'paint.paramsTitle': 'Room Parameters & Openings',
+  'paint.presetsLabel': 'Quick Presets:',
+  'paint.presetBedroom': "Bedroom (12×12')",
+  'paint.presetBedroomMetric': 'Bedroom (3.6×3.6m)',
+  'paint.presetLiving': "Living Room (20×14')",
+  'paint.presetLivingMetric': 'Living Room (6×4.2m)',
+  'paint.presetExterior': "Exterior (40×30')",
+  'paint.presetExteriorMetric': 'Exterior (12×9m)',
   'paint.realtimeTakeoff': 'Real-time Takeoff',
   'paint.roomLength': 'Room Length',
   'paint.roomWidth': 'Room Width',
@@ -603,6 +644,12 @@ export const en = {
   'paint.step3Line2Tail': 'total required.',
   'paint.relatedConcreteSub': 'Volumetric 3D slab takeoff',
   'paint.relatedBrickSub': 'Masonry coursing & mortar bags',
+  'paint.relatedGuidesTitle': 'Paint Coverage, Cost & Primer Guides',
+  'paint.guideCoverageTitle': 'How Much Does a Gallon of Paint Cover? (Can Sizes)',
+  'paint.guideExteriorTitle': 'Exterior House Paint Calculator & Cost Guide',
+  'paint.guideCostTitle': 'How Much Does It Cost to Paint a Room?',
+  'paint.guidePrimerTitle': 'How Much Primer Do I Need? (Doors & Trim)',
+  'paint.guideRoomTitle': 'How Much Paint Do I Need for a Room?',
   'paint.copy.header': 'MIXTALLY ARCHITECTURAL PAINT TAKEOFF',
   'paint.copy.separator': '----------------------------------------',
   'paint.copy.room': 'Room Dimensions: {l} {u} L × {w} {u} W × {h} {u} Ceiling H',
@@ -728,6 +775,9 @@ export const en = {
   'concrete.guidePostsTitle': 'Concrete Bags for a Fence Post',
   'concrete.guideMixTitle': 'Concrete Mix Ratio Guide (1-2-3 & 1-2-4)',
   'concrete.guide10x10Title': '10×10 Concrete Slab Quantity',
+  'concrete.guideCostTitle': 'Concrete Slab & Driveway Cost Guide',
+  'concrete.guideSonotubeTitle': 'Sonotube & Footing Concrete Guide',
+  'concrete.guideStepsTitle': 'Concrete Steps & Stairs Volume Guide',
   'common.faqTitle': 'Frequently Asked Questions',
   'concrete.faqQ1': 'How many 80 lb bags of concrete equal one cubic yard?',
   'concrete.faqA1':
@@ -760,6 +810,7 @@ export const en = {
   'brick.presetModular': 'Modular ({dims})',
   'brick.presetQueen': 'Queen ({dims})',
   'brick.presetKing': 'King ({dims})',
+  'brick.presetCmu': 'CMU Block ({dims})',
   'brick.wallLength': 'Wall Length',
   'brick.wallHeight': 'Wall Height',
   'brick.wythesLabel': 'Wall Thickness (Wythes)',
@@ -801,6 +852,9 @@ export const en = {
   'brick.typeNBags': 'Type N bags.',
   'brick.relatedConcreteSub': 'Volumetric 3D slab takeoff',
   'brick.relatedPaintSub': 'Room surface coatings & openings',
+  'brick.relatedGuidesTitle': 'Masonry & Concrete Block Guides',
+  'brick.guideCmuTitle': 'Concrete Block Calculator Guide (8×8×16 CMU)',
+  'brick.guideFirePitTitle': 'How Many Bricks to Make a Fire Pit?',
   'brick.copy.header': 'MIXTALLY BRICK & MORTAR TAKEOFF',
   'brick.copy.dimensions': 'Wall Dimensions: {l} {u} L × {h} {u} H',
   'brick.copy.faceArea': 'Wall Face Area: {v} {u} ({wythe})',
@@ -1382,6 +1436,40 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
       'Las superficies sin imprimar o texturizadas consumen entre un 20% y un 30% más de pintura en la primera capa.',
     'guides.paintAlt':
       'Pintor aplicando con rodillo una capa de pintura azul en una pared interior',
+    'guides.concreteExample':
+      'Ejemplo resuelto: una losa de patio de 20 × 10 pies y 4 pulgadas de espesor. Convierte el espesor a pies (4 ÷ 12 = 0,333 ft), multiplica 20 × 10 × 0,333 = 66,67 ft³ y divide entre 27 para obtener 2,47 yardas cúbicas. Suma 10% por terreno irregular y desperdicio para llegar a 2,72 yardas cúbicas, redondea y pide 2,75 o 3 yardas cúbicas. A 0,60 ft³ por saco de 80 lb, 1 yarda cúbica necesita unos 45 sacos si mezclas a mano.',
+    'guides.concreteTip':
+      'Antes de que llegue el camión, confirma la resistencia en PSI (3,000–3,500 para patios, 4,000 para cocheras), el horario de entrega y el alcance del canal. Ten listos ayudantes, fratás alargado, regla y agua para curar. Nunca agregues agua al camión para estirar el colado: baja la resistencia y provoca grietas.',
+    'guides.masonryExample':
+      'Ejemplo resuelto: un muro de ladrillo de una hoja de 10 × 8 pies. El área bruta es 80 pies cuadrados. Resta una ventana de 3 × 4 pies (12 pies cuadrados) para obtener 68 pies cuadrados netos. Multiplica por 6,75 a 7,0 ladrillos modulares por pie cuadrado para 459 a 476 ladrillos, y suma 5% por cortes y roturas para pedir unos 480 a 500 ladrillos. Calcula cerca de un saco de mortero de 70 lb por cada 35 ladrillos y revisa el rendimiento indicado en el saco.',
+    'guides.masonryTip':
+      'La geometría del aparejo importa más que solo contar ladrillos. Mide el vano, coloca una hilada seca para revisar el ancho de la junta y mantén las juntas de lecho en 3/8 de pulgada uniforme. Usa ladrillos del mismo lote para conservar color y tamaño. En muros altos, confirma el refuerzo y el relleno con el código local antes de pedir material.',
+    'guides.paintExample':
+      'Ejemplo resuelto: un dormitorio de 12 × 12 pies con techo de 8 pies. El perímetro es 4 × 12 = 48 pies, así que el área de pared es 48 × 8 = 384 pies cuadrados. Resta una puerta de 21 pies cuadrados y una ventana de 15 para obtener 348 pies cuadrados. Dos capas a 375 pies cuadrados por galón necesitan (348 × 2) ÷ 375 = 1,86 galones, así que compra 2 galones de pintura final. Suma unos 1 galón de imprimador en tablaroca nueva y un cuarto de galón de esmalte semi-brillante para puerta y molduras.',
+    'guides.paintTip':
+      'Compra toda la pintura de un mismo color del mismo lote. La pintura se mezcla por lotes y las diferencias leves de tono se notan en muros grandes. Guarda 10% extra para retoques y anota el código de tintado en la tapa. Para colores oscuros o vivos, usa imprimador pigmentado y espera una tercera capa.',
+    'guides.faqTitle': 'Preguntas frecuentes sobre cálculos de materiales',
+    'guides.faq1Question': '¿Cuántos sacos de concreto necesito para 1 yarda cúbica?',
+    'guides.faq1Answer':
+      'Una yarda cúbica necesita 45 sacos de 80 lb de concreto u 60 sacos de 60 lb. Cada saco de 80 lb rinde unos 0,60 ft³ y cada saco de 60 lb unos 0,45 ft³.',
+    'guides.faq2Question': '¿Cuánto concreto necesito para una losa de 10×10 pies?',
+    'guides.faq2Answer':
+      'Una losa de 10×10 pies a 4 pulgadas necesita 1,23 yardas cúbicas antes de desperdicio, o 1,36 yardas con 10% de margen (unos 62 sacos de 80 lb). A 6 pulgadas necesita 1,85 yardas, o 2,04 yardas con desperdicio.',
+    'guides.faq3Question': '¿Cuántos ladrillos necesito para 100 pies cuadrados?',
+    'guides.faq3Answer':
+      'Para un muro de una hoja con juntas de mortero de 3/8 de pulgada, calcula de 675 a 700 ladrillos modulares por cada 100 pies cuadrados. Suma 5% por cortes y roturas para pedir unos 710 a 740 ladrillos.',
+    'guides.faq4Question': '¿Cuántos bloques de 8×8×16 caben en un pie cuadrado?',
+    'guides.faq4Answer':
+      'Un bloque estándar de 8×8×16 con junta de mortero de 3/8 de pulgada cubre 128 pulgadas cuadradas, así que hay 1,125 bloques por pie cuadrado. Un muro de 100 pies cuadrados necesita 113 bloques antes de desperdicio, o unos 119 con 5% extra.',
+    'guides.faq5Question': '¿Cuánta pintura necesito para un dormitorio?',
+    'guides.faq5Answer':
+      'Un dormitorio estándar de 12×12 pies con techo de 8 pies tiene unos 330 a 350 pies cuadrados netos de pared después de puertas y ventanas. Dos capas necesitan unos 2 galones de pintura, más 1 a 1,5 galones de imprimador en tablaroca nueva.',
+    'guides.faq6Question': '¿Cuánto cubre un cuarto de galón de pintura?',
+    'guides.faq6Answer':
+      'Un cuarto de galón (32 oz) cubre de 85 a 100 pies cuadrados en una capa, o de 42 a 50 pies cuadrados en dos capas sobre superficies lisas. Alcanza para una puerta con su marco o una moldura pequeña.',
+    'guides.faq7Question': '¿Cuánto cubre 1 galón de pintura?',
+    'guides.faq7Answer':
+      'Un galón cubre de 350 a 400 pies cuadrados en una capa sobre tablaroca lisa ya pintada, o de 175 a 200 pies cuadrados en dos capas. El estuco rugoso, el ladrillo y la madera sin pintar bajan el rendimiento a 200–275 pies cuadrados por galón.',
 
     'about.eyebrow': 'Acerca de la plataforma',
     'about.title': 'Acerca de MixTally',
@@ -1613,6 +1701,13 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'paint.imperial': 'Imperial (ft / gal)',
     'paint.metric': 'Métrico (m / L)',
     'paint.paramsTitle': 'Parámetros del ambiente y aberturas',
+    'paint.presetsLabel': 'Preajustes rápidos:',
+    'paint.presetBedroom': 'Dormitorio (12×12 ft)',
+    'paint.presetBedroomMetric': 'Dormitorio (3,6×3,6 m)',
+    'paint.presetLiving': 'Sala (20×14 ft)',
+    'paint.presetLivingMetric': 'Sala (6×4,2 m)',
+    'paint.presetExterior': 'Exterior (40×30 ft)',
+    'paint.presetExteriorMetric': 'Exterior (12×9 m)',
     'paint.realtimeTakeoff': 'Cálculo en tiempo real',
     'paint.roomLength': 'Largo del ambiente',
     'paint.roomWidth': 'Ancho del ambiente',
@@ -1663,6 +1758,12 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'paint.step3Line2Tail': 'necesarios en total.',
     'paint.relatedConcreteSub': 'Cálculo volumétrico 3D de losa',
     'paint.relatedBrickSub': 'Aparejo de cantería y sacos de mortero',
+    'paint.relatedGuidesTitle': 'Guías de rendimiento, costos e imprimante',
+    'paint.guideCoverageTitle': '¿Cuánto rinde un galón de pintura? (Envases)',
+    'paint.guideExteriorTitle': 'Calculadora y costo de pintura exterior de casa',
+    'paint.guideCostTitle': '¿Cuánto cuesta pintar una habitación?',
+    'paint.guidePrimerTitle': '¿Cuánto imprimante necesito? (Puertas y marcos)',
+    'paint.guideRoomTitle': '¿Cuánta pintura necesito para una habitación?',
     'paint.copy.header': 'MIXTALLY — CÁLCULO DE PINTURA ARQUITECTÓNICA',
     'paint.copy.room':
       'Dimensiones del ambiente: {l} {u} largo × {w} {u} ancho × {h} {u} alto del techo',
@@ -1793,6 +1894,9 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'concrete.guidePostsTitle': 'Cuántos sacos de concreto lleva un poste',
     'concrete.guideMixTitle': 'Guía de dosificación de concreto (1-2-3 y 1-2-4)',
     'concrete.guide10x10Title': 'Cuánto concreto lleva una losa de 10×10',
+    'concrete.guideCostTitle': 'Guía de costos de losas y cocheras de concreto',
+    'concrete.guideSonotubeTitle': 'Guía de concreto para zapatas y Sonotube',
+    'concrete.guideStepsTitle': 'Cómo calcular concreto para escaleras y peldaños',
 
     'common.faqTitle': 'Preguntas frecuentes',
 
@@ -1827,6 +1931,7 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'brick.presetModular': 'Modular ({dims})',
     'brick.presetQueen': 'Queen ({dims})',
     'brick.presetKing': 'King ({dims})',
+    'brick.presetCmu': 'Bloque CMU ({dims})',
     'brick.wallLength': 'Largo de la pared',
     'brick.wallHeight': 'Alto de la pared',
     'brick.wythesLabel': 'Espesor de la pared (hiladas)',
@@ -1868,6 +1973,9 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'brick.typeNBags': 'sacos tipo N.',
     'brick.relatedConcreteSub': 'Cálculo volumétrico 3D de losa',
     'brick.relatedPaintSub': 'Revestimientos de pared y aberturas',
+    'brick.relatedGuidesTitle': 'Guías de albañilería y bloques de concreto',
+    'brick.guideCmuTitle': 'Guía de calculadora de bloques (CMU 8×8×16)',
+    'brick.guideFirePitTitle': '¿Cuántos ladrillos necesito para una fogata?',
     'brick.copy.header': 'MIXTALLY — CÁLCULO DE LADRILLO Y MORTERO',
     'brick.copy.dimensions': 'Dimensiones de la pared: {l} {u} largo × {h} {u} alto',
     'brick.copy.faceArea': 'Área frontal de la pared: {v} {u} ({wythe})',
@@ -2402,6 +2510,40 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'guides.paintBullet2': 'Janelas residenciais padrão deduzem aproximadamente 15 sq ft (1,4 m²).',
     'guides.paintBullet3': 'Superfícies sem primer ou texturizadas consomem de 20% a 30% mais tinta na primeira demão.',
     'guides.paintAlt': 'Pintor aplicando uma demão de tinta azul numa parede interna',
+    'guides.concreteExample':
+      'Exemplo prático: uma laje de pátio de 20 × 10 pés com 4 polegadas de espessura. Converta a espessura para pés (4 ÷ 12 = 0,333 ft), multiplique 20 × 10 × 0,333 = 66,67 ft³ e divida por 27 para obter 2,47 jardas cúbicas. Some 10% para base irregular e perdas e chegue a 2,72 jardas cúbicas; arredonde e peça 2,75 ou 3 jardas cúbicas. A 0,60 ft³ por saco de 80 lb, 1 jarda cúbica precisa de cerca de 45 sacos na mistura manual.',
+    'guides.concreteTip':
+      'Antes de o caminhão chegar, confirme a resistência em PSI (3 000–3 500 para pátios, 4 000 para garagens), o horário de entrega e o alcance da calha. Tenha ajudantes, desempenadeira, régua e água de cura prontos. Nunca adicione água ao caminhão para esticar a concretagem: reduz a resistência e causa fissuras.',
+    'guides.masonryExample':
+      'Exemplo prático: uma parede de tijolos de uma folha com 10 × 8 pés. A área bruta é 80 sq ft. Subtraia uma janela de 3 × 4 pés (12 sq ft) e restam 68 sq ft de alvenaria. Multiplique por 6,75 a 7,0 tijolos modulares por sq ft para 459 a 476 tijolos e some 5% para cortes e quebras, pedindo cerca de 480 a 500 tijolos. Considere cerca de um saco de argamassa de 70 lb para cada 35 tijolos e confira o rendimento no saco.',
+    'guides.masonryTip':
+      'A geometria da amarração importa mais que a contagem de tijolos. Meça o vão, assente uma fiada seca para conferir a junta e mantenha as juntas horizontais uniformes em 3/8 de polegada. Use tijolos do mesmo lote para manter cor e tamanho. Em paredes altas, confirme reforço e grauteamento com o código local antes de comprar material.',
+    'guides.paintExample':
+      'Exemplo prático: um quarto de 12 × 12 pés com pé-direito de 8 pés. O perímetro é 4 × 12 = 48 pés, então a área de parede é 48 × 8 = 384 sq ft. Subtraia uma porta de 21 sq ft e uma janela de 15 sq ft e restam 348 sq ft. Duas demãos a 375 sq ft por galão pedem (348 × 2) ÷ 375 = 1,86 galão, então compre 2 galões de tinta final. Some cerca de 1 galão de selador em drywall novo e um quarto de galão de esmalte semibrilho para porta e rodapés.',
+    'guides.paintTip':
+      'Compre toda a tinta de uma cor do mesmo lote. A tinta é misturada em lotes e diferenças leves de tom aparecem em paredes grandes. Guarde 10% a mais para retoques e anote o código de cor na tampa. Para cores escuras ou vivas, use selador pigmentado e conte com uma terceira demão.',
+    'guides.faqTitle': 'Perguntas frequentes sobre cálculos de materiais',
+    'guides.faq1Question': 'Quantos sacos de concreto preciso para 1 jarda cúbica?',
+    'guides.faq1Answer':
+      'Uma jarda cúbica precisa de 45 sacos de 80 lb ou 60 sacos de 60 lb. Cada saco de 80 lb rende cerca de 0,60 ft³ e cada saco de 60 lb cerca de 0,45 ft³.',
+    'guides.faq2Question': 'Quanto concreto preciso para uma laje de 10×10 pés?',
+    'guides.faq2Answer':
+      'Uma laje de 10×10 pés com 4 polegadas precisa de 1,23 jarda cúbica antes das perdas, ou 1,36 jarda com 10% de margem (cerca de 62 sacos de 80 lb). Com 6 polegadas, precisa de 1,85 jarda, ou 2,04 jardas com perdas.',
+    'guides.faq3Question': 'Quantos tijolos preciso para 100 pés quadrados?',
+    'guides.faq3Answer':
+      'Para uma parede de uma folha com juntas de argamassa de 3/8 de polegada, considere 675 a 700 tijolos modulares a cada 100 sq ft. Some 5% para cortes e quebras e peça cerca de 710 a 740 tijolos.',
+    'guides.faq4Question': 'Quantos blocos 8×8×16 cabem em um pé quadrado?',
+    'guides.faq4Answer':
+      'Um bloco padrão 8×8×16 com junta de argamassa de 3/8 de polegada cobre 128 polegadas quadradas, ou seja, 1,125 bloco por sq ft. Uma parede de 100 sq ft precisa de 113 blocos antes das perdas, ou cerca de 119 com 5% extra.',
+    'guides.faq5Question': 'Quanta tinta preciso para um quarto?',
+    'guides.faq5Answer':
+      'Um quarto padrão de 12×12 pés com pé-direito de 8 pés tem cerca de 330 a 350 sq ft líquidos de parede após portas e janelas. Duas demãos pedem cerca de 2 galões de tinta, mais 1 a 1,5 galão de selador em drywall novo.',
+    'guides.faq6Question': 'Quanto cobre um quarto de galão de tinta?',
+    'guides.faq6Answer':
+      'Um quarto de galão (32 oz) cobre de 85 a 100 sq ft em uma demão, ou 42 a 50 sq ft em duas demãos em superfície lisa. Dá para uma porta com batente ou uma pequena área de moldura.',
+    'guides.faq7Question': 'Quanto cobre 1 galão de tinta?',
+    'guides.faq7Answer':
+      'Um galão cobre de 350 a 400 sq ft em uma demão em drywall liso já pintado, ou 175 a 200 sq ft em duas demãos. Stucco rugoso, tijolo e madeira não pintada reduzem o rendimento para 200–275 sq ft por galão.',
 
     'about.eyebrow': 'Sobre a plataforma',
     'about.title': 'Sobre a MixTally',
@@ -2629,6 +2771,13 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'paint.imperial': 'Imperial (ft / gal)',
     'paint.metric': 'Métrico (m / L)',
     'paint.paramsTitle': 'Parâmetros do ambiente e aberturas',
+    'paint.presetsLabel': 'Predefinições rápidas:',
+    'paint.presetBedroom': 'Quarto (12×12 ft)',
+    'paint.presetBedroomMetric': 'Quarto (3,6×3,6 m)',
+    'paint.presetLiving': 'Sala (20×14 ft)',
+    'paint.presetLivingMetric': 'Sala (6×4,2 m)',
+    'paint.presetExterior': 'Fachada (40×30 ft)',
+    'paint.presetExteriorMetric': 'Fachada (12×9 m)',
     'paint.realtimeTakeoff': 'Medição em tempo real',
     'paint.roomLength': 'Comprimento do ambiente',
     'paint.roomWidth': 'Largura do ambiente',
@@ -2678,6 +2827,12 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'paint.step3Line2Tail': 'necessários no total.',
     'paint.relatedConcreteSub': 'Medição volumétrica 3D da laje',
     'paint.relatedBrickSub': 'Assentamento em alvenaria e sacos de argamassa',
+    'paint.relatedGuidesTitle': 'Guias de rendimento, custos e selador',
+    'paint.guideCoverageTitle': 'Quanto rende um galão de tinta? (Embalagens)',
+    'paint.guideExteriorTitle': 'Calculadora e custo de tinta externa',
+    'paint.guideCostTitle': 'Quanto custa pintar um quarto?',
+    'paint.guidePrimerTitle': 'Quanto selador/primer preciso? (Portas)',
+    'paint.guideRoomTitle': 'Quanta tinta preciso para um quarto?',
     // TODO(needs native review)
     'paint.copy.header': 'MIXTALLY — MEDIÇÃO DE TINTA ARQUITETÔNICA',
     'paint.copy.separator': '----------------------------------------',
@@ -2809,6 +2964,9 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'concrete.guidePostsTitle': 'Quantos sacos de concreto para um mourão',
     'concrete.guideMixTitle': 'Guia de traço de concreto (1-2-3 e 1-2-4)',
     'concrete.guide10x10Title': 'Quanto concreto vai em uma laje 10×10',
+    'concrete.guideCostTitle': 'Guia de custos de lajes e entradas de concreto',
+    'concrete.guideSonotubeTitle': 'Guia de concreto para sapatas e tubos',
+    'concrete.guideStepsTitle': 'Como calcular concreto para escadas e degraus',
     'common.faqTitle': 'Perguntas frequentes',
     'concrete.faqQ1': 'Quantos sacos de concreto de 80 lb equivalem a uma jarda cúbica?',
     'concrete.faqA1':
@@ -2842,6 +3000,7 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'brick.presetModular': 'Modular ({dims})',
     'brick.presetQueen': 'Rainha ({dims})',
     'brick.presetKing': 'Rei ({dims})',
+    'brick.presetCmu': 'Bloco CMU ({dims})',
     'brick.wallLength': 'Comprimento da parede',
     'brick.wallHeight': 'Altura da parede',
     'brick.wythesLabel': 'Espessura da parede (fiadas)',
@@ -2884,6 +3043,9 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'brick.typeNBags': 'sacos de argamassa tipo N.',
     'brick.relatedConcreteSub': 'Medição volumétrica 3D da laje',
     'brick.relatedPaintSub': 'Revestimento de paredes e aberturas',
+    'brick.relatedGuidesTitle': 'Guias de alvenaria e blocos de concreto',
+    'brick.guideCmuTitle': 'Guia de calculadora de blocos (CMU 8×8×16)',
+    'brick.guideFirePitTitle': 'Quantos tijolos preciso para uma fogueira?',
     'brick.copy.header': 'MIXTALLY — MEDIÇÃO DE TIJOLOS E ARGAMASSA',
     'brick.copy.dimensions': 'Dimensões da parede: {l} {u} comp. × {h} {u} alt.',
     'brick.copy.faceArea': 'Área da face da parede: {v} {u} ({wythe})',
@@ -3431,6 +3593,40 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
       'Les surfaces non primées ou texturées consomment 20 % à 30 % de peinture en plus sur la première couche.',
     'guides.paintAlt':
       'Un peintre appliquant une couche de peinture bleue sur un mur intérieur avec un rouleau',
+    'guides.concreteExample':
+      'Exemple chiffré : une dalle de terrasse de 20 × 10 pieds sur 4 pouces. Convertissez l’épaisseur en pieds (4 ÷ 12 = 0,333 pi), multipliez 20 × 10 × 0,333 = 66,67 pi³, puis divisez par 27 pour obtenir 2,47 verges cubes. Ajoutez 10 % pour un sol irrégulier et les pertes afin d’atteindre 2,72 verges cubes, puis arrondissez et commandez 2,75 ou 3 verges cubes. À 0,60 pi³ par sac de 80 lb, 1 verge cube demande environ 45 sacs en gâchage manuel.',
+    'guides.concreteTip':
+      'Avant l’arrivée du camion, confirmez la résistance en PSI (3 000–3 500 pour une terrasse, 4 000 pour une allée carrossable), l’horaire de livraison et la portée de la goulotte. Préparez aide, règle, taloche et eau de cure. N’ajoutez jamais d’eau au camion pour allonger le coulage : cela réduit la résistance et provoque des fissures.',
+    'guides.masonryExample':
+      'Exemple chiffré : un mur en briques d’une épaisseur de 10 × 8 pieds. La surface brute est de 80 pi². Retirez une fenêtre de 3 × 4 pieds (12 pi²) pour obtenir 68 pi² de maçonnerie nette. Multipliez par 6,75 à 7,0 briques modulaires par pi² pour 459 à 476 briques, puis ajoutez 5 % pour coupes et casse afin de commander environ 480 à 500 briques. Comptez environ un sac de mortier de 70 lb pour 35 briques et vérifiez le rendement indiqué sur le sac.',
+    'guides.masonryTip':
+      'La géométrie de l’appareillage compte plus que le nombre de briques. Mesurez l’ouverture, posez un rang à sec pour vérifier la largeur des joints et gardez des joints horizontaux réguliers de 3/8 de pouce. Utilisez des briques d’un même lot pour garder teinte et dimensions. Pour les murs hauts, vérifiez armatures et remplissage selon le code local avant de commander.',
+    'guides.paintExample':
+      'Exemple chiffré : une chambre de 12 × 12 pieds avec 8 pieds de hauteur. Le périmètre est 4 × 12 = 48 pieds, donc la surface murale est 48 × 8 = 384 pi². Retirez une porte de 21 pi² et une fenêtre de 15 pi² pour obtenir 348 pi². Deux couches à 375 pi² par gallon demandent (348 × 2) ÷ 375 = 1,86 gallon : achetez 2 gallons de peinture de finition. Ajoutez environ 1 gallon de primaire sur plâtre neuf et un quart de gallon d’émail semi-brillant pour la porte et les boiseries.',
+    'guides.paintTip':
+      'Achetez toute la peinture d’une même couleur dans le même lot. La peinture est préparée par lots et de légères différences de teinte se voient sur les grands murs. Gardez 10 % en plus pour les retouches et notez le code teinte sur le couvercle. Pour les teintes foncées ou vives, utilisez un primaire teinté et prévoyez une troisième couche.',
+    'guides.faqTitle': 'Questions fréquentes sur les calculs de matériaux',
+    'guides.faq1Question': 'Combien de sacs de béton pour 1 verge cube ?',
+    'guides.faq1Answer':
+      'Une verge cube demande 45 sacs de 80 lb ou 60 sacs de 60 lb. Un sac de 80 lb donne environ 0,60 pi³ et un sac de 60 lb environ 0,45 pi³.',
+    'guides.faq2Question': 'Combien de béton pour une dalle de 10 × 10 pieds ?',
+    'guides.faq2Answer':
+      'Une dalle de 10 × 10 pieds sur 4 pouces demande 1,23 verge cube avant pertes, ou 1,36 verge avec 10 % de marge (environ 62 sacs de 80 lb). Sur 6 pouces, elle demande 1,85 verge, ou 2,04 verges avec pertes.',
+    'guides.faq3Question': 'Combien de briques pour 100 pieds carrés ?',
+    'guides.faq3Answer':
+      'Pour un mur d’une épaisseur avec des joints de mortier de 3/8 de pouce, comptez 675 à 700 briques modulaires par 100 pi². Ajoutez 5 % pour coupes et casse : commandez environ 710 à 740 briques.',
+    'guides.faq4Question': 'Combien de blocs 8×8×16 par pied carré ?',
+    'guides.faq4Answer':
+      'Un bloc standard 8×8×16 avec joint de mortier de 3/8 de pouce couvre 128 pouces carrés, soit 1,125 bloc par pi². Un mur de 100 pi² demande 113 blocs avant pertes, ou environ 119 avec 5 % en plus.',
+    'guides.faq5Question': 'Quelle quantité de peinture pour une chambre ?',
+    'guides.faq5Answer':
+      'Une chambre standard de 12 × 12 pieds avec 8 pieds de hauteur offre environ 330 à 350 pi² nets de murs après portes et fenêtres. Deux couches demandent environ 2 gallons de peinture, plus 1 à 1,5 gallon de primaire sur plâtre neuf.',
+    'guides.faq6Question': 'Quelle surface couvre un quart de gallon de peinture ?',
+    'guides.faq6Answer':
+      'Un quart de gallon (32 oz) couvre environ 85 à 100 pi² en une couche, ou 42 à 50 pi² en deux couches sur support lisse. Cela suffit pour une porte avec son cadre ou une petite moulure.',
+    'guides.faq7Question': 'Quelle surface couvre 1 gallon de peinture ?',
+    'guides.faq7Answer':
+      'Un gallon couvre environ 350 à 400 pi² en une couche sur plâtre lisse déjà peint, ou 175 à 200 pi² en deux couches. Enduit rugueux, brique et bois brut réduisent le rendement à 200–275 pi² par gallon.',
 
     'about.eyebrow': 'À propos de la plateforme',
     'about.title': 'À propos de MixTally',
@@ -3663,6 +3859,13 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'paint.imperial': 'Impérial (ft / gal)',
     'paint.metric': 'Métrique (m / L)',
     'paint.paramsTitle': 'Paramètres de la pièce et ouvertures',
+    'paint.presetsLabel': 'Préréglages rapides :',
+    'paint.presetBedroom': "Chambre (12×12')",
+    'paint.presetBedroomMetric': 'Chambre (3,6×3,6 m)',
+    'paint.presetLiving': "Salon (20×14')",
+    'paint.presetLivingMetric': 'Salon (6×4,2 m)',
+    'paint.presetExterior': "Façade (40×30')",
+    'paint.presetExteriorMetric': 'Façade (12×9 m)',
     'paint.realtimeTakeoff': 'Métré en temps réel',
     'paint.roomLength': 'Longueur de la pièce',
     'paint.roomWidth': 'Largeur de la pièce',
@@ -3713,6 +3916,12 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'paint.step3Line2Tail': 'requis au total.',
     'paint.relatedConcreteSub': 'Métré volumétrique 3D de dalle',
     'paint.relatedBrickSub': 'Appareillage de maçonnerie et sacs de mortier',
+    'paint.relatedGuidesTitle': 'Guides de rendement, coûts et apprêt',
+    'paint.guideCoverageTitle': 'Surface couverte par un gallon de peinture (Formats)',
+    'paint.guideExteriorTitle': 'Calculateur et coût de peinture extérieure',
+    'paint.guideCostTitle': 'Combien coûte la peinture d’une pièce ?',
+    'paint.guidePrimerTitle': 'Quelle quantité d’apprêt prévoir ? (Portes)',
+    'paint.guideRoomTitle': 'Combien de peinture pour une pièce ?',
     'paint.copy.header': 'MIXTALLY — MÉTRÉ DE PEINTURE ARCHITECTURALE',
     'paint.copy.room':
       'Dimensions de la pièce : {l} {u} de long × {w} {u} de large × {h} {u} de hauteur de plafond',
@@ -3843,6 +4052,9 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'concrete.guidePostsTitle': 'Combien de sacs de béton pour un poteau',
     'concrete.guideMixTitle': 'Guide de dosage du béton (1-2-3 et 1-2-4)',
     'concrete.guide10x10Title': 'Quantité de béton pour une dalle 10×10',
+    'concrete.guideCostTitle': 'Guide des coûts de dalles et allées en béton',
+    'concrete.guideSonotubeTitle': 'Guide béton pour semelles et tubes Sonotube',
+    'concrete.guideStepsTitle': 'Comment calculer le béton pour un escalier',
 
     'common.faqTitle': 'Questions fréquentes',
 
@@ -3877,6 +4089,7 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'brick.presetModular': 'Modular ({dims})',
     'brick.presetQueen': 'Queen ({dims})',
     'brick.presetKing': 'King ({dims})',
+    'brick.presetCmu': 'Parpaing CMU ({dims})',
     'brick.wallLength': 'Longueur du mur',
     'brick.wallHeight': 'Hauteur du mur',
     'brick.wythesLabel': 'Épaisseur du mur (feuilles)',
@@ -3918,6 +4131,9 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'brick.typeNBags': 'sacs de type N.',
     'brick.relatedConcreteSub': 'Métré volumétrique 3D de dalle',
     'brick.relatedPaintSub': 'Revêtements de surface et ouvertures',
+    'brick.relatedGuidesTitle': 'Guides de maçonnerie et blocs de béton',
+    'brick.guideCmuTitle': 'Guide calculateur de blocs béton (CMU 8×8×16)',
+    'brick.guideFirePitTitle': 'Combien de briques pour un foyer extérieur ?',
     'brick.copy.header': 'MIXTALLY — MÉTRÉ BRIQUES & MORTIER',
     'brick.copy.dimensions': 'Dimensions du mur : {l} {u} de long × {h} {u} de haut',
     'brick.copy.faceArea': 'Surface de la face du mur : {v} {u} ({wythe})',
@@ -4458,6 +4674,40 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'guides.paintBullet3':
       'Ungedierte oder strukturierte Oberflächen verbrauchen beim ersten Anstrich 20 % bis 30 % mehr Farbe.',
     'guides.paintAlt': 'Ein Maler rollt einen blauen Anstrich auf eine Innenwand',
+    'guides.concreteExample':
+      'Rechenbeispiel: eine Terrassenplatte von 20 × 10 Fuß in 4 Zoll Dicke. Rechnen Sie die Dicke in Fuß um (4 ÷ 12 = 0,333 ft), multiplizieren Sie 20 × 10 × 0,333 = 66,67 ft³ und teilen Sie durch 27: 2,47 Kubikyard. Addieren Sie 10 % für unebenen Untergrund und Verluste, um auf 2,72 Kubikyard zu kommen, runden Sie auf und bestellen Sie 2,75 oder 3 Kubikyard. Bei 0,60 ft³ je 80-lb-Sack braucht 1 Kubikyard in Handmischung etwa 45 Säcke.',
+    'guides.concreteTip':
+      'Vor Ankunft des Mischers Festigkeit in PSI (3 000–3 500 für Terrassen, 4 000 für Einfahrten), Lieferfenster und Rutschenreichweite bestätigen. Helfer, Abziehbohle, Glättkelle und Wasser zum Nachbehandeln bereitstellen. Nie Wasser in den Mischer geben, um die Menge zu strecken: Das senkt die Festigkeit und führt zu Rissen.',
+    'guides.masonryExample':
+      'Rechenbeispiel: eine einschalige Ziegelwand von 10 × 8 Fuß. Die Bruttofläche beträgt 80 sq ft. Ziehen Sie ein Fenster von 3 × 4 Fuß (12 sq ft) ab: 68 sq ft netto. Mal 6,75 bis 7,0 Modulziegel pro sq ft ergibt 459 bis 476 Ziegel; 5 % für Schnitte und Bruch ergeben etwa 480 bis 500 Ziegel. Rechnen Sie mit rund einem 70-lb-Sack Mörtel je 35 Ziegel und prüfen Sie die Angabe auf dem Sack.',
+    'guides.masonryTip':
+      'Die Verbandsgeometrie zählt mehr als die reine Ziegelzahl. Öffnung messen, eine trockene Reihe zur Kontrolle der Fugenbreite legen und Lagerfugen gleichmäßig 3/8 Zoll halten. Ziegel aus einer Charge verwenden, damit Farbe und Maß stimmen. Bei hohen Wänden Bewehrung und Verguss nach lokalem Code prüfen, bevor Material bestellt wird.',
+    'guides.paintExample':
+      'Rechenbeispiel: ein Schlafzimmer von 12 × 12 Fuß mit 8 Fuß Deckenhöhe. Umfang = 4 × 12 = 48 Fuß, Wandfläche = 48 × 8 = 384 sq ft. Tür mit 21 sq ft und Fenster mit 15 sq ft abziehen: 348 sq ft. Zwei Anstriche bei 375 sq ft je Gallone brauchen (348 × 2) ÷ 375 = 1,86 Gallonen, also 2 Gallonen Deckfarbe kaufen. Dazu etwa 1 Gallone Grundierung auf Gipskarton und 1 Quart seidenglänzenden Lack für Tür und Leisten.',
+    'guides.paintTip':
+      'Alle Farben einer Farbe aus derselben Charge kaufen. Farbe wird in Chargen gemischt, leichte Tonunterschiede zeigen sich auf großen Wänden. 10 % Reserve für Ausbesserungen behalten und den Mischcode auf den Deckel schreiben. Bei dunklen oder kräftigen Farben getönte Grundierung verwenden und einen dritten Anstrich einplanen.',
+    'guides.faqTitle': 'Häufige Fragen zu Materialberechnungen',
+    'guides.faq1Question': 'Wie viele Säcke Beton braucht 1 Kubikyard?',
+    'guides.faq1Answer':
+      'Ein Kubikyard braucht 45 Säcke à 80 lb oder 60 Säcke à 60 lb. Ein 80-lb-Sack ergibt etwa 0,60 ft³ und ein 60-lb-Sack etwa 0,45 ft³.',
+    'guides.faq2Question': 'Wie viel Beton braucht eine Platte von 10 × 10 Fuß?',
+    'guides.faq2Answer':
+      'Eine Platte von 10 × 10 Fuß in 4 Zoll Dicke braucht 1,23 Kubikyard ohne Reserve oder 1,36 Kubikyard mit 10 % Reserve (etwa 62 Säcke à 80 lb). In 6 Zoll Dicke sind es 1,85 Kubikyard oder 2,04 Kubikyard mit Reserve.',
+    'guides.faq3Question': 'Wie viele Ziegel brauche ich für 100 Quadratfuß?',
+    'guides.faq3Answer':
+      'Für eine einschalige Wand mit 3/8-Zoll-Mörtelfugen rechnen Sie mit 675 bis 700 Modulziegeln je 100 sq ft. 5 % für Schnitte und Bruch ergeben eine Bestellung von etwa 710 bis 740 Ziegeln.',
+    'guides.faq4Question': 'Wie viele 8×8×16-Blöcke pro Quadratfuß?',
+    'guides.faq4Answer':
+      'Ein Standardblock 8×8×16 mit 3/8-Zoll-Mörtelfuge bedeckt 128 Quadratzoll, also 1,125 Blöcke pro sq ft. Eine Wand von 100 sq ft braucht 113 Blöcke ohne Reserve oder rund 119 mit 5 % Reserve.',
+    'guides.faq5Question': 'Wie viel Farbe braucht ein Schlafzimmer?',
+    'guides.faq5Answer':
+      'Ein Standardzimmer von 12 × 12 Fuß mit 8 Fuß Deckenhöhe hat nach Türen und Fenstern etwa 330 bis 350 sq ft nette Wandfläche. Zwei Anstriche brauchen etwa 2 Gallonen Farbe plus 1 bis 1,5 Gallonen Grundierung auf neuem Gipskarton.',
+    'guides.faq6Question': 'Wie viel Fläche deckt 1 Quart Farbe?',
+    'guides.faq6Answer':
+      'Ein Quart (32 oz) deckt etwa 85 bis 100 sq ft in einem Anstrich oder 42 bis 50 sq ft in zwei Anstrichen auf glattem Untergrund. Das reicht für eine Tür mit Rahmen oder eine kleine Leistenfläche.',
+    'guides.faq7Question': 'Wie viel Fläche deckt 1 Gallone Farbe?',
+    'guides.faq7Answer':
+      'Eine Gallone deckt etwa 350 bis 400 sq ft in einem Anstrich auf glattem, bereits gestrichenem Gipskarton oder 175 bis 200 sq ft in zwei Anstrichen. Rauer Putz, Ziegel und unbehandeltes Holz senken die Ergiebigkeit auf 200–275 sq ft pro Gallone.',
 
     'about.eyebrow': 'Über die Plattform',
     'about.title': 'Über MixTally',
@@ -4690,6 +4940,13 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'paint.imperial': 'Imperial (ft / gal)',
     'paint.metric': 'Metrisch (m / L)',
     'paint.paramsTitle': 'Raumparameter & Öffnungen',
+    'paint.presetsLabel': 'Schnellvorlagen:',
+    'paint.presetBedroom': "Schlafzimmer (12×12')",
+    'paint.presetBedroomMetric': 'Schlafzimmer (3,6×3,6 m)',
+    'paint.presetLiving': "Wohnzimmer (20×14')",
+    'paint.presetLivingMetric': 'Wohnzimmer (6×4,2 m)',
+    'paint.presetExterior': "Außenfassade (40×30')",
+    'paint.presetExteriorMetric': 'Außenfassade (12×9 m)',
     'paint.realtimeTakeoff': 'Echtzeit-Mengenermittlung',
     'paint.roomLength': 'Raumlänge',
     'paint.roomWidth': 'Raumbreite',
@@ -4739,6 +4996,12 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'paint.step3Line2Tail': 'insgesamt erforderlich.',
     'paint.relatedConcreteSub': 'Volumetrische 3D-Plattenermittlung',
     'paint.relatedBrickSub': 'Mauerwerksverband & Mörtelsäcke',
+    'paint.relatedGuidesTitle': 'Ratgeber zu Reichweite, Kosten & Grundierung',
+    'paint.guideCoverageTitle': 'Wie viel Fläche deckt eine Gallone Farbe? (Gebinde)',
+    'paint.guideExteriorTitle': 'Außenfassaden-Farbrechner & Kostenratgeber',
+    'paint.guideCostTitle': 'Was kostet es, ein Zimmer zu streichen?',
+    'paint.guidePrimerTitle': 'Wie viel Grundierung braucht man? (Türen)',
+    'paint.guideRoomTitle': 'Wie viel Farbe brauche ich für ein Zimmer?',
     'paint.copy.header': 'MIXTALLY ARCHITEKTURFARB-ERMITTLUNG',
     'paint.copy.room': 'Raumabmessungen: {l} {u} L × {w} {u} B × {h} {u} Deckenhöhe',
     'paint.copy.perimeter': 'Wandomfang: {v} {u}',
@@ -4865,6 +5128,9 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'concrete.guidePostsTitle': 'Wie viele Säcke Beton für einen Zaunpfosten',
     'concrete.guideMixTitle': 'Betonmischungsverhältnis (1-2-3 & 1-2-4)',
     'concrete.guide10x10Title': 'Betonbedarf für eine 10×10-Platte',
+    'concrete.guideCostTitle': 'Kostenratgeber für Betonplatten und Einfahrten',
+    'concrete.guideSonotubeTitle': 'Ratgeber für Streifen- und Punktfundamente',
+    'concrete.guideStepsTitle': 'Betonbedarf für Treppen und Stufen berechnen',
 
     'common.faqTitle': 'Häufig gestellte Fragen',
 
@@ -4899,6 +5165,7 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'brick.presetModular': 'Modular ({dims})',
     'brick.presetQueen': 'Queen ({dims})',
     'brick.presetKing': 'King ({dims})',
+    'brick.presetCmu': 'Betonstein ({dims})',
     'brick.wallLength': 'Wandlänge',
     'brick.wallHeight': 'Wandhöhe',
     'brick.wythesLabel': 'Wandstärke (Reihen)',
@@ -4940,6 +5207,9 @@ export const dictionaries: Record<LocaleCode, LocaleDictionary> = {
     'brick.typeNBags': 'Säcke Typ N.',
     'brick.relatedConcreteSub': 'Volumetrische 3D-Plattenermittlung',
     'brick.relatedPaintSub': 'Raumoberflächenbeschichtungen & Öffnungen',
+    'brick.relatedGuidesTitle': 'Mauerwerk- & Betonstein-Ratgeber',
+    'brick.guideCmuTitle': 'Betonstein-Rechner-Ratgeber (8×8×16 CMU)',
+    'brick.guideFirePitTitle': 'Wie viele Steine braucht man für eine Feuerstelle?',
     'brick.copy.header': 'MIXTALLY ZIEGEL- & MÖRTEL-ERMITTLUNG',
     'brick.copy.dimensions': 'Wandabmessungen: {l} {u} L × {h} {u} H',
     'brick.copy.faceArea': 'Wandverbandsfläche: {v} {u} ({wythe})',

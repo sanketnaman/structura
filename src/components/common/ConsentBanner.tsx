@@ -49,6 +49,14 @@ export const ConsentBanner: React.FC = () => {
     } catch {
       // Storage unavailable or blocked
     }
+    // Let the analytics loader in index.html start as soon as consent allows it.
+    try {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('mixtally:consent', { detail: data }));
+      }
+    } catch {
+      // CustomEvent unavailable: consent is still persisted for the next load.
+    }
   };
 
   const handleAcceptAll = () => {

@@ -9,6 +9,7 @@ import { calculateBrick } from '../../../lib/calculators/brick/calculator';
 import type { UnitSystem } from '../../../types/layout';
 import { formatNumber } from '../../../lib/calculators/common/math';
 import { useViewToPath } from '../../../lib/routes';
+import { localizePath } from '../../../lib/i18n/routing';
 import {
   BRICK_FAQ_ANSWER_KEYS,
   BRICK_FAQ_METRIC_OVERRIDES,
@@ -64,7 +65,7 @@ export const BrickCalculatorWorkspace: React.FC<BrickCalculatorWorkspaceProps> =
   const [wallHeight, setWallHeight] = useState<number>(isMetric ? 2.5 : 8);
   const [wythes, setWythes] = useState<1 | 2>(1);
   const [waste, setWaste] = useState<number>(8);
-  const [brickPreset, setBrickPreset] = useState<'modular' | 'queen' | 'king' | 'custom'>('modular');
+  const [brickPreset, setBrickPreset] = useState<'modular' | 'queen' | 'king' | 'cmu' | 'custom'>('modular');
 
   // Brick dimensions
   const [brickLength, setBrickLength] = useState<number>(isMetric ? 194 : 7.625);
@@ -105,7 +106,7 @@ export const BrickCalculatorWorkspace: React.FC<BrickCalculatorWorkspaceProps> =
   }, []);
 
   // Preset Handler
-  const handleBrickPresetChange = (preset: 'modular' | 'queen' | 'king' | 'custom') => {
+  const handleBrickPresetChange = (preset: 'modular' | 'queen' | 'king' | 'cmu' | 'custom') => {
     setBrickPreset(preset);
     if (preset === 'modular') {
       setBrickLength(isMetric ? 194 : 7.625);
@@ -118,6 +119,10 @@ export const BrickCalculatorWorkspace: React.FC<BrickCalculatorWorkspaceProps> =
     } else if (preset === 'king') {
       setBrickLength(isMetric ? 245 : 9.625);
       setBrickHeight(isMetric ? 68 : 2.625);
+      setJointThickness(isMetric ? 10 : 0.375);
+    } else if (preset === 'cmu') {
+      setBrickLength(isMetric ? 390 : 15.625);
+      setBrickHeight(isMetric ? 190 : 7.625);
       setJointThickness(isMetric ? 10 : 0.375);
     }
   };
@@ -288,7 +293,7 @@ export const BrickCalculatorWorkspace: React.FC<BrickCalculatorWorkspaceProps> =
               <span className="text-micro text-slate-500 font-mono uppercase block mb-2">
                 {t('brick.standardLabel')}
               </span>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <button
                   type="button"
                   onClick={() => handleBrickPresetChange('modular')}
@@ -321,6 +326,17 @@ export const BrickCalculatorWorkspace: React.FC<BrickCalculatorWorkspaceProps> =
                   }`}
                 >
                   {t('brick.presetKing', { dims: isMetric ? '245×68mm' : '9⅝"×2⅝"' })}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleBrickPresetChange('cmu')}
+                  className={`px-2 py-2 rounded-tech text-micro font-medium border transition-colors text-center ${
+                    brickPreset === 'cmu'
+                      ? 'bg-accent text-white border-accent font-semibold shadow-tech-subtle'
+                      : 'bg-paper-100 dark:bg-charcoal-900 text-slate-700 dark:text-slate-300 border-paper-300 dark:border-charcoal-750 hover:bg-paper-200 dark:hover:bg-charcoal-800'
+                  }`}
+                >
+                  {t('brick.presetCmu', { dims: isMetric ? '390×190mm' : '15⅝"×7⅝"' })}
                 </button>
               </div>
             </div>
@@ -905,6 +921,27 @@ export const BrickCalculatorWorkspace: React.FC<BrickCalculatorWorkspaceProps> =
                 </div>
               );
             })}
+          </div>
+        </div>
+
+        {/* Related Masonry Guides */}
+        <div className="p-5 rounded-tech-lg bg-paper-100/70 dark:bg-charcoal-900/70 border border-paper-300 dark:border-charcoal-750 space-y-2.5">
+          <h2 className="text-micro font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            {t('brick.relatedGuidesTitle')}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-caption">
+            <Link
+              to={localizePath(locale, '/blog/how-many-cinder-blocks-do-i-need')}
+              className="text-accent hover:underline font-medium"
+            >
+              → {t('brick.guideCmuTitle')}
+            </Link>
+            <Link
+              to={localizePath(locale, '/blog/how-many-bricks-do-i-need-to-make-a-fire-pit')}
+              className="text-accent hover:underline font-medium"
+            >
+              → {t('brick.guideFirePitTitle')}
+            </Link>
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface AdSlotProps {
   slotId?: string;
@@ -7,15 +7,51 @@ interface AdSlotProps {
   label?: string;
 }
 
+declare global {
+  interface Window {
+    adsbygoogle?: unknown[];
+  }
+}
+
+const ADSENSE_SCRIPT_ID = 'mixtally-adsense-loader';
+const ADSENSE_SCRIPT_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+
+/**
+ * Loads the AdSense tag once per page. Resolves even when the script fails so
+ * a blocked or offline request can never leave a pending promise or an error.
+ */
+function loadAdSenseScript(publisherId: string): Promise<void> {
+  if (typeof document === 'undefined' || typeof window === 'undefined') {
+    return Promise.resolve();
+  }
+  if (window.adsbygoogle && document.getElementById(ADSENSE_SCRIPT_ID)) {
+    return Promise.resolve();
+  }
+  if (document.getElementById(ADSENSE_SCRIPT_ID)) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.id = ADSENSE_SCRIPT_ID;
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.src = `${ADSENSE_SCRIPT_SRC}?client=${encodeURIComponent(publisherId)}`;
+    script.onload = () => resolve();
+    script.onerror = () => resolve();
+    document.head.appendChild(script);
+  });
+}
+
 /**
  * AdSlot Component
  *
  * Complies with Google AdSense Policies:
  * - Renders nothing unless live AdSense is configured via environment variables
+ *   (VITE_ENABLE_ADS=true and VITE_ADSENSE_CLIENT_ID=ca-pub-...)
+ * - Loads the AdSense tag and pushes the unit on mount once enabled
  * - Stable, reserved height preventing Layout Shifts (CLS) once an ad is live
  * - Clear, non-deceptive boundary distinctly labeled "ADVERTISEMENT"
  * - Does not overlap interactive controls, forms, or 3D viewports
- * - Configurable via VITE_ADSENSE_CLIENT_ID / VITE_ENABLE_ADS
  */
 export const AdSlot: React.FC<AdSlotProps> = ({
   slotId,
@@ -26,6 +62,27 @@ export const AdSlot: React.FC<AdSlotProps> = ({
   // Check if live AdSense is enabled via environment variables
   const isAdsEnabled = typeof import.meta !== 'undefined' && import.meta.env?.VITE_ENABLE_ADS === 'true';
   const publisherId = typeof import.meta !== 'undefined' && import.meta.env?.VITE_ADSENSE_CLIENT_ID;
+
+  const pushed = useRef(false);
+
+  useEffect(() => {
+    if (!isAdsEnabled || !publisherId || pushed.current) return;
+    let cancelled = false;
+
+    loadAdSenseScript(publisherId).then(() => {
+      if (cancelled || pushed.current) return;
+      pushed.current = true;
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch {
+        // AdSense tag unavailable (blocked or offline): leave the slot empty.
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdsEnabled, publisherId]);
 
   // No ad configured: render nothing (no placeholder card, no empty gap)
   if (!isAdsEnabled || !publisherId) {

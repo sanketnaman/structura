@@ -1192,6 +1192,24 @@ export const ConcreteCalculatorWorkspace: React.FC<ConcreteCalculatorWorkspacePr
               >
                 → {t('concrete.guide10x10Title')}
               </Link>
+              <Link
+                to={localizePath(locale, '/blog/concrete-slab-and-driveway-cost-guide')}
+                className="text-accent hover:underline font-medium"
+              >
+                → {t('concrete.guideCostTitle')}
+              </Link>
+              <Link
+                to={localizePath(locale, '/blog/sonotube-and-concrete-footing-calculator-guide')}
+                className="text-accent hover:underline font-medium"
+              >
+                → {t('concrete.guideSonotubeTitle')}
+              </Link>
+              <Link
+                to={localizePath(locale, '/blog/how-to-calculate-concrete-for-steps-and-stairs')}
+                className="text-accent hover:underline font-medium"
+              >
+                → {t('concrete.guideStepsTitle')}
+              </Link>
             </div>
           </div>
         </section>

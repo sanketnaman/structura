@@ -65,9 +65,9 @@ export interface RouteSEO {
 
 export const seoRegistry: Record<string, RouteSEOEntry> = {
   '/': {
-    title: `${siteConfig.name} — Construction Calculators & 3D Estimation Tools`,
+    title: `${siteConfig.name} — Concrete, Paint & Brick Calculators`,
     description:
-      'Interactive construction calculators with 3D visualization for concrete, brick, mortar, paint, and material estimates. Calculate quantities with transparent, configurable assumptions.',
+      'Free construction calculators for concrete slabs, bricks, concrete blocks and paint. Get cubic yards, bags, blocks and gallons with 3D visual checks.',
     canonicalPath: '/',
     localized: {
       es: {
@@ -124,9 +124,9 @@ export const seoRegistry: Record<string, RouteSEOEntry> = {
   // were rewritten for search intent (Phase 4) — ≤60/≤155 chars, one clear
   // phrase per page, no keyword stuffing. English entries stay untouched.
   '/calculators/concrete-slab-calculator': {
-    title: `Concrete Slab Calculator — 3D Volume & Material Estimate | ${siteConfig.name}`,
+    title: `Concrete Slab Calculator — Yards, Bags & Cost | ${siteConfig.name}`,
     description:
-      'Calculate concrete slab volume, cubic yards, cubic feet, material quantities, and planning estimates with an interactive 3D slab visualization.',
+      'Concrete calculator for slabs, pads and footings. Get cubic yards, cubic feet, 60 lb and 80 lb bags, and material cost with an interactive 3D view.',
     canonicalPath: '/calculators/concrete-slab-calculator',
     localized: {
       es: {
@@ -152,9 +152,9 @@ export const seoRegistry: Record<string, RouteSEOEntry> = {
     },
   },
   '/calculators/brick-mortar-calculator': {
-    title: `Brick Calculator — Bricks & Mortar Estimate | ${siteConfig.name}`,
+    title: `Brick & Concrete Block Calculator — Mortar & Cost | ${siteConfig.name}`,
     description:
-      'Estimate bricks needed for a wall with this brick calculator: brick quantity, mortar, wall dimensions in metric or imperial, plus interactive 3D visualization.',
+      'Brick and concrete block (CMU) calculator: blocks or bricks per square foot, mortar bags and wall cost in metric or imperial, with a 3D wall model.',
     canonicalPath: '/calculators/brick-mortar-calculator',
     localized: {
       es: {
@@ -180,9 +180,9 @@ export const seoRegistry: Record<string, RouteSEOEntry> = {
     },
   },
   '/calculators/paint-calculator': {
-    title: `Paint Calculator — Room Paint Quantity Estimate | ${siteConfig.name}`,
+    title: `Paint Calculator — How Much Paint Do I Need? | ${siteConfig.name}`,
     description:
-      'Calculate paintable wall area, paint quantity, coats, and planning estimates with an interactive 3D room visualization.',
+      'Paint calculator: enter room size, subtract doors and windows, and get gallons or liters for 1–3 coats, plus paint cost, with a 3D room view.',
     canonicalPath: '/calculators/paint-calculator',
     localized: {
       es: {

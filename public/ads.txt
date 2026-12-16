@@ -1,4 +1,12 @@
 # Ads.txt configuration for MixTally
-# NOTE: Production advertising is disabled pending official AdSense approval.
-# To activate once approved, set VITE_ADSENSE_PUBLISHER_ID in environment variables and update below:
-# Example: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# NOTE: Production advertising is disabled until official AdSense approval.
+#
+# After approval, do these 3 steps:
+#   1. Set VITE_ENABLE_ADS=true and VITE_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX
+#      in the build environment (.env.local or Cloudflare build variables).
+#   2. Uncomment the line below and replace pub-XXXXXXXXXXXXXXXX with your
+#      real AdSense publisher ID (digits only, without "ca-").
+#   3. Rebuild and deploy (npm run deploy).
+#
+# Example (active line after approval):
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

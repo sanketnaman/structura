@@ -164,6 +164,62 @@ const MIX_RATIO_HERO_IMAGE = {
   height: 800,
 } as const;
 
+const CMU_BLOCK_HERO_IMAGE = {
+  src: '/images/blog/concrete-block-calculator-guide.webp',
+  alt: 'Architectural diagram of an 8x8x16 CMU concrete block wall showing 1.125 blocks per square foot and hollow core fill dimensions',
+  width: 1200,
+  height: 800,
+} as const;
+
+const SLAB_COST_HERO_IMAGE = {
+  src: '/images/blog/concrete-slab-cost-guide.webp',
+  alt: 'Isometric concrete driveway slab with US cost benchmarks per cubic yard and per square foot',
+  width: 1200,
+  height: 800,
+} as const;
+
+const SONOTUBE_FOOTING_HERO_IMAGE = {
+  src: '/images/blog/sonotube-concrete-footing-guide.webp',
+  alt: 'Architectural cutaway of 8-inch, 10-inch, and 12-inch Sonotube concrete piers beside a rebar-reinforced trench footing',
+  width: 1200,
+  height: 800,
+} as const;
+
+const CONCRETE_STEPS_HERO_IMAGE = {
+  src: '/images/blog/concrete-steps-stairs-guide.webp',
+  alt: 'Cutaway diagram of a 3-step solid concrete porch staircase showing 7-inch rise, 11-inch tread run, and rectangular prism volume math',
+  width: 1200,
+  height: 800,
+} as const;
+
+const PAINT_COVERAGE_HERO_IMAGE = {
+  src: '/images/blog/gallon-paint-coverage-can-sizes.webp',
+  alt: 'Comparison chart of quart, 1-gallon, and 5-gallon paint can sizes and square footage coverage per coat',
+  width: 1200,
+  height: 800,
+} as const;
+
+const EXTERIOR_PAINT_HERO_IMAGE = {
+  src: '/images/blog/exterior-house-paint-calculator.webp',
+  alt: 'House elevation diagram showing siding area, gable triangle formula, and exterior paint gallon benchmarks',
+  width: 1200,
+  height: 800,
+} as const;
+
+const PAINT_COST_HERO_IMAGE = {
+  src: '/images/blog/interior-room-painting-cost.webp',
+  alt: 'DIY room painting material budget compared against professional interior painter cost per square foot',
+  width: 1200,
+  height: 800,
+} as const;
+
+const PRIMER_DOOR_HERO_IMAGE = {
+  src: '/images/blog/primer-and-door-paint-guide.webp',
+  alt: 'Diagram comparing primer coverage rates on drywall and painted walls alongside paint requirements for doors and trim',
+  width: 1200,
+  height: 800,
+} as const;
+
 const concreteVolumeEs: ArticleTranslation = {
   imageAlt: 'Losa de concreto recién vaciada que se nivela en una obra de construcción preparada',
   ogImageAlt: 'Losa de concreto recién vaciada que se nivela en una obra de construcción preparada',
@@ -1220,7 +1276,7 @@ const concreteVolumeArticle: ArticleDefinition = {
   ogImage: CONCRETE_SLAB_IMAGE,
   featured: true,
   relatedCalculatorViews: ['concrete-slab-calculator'],
-  relatedArticleSlugs: ['how-much-concrete-do-i-need-for-a-10x10-slab'],
+  relatedArticleSlugs: ['how-much-concrete-do-i-need-for-a-10x10-slab', 'how-to-calculate-yards-of-concrete', 'concrete-slab-and-driveway-cost-guide'],
   blocks: [
     {
       type: 'heading',
@@ -2712,7 +2768,7 @@ const tenByTenSlabArticle: ArticleDefinition = {
   ogImage: TEN_BY_TEN_IMAGE,
   featured: false,
   relatedCalculatorViews: ['concrete-slab-calculator'],
-  relatedArticleSlugs: ['how-to-calculate-concrete-volume-for-a-slab'],
+  relatedArticleSlugs: ['how-to-calculate-concrete-volume-for-a-slab', 'how-to-calculate-yards-of-concrete', 'concrete-slab-and-driveway-cost-guide'],
   blocks: [
     {
       type: 'heading',
@@ -4493,7 +4549,7 @@ const paintRoomArticle: ArticleDefinition = {
   ogImage: PAINT_ROOM_HERO_IMAGE,
   featured: false,
   relatedCalculatorViews: ['paint-calculator'],
-  relatedArticleSlugs: [],
+  relatedArticleSlugs: ['how-much-does-a-gallon-of-paint-cover', 'how-much-does-it-cost-to-paint-a-room', 'how-much-primer-and-door-paint-do-i-need'],
   blocks: [
     {
       type: 'heading',
@@ -6047,7 +6103,7 @@ const firePitBricksArticle: ArticleDefinition = {
   featured: false,
   includeFaqSchema: true,
   relatedCalculatorViews: ['brick-mortar-calculator'],
-  relatedArticleSlugs: [],
+  relatedArticleSlugs: ['how-many-cinder-blocks-do-i-need'],
   localized: {
     es: firePitBricksEs,
     pt: firePitBricksPt,
@@ -6327,6 +6383,31 @@ const yardsConcreteEs: ArticleTranslation = {
         ['24 × 20 ft', '480', '5,93 yd³', '6,52 yd³', 'Premezclado'],
       ],
     },
+    { type: 'heading', level: 2, id: 'ordering-and-delivery-checklist', text: 'Pedir concreto: entrega, cargas mínimas y día del colado' },
+    {
+      type: 'paragraph',
+      text: 'Cuando ya conoces las yardas cúbicas, el siguiente paso es pedir el concreto correctamente. Las plantas venden concreto premezclado en incrementos de 0,25 o 0,5 yarda, así que redondea 2,72 yd³ a 2,75 o 3,0 yd³ en lugar de 2,7. Pregunta por el tamaño mínimo y el cargo por carga corta antes de confirmar; muchas plantas cobran entre $50 y $150 extra cuando el pedido es menor a 3 o 5 yardas cúbicas.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Confirma la mezcla: 3000 a 3500 PSI para patios y andadores, 4000 PSI para cocheras y zonas de vehículos.',
+        'Pregunta el horario de entrega y cuánto alcanza el canal de descarga (normalmente de 12 a 16 pies).',
+        'Ten listos dos o tres ayudantes, carretillas, un fratás alargado (bull float), una regla y una manguera de curado antes de que llegue el camión.',
+        'Planea juntas de expansión cada 8 a 10 pies y juntas de control cada 2 o 3 veces el espesor de la losa.',
+        'Humedece la base antes del colado para que el suelo seco no absorba el agua del concreto.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Nunca agregues agua al camión',
+      body: 'Agregar agua en obra facilita el extendido pero reduce la resistencia. Si el colado se retrasa en un día caliente, pide un retardante al hacer el pedido.',
+    },
+    {
+      type: 'paragraph',
+      text: 'El concreto empieza a endurecerse entre 30 y 45 minutos después de mezclado, así que un colado de 2 a 3 yardas debe colocarse, nivelarse y alisarse en aproximadamente una hora con un equipo pequeño. En clima caluroso empieza temprano y cura la losa con compuesto de curado o plástico durante las primeras 24 horas; luego mantenla húmeda 7 días para alcanzar su resistencia completa.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
     {
       type: 'faq',
@@ -6342,6 +6423,14 @@ const yardsConcreteEs: ArticleTranslation = {
         {
           question: '¿Conviene pedir camión o mezclar sacos?',
           answer: 'Para menos de 1 a 1,5 yardas (unos 45 a 68 sacos de 80 lb) los sacos son prácticos. Desde 2 yardas o más, el concreto premezclado es más rápido y uniforme.',
+        },
+        {
+          question: '¿Cuántas yardas cúbicas caben en un camión de concreto?',
+          answer: 'Un camión premezclador estándar lleva unas 10 yardas cúbicas. Los camiones pequeños llevan de 5 a 7 yardas para accesos estrechos, y los pedidos menores a 3 o 5 yardas suelen tener cargo por carga corta.',
+        },
+        {
+          question: '¿Cuánto tarda colar 3 yardas de concreto?',
+          answer: 'Un equipo de dos o tres personas suele colocar y terminar 3 yardas cúbicas en 1 o 2 horas, incluyendo extendido, nivelado y bordes.',
         },
       ],
     },
@@ -6410,6 +6499,30 @@ const yardsConcretePt: ArticleTranslation = {
         ['24 × 20 ft', '480', '5,93 yd³', '6,52 yd³', 'Usinado'],
       ],
     },
+    { type: 'heading', level: 2, id: 'ordering-and-delivery-checklist', text: 'Encomendar concreto: entrega, cargas mínimas e dia da concretagem' },
+    {
+      type: 'paragraph',
+      text: 'Com o volume em jardas cúbicas em mãos, encomende o concreto usinado em incrementos de 0,25 ou 0,5 jarda. Arredonde 2,72 yd³ para 2,75 ou 3,0 yd³ e confirme a carga mínima e a taxa de carga curta, comum abaixo de 3 a 5 jardas.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Confirme a resistência: 3000 a 3500 PSI para pátios e calçadas; 4000 PSI para garagens.',
+        'Pergunte a janela de entrega e o alcance da calha do caminhão (cerca de 4 a 5 m).',
+        'Tenha ajudantes, carrinhos, desempenadeira, régua e mangueira de cura prontos antes da chegada.',
+        'Planeje juntas de dilatação a cada 2,5 a 3 m.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Nunca adicione água ao concreto no local',
+      body: 'Isso facilita o espalhamento, mas reduz a resistência final. Em dias quentes, peça retardador no pedido.',
+    },
+    {
+      type: 'paragraph',
+      text: 'O concreto começa a endurecer 30 a 45 minutos após a mistura. Com equipe pequena, 2 a 3 jardas são lançadas e acabadas em cerca de uma hora. Inicie cedo em dias quentes e mantenha a laje úmida por 7 dias.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
     {
       type: 'faq',
@@ -6425,6 +6538,14 @@ const yardsConcretePt: ArticleTranslation = {
         {
           question: 'Quando vale a pena pedir caminhão betoneira?',
           answer: 'Acima de 1,5 a 2 jardas cúbicas, o concreto usinado economiza tempo e garante mistura uniforme em toda a laje.',
+        },
+        {
+          question: 'Quantas jardas cúbicas cabem em um caminhão?',
+          answer: 'Um caminhão betoneira padrão leva cerca de 10 jardas cúbicas (7,6 m³). Caminhões menores levam 5 a 7 jardas.',
+        },
+        {
+          question: 'Quanto tempo leva para concretar 3 jardas?',
+          answer: 'Uma equipe de duas ou três pessoas lança e acaba 3 jardas cúbicas em 1 a 2 horas.',
         },
       ],
     },
@@ -6493,6 +6614,30 @@ const yardsConcreteFr: ArticleTranslation = {
         ['24 × 20 pi', '480', '5,93 vg³', '6,52 vg³', 'Toupie'],
       ],
     },
+    { type: 'heading', level: 2, id: 'ordering-and-delivery-checklist', text: 'Commander le béton : livraison, petites charges et jour de coulage' },
+    {
+      type: 'paragraph',
+      text: 'Une fois le volume en verges cubes connu, commandez le béton prêt à l’emploi par paliers de 0,25 ou 0,5 verge. Arrondissez 2,72 vg³ à 2,75 ou 3,0 vg³ et demandez le minimum de facturation ainsi que le supplément petite charge, fréquent sous 3 à 5 verges.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Confirmez la résistance : 3000 à 3500 PSI pour terrasses et allées, 4000 PSI pour allées carrossables.',
+        'Demandez l’horaire de livraison et la portée de la goulotte (12 à 16 pieds en général).',
+        'Préparez aide, brouettes, règle, taloche et tuyau d’arrosage avant l’arrivée du camion.',
+        'Prévoyez des joints de dilatation tous les 8 à 10 pieds.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'N’ajoutez jamais d’eau au camion',
+      body: 'Cela facilite la mise en place mais réduit la résistance. Par forte chaleur, demandez un retardateur à la commande.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Le béton commence à prendre 30 à 45 minutes après le malaxage : 2 à 3 verges se placent et se finissent en une heure environ avec une petite équipe. Par temps chaud, coulez tôt et gardez la dalle humide 7 jours.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
     {
       type: 'faq',
@@ -6508,6 +6653,14 @@ const yardsConcreteFr: ArticleTranslation = {
         {
           question: 'Faut-il commander une toupie ou mélanger des sacs ?',
           answer: 'Au-delà de 1,5 à 2 verges cubes, la livraison par toupie fait gagner beaucoup de temps et assure une résistance homogène.',
+        },
+        {
+          question: 'Combien de verges un camion toupie transporte-t-il ?',
+          answer: 'Un camion standard transporte environ 10 verges cubes. Les petits camions en prennent 5 à 7 pour les accès étroits.',
+        },
+        {
+          question: 'Combien de temps pour couler 3 verges de béton ?',
+          answer: 'Une équipe de deux à trois personnes place et finit 3 verges cubes en 1 à 2 heures environ.',
         },
       ],
     },
@@ -6576,6 +6729,30 @@ const yardsConcreteDe: ArticleTranslation = {
         ['24 × 20 ft', '480', '5,93 yd³', '6,52 yd³', 'Fahrmischer'],
       ],
     },
+    { type: 'heading', level: 2, id: 'ordering-and-delivery-checklist', text: 'Beton bestellen: Lieferung, Mindestmengen und Betontag' },
+    {
+      type: 'paragraph',
+      text: 'Bestellen Sie Transportbeton in Schritten von 0,25 oder 0,5 Kubikyard und runden Sie 2,72 yd³ auf 2,75 oder 3,0 yd³ auf. Fragen Sie vor der Bestellung nach Mindestmenge und Kurzladungszuschlag, der häufig unter 3 bis 5 Kubikyard anfällt.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Festigkeit bestätigen: 3000–3500 PSI für Terrassen und Gehwege, 4000 PSI für Einfahrten.',
+        'Lieferzeitfenster und Reichweite der Rutsche (meist 3,5 bis 5 m) erfragen.',
+        'Helfer, Schubkarren, Abziehbohle, Glättkelle und Wasserschlauch vor Ankunft bereitstellen.',
+        'Dehnungsfugen alle 2,5 bis 3 m planen.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Nie Wasser in den Mischer geben',
+      body: 'Das erleichtert das Verteilen, senkt aber die Festigkeit. Bei Hitze schon bei der Bestellung Verzögerer anfordern.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Beton beginnt nach 30 bis 45 Minuten zu erstarren; 2 bis 3 Kubikyard sind mit kleiner Mannschaft in etwa einer Stunde eingebaut und geglättet. Bei Hitze früh starten und die Platte 7 Tage feucht halten.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
     {
       type: 'faq',
@@ -6591,6 +6768,14 @@ const yardsConcreteDe: ArticleTranslation = {
         {
           question: 'Wann ist Transportbeton besser als Sackware?',
           answer: 'Ab rund 1,5 bis 2 Kubikyard spart der Fahrmischer erhebliche Mischzeit und liefert gleichmäßige Festigkeit.',
+        },
+        {
+          question: 'Wie viele Kubikyard passen in einen Betonmischer?',
+          answer: 'Ein Standardmischer fasst etwa 10 Kubikyard. Kleinere Fahrzeuge transportieren 5 bis 7 Kubikyard für enge Zufahrten.',
+        },
+        {
+          question: 'Wie lange dauert das Einbringen von 3 Kubikyard?',
+          answer: 'Zwei bis drei Personen schaffen 3 Kubikyard in etwa 1 bis 2 Stunden einschließlich Verteilen und Abziehen.',
         },
       ],
     },
@@ -6608,7 +6793,7 @@ const yardsConcreteArticle: ArticleDefinition = {
   excerpt:
     'Work out cubic yards for any slab, pad, or patio using the length × width × thickness ÷ 27 formula, with bag conversions, cost estimates, and a quick-lookup table.',
   publishedAt: '2026-12-16',
-  readingTimeMinutes: 7,
+  readingTimeMinutes: 5,
   image: YARDS_CONCRETE_HERO_IMAGE,
   ogImage: YARDS_CONCRETE_HERO_IMAGE,
   featured: false,
@@ -6669,6 +6854,31 @@ const yardsConcreteArticle: ArticleDefinition = {
         ['24 × 20 ft', '480', '5.93 yd³', '6.52 yd³', 'Ready-mix truck'],
       ],
     },
+    { type: 'heading', level: 2, id: 'ordering-and-delivery-checklist', text: 'Ordering concrete: delivery, short loads & pour day' },
+    {
+      type: 'paragraph',
+      text: 'Once you know the cubic yards, the next step is to order the concrete correctly. Suppliers sell ready-mix in 0.25 or 0.5 yard increments, so round 2.72 yd³ up to 2.75 or 3.0 yd³ rather than 2.7. Ask about the minimum load size and short-load fee before you confirm; many plants charge an extra $50 to $150 when the order is under 3 to 5 cubic yards.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Confirm the mix: 3,000 to 3,500 PSI for patios and walkways, 4,000 PSI for driveways and vehicle pads.',
+        'Ask for the delivery window and how far the truck chute can reach (usually 12 to 16 feet).',
+        'Have two or three helpers, wheelbarrows, a bull float, a straightedge, and a curing hose ready before the truck arrives.',
+        'Plan expansion joints every 8 to 10 feet and control joints no more than 2 to 3 times the slab thickness apart.',
+        'Keep the subgrade damp before the pour so dry soil does not pull water out of the concrete.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Never add water to the truck',
+      body: 'Adding water on site makes the mix easier to spread but lowers strength. If the pour is running late on a hot day, ask the plant for a retarder when ordering.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Concrete starts to stiffen about 30 to 45 minutes after mixing, so a 2 to 3 yard pour should be placed, leveled, and edged in about one hour with a small crew. In hot weather, start early in the morning and mist the slab with curing compound or plastic sheeting for the first 24 hours, then keep it damp for 7 days for full strength.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
     {
       type: 'faq',
@@ -6685,6 +6895,14 @@ const yardsConcreteArticle: ArticleDefinition = {
           question: 'How many 60 lb or 80 lb bags are in a yard of concrete?',
           answer: 'One cubic yard requires 45 bags of 80 lb concrete (0.60 ft³ each) or 60 bags of 60 lb concrete (0.45 ft³ each).',
         },
+        {
+          question: 'How many cubic yards does a concrete truck hold?',
+          answer: 'A standard ready-mix truck carries about 10 cubic yards. Smaller trucks carry 5 to 7 cubic yards for tight driveways, and loads under 3 to 5 yards often carry a short-load fee.',
+        },
+        {
+          question: 'How long does it take to pour 3 yards of concrete?',
+          answer: 'A crew of two or three people usually places and finishes 3 cubic yards in about 1 to 2 hours, including spreading, screeding, and edging.',
+        },
       ],
     },
   ],
@@ -6698,7 +6916,7 @@ const fencePostEs: ArticleTranslation = {
     'Un poste 4×4 en un hoyo de 10 × 30 pulgadas necesita 2 sacos de 80 lb (o 3 de 60 lb). Fórmula cilíndrica, tabla por diámetro y consejos de drenaje.',
   excerpt:
     'Calcula exactamente cuántos sacos de 60 o 80 lb lleva cada poste de cerca según el diámetro del hoyo, profundidad y tamaño del poste.',
-  readingTimeMinutes: 7,
+  readingTimeMinutes: 5,
   blocks: [
     { type: 'heading', level: 2, id: 'quick-answer', text: 'Respuesta rápida por tamaño de poste' },
     {
@@ -6748,6 +6966,32 @@ const fencePostEs: ArticleTranslation = {
         'En postes de esquina o portón, usa hoyos de 12 pulgadas de diámetro y mayor profundidad.',
       ],
     },
+    { type: 'heading', level: 2, id: 'hole-layout-and-mixing', text: 'Trazar los postes, mezclar concreto y calcular los sacos totales' },
+    {
+      type: 'paragraph',
+      text: 'Separa los postes de 6 a 8 pies entre ejes en la mayoría de cercas de madera y coloca los postes de portón más juntos, con hoyos más profundos. Tiende una cuerda tensa para que todos los postes queden alineados y llama al 811 antes de cavar para marcar servicios subterráneos. En terrenos inclinados, baja la cuerda en tramos nivelados en lugar de seguir la pendiente.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Mezcla cada tanda con el agua indicada en el saco, no a ojo; el exceso de agua debilita el collarín.',
+        'Con mezclas de fraguado rápido, vierte la mezcla seca alrededor del poste, agrega agua y golpéala con una varilla.',
+        'Con concreto estándar, mezcla en carretilla o tina y vierte por capas, pinchando cada capa para sacar el aire.',
+        'Verifica la plomada con nivel en dos caras y arriostra el poste con estacas hasta que fragüe.',
+        'Deja el concreto ligeramente sobre el nivel del suelo con pendiente hacia afuera para escurrir el agua.',
+        'Espera al menos 24 horas antes de colgar paneles y 48 horas antes de tensar un portón pesado.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Rendimiento por saco para todo el trabajo',
+      body: 'Un saco de 80 lb rinde 0,60 ft³, uno de 60 lb 0,45 ft³, uno de 50 lb 0,375 ft³ y uno de 40 lb 0,30 ft³. Multiplica los sacos por poste por el número de postes y compra un saco extra por cada 5 a 10 postes.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Para estimar toda la cerca, cuenta por separado postes intermedios, de esquina y de portón. Por ejemplo, 12 postes intermedios con 2 sacos de 80 lb cada uno necesitan 24 sacos; agrega uno extra y llegas a 25 sacos. Compra todos los sacos del mismo lote cuando puedas y guárdalos bajo una lona seca, separados del suelo.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
     {
       type: 'faq',
@@ -6759,6 +7003,14 @@ const fencePostEs: ArticleTranslation = {
         {
           question: '¿Conviene usar mezcla de fraguado rápido o estándar?',
           answer: 'El concreto de fraguado rápido (como Quikrete rojo) ahorra tiempo porque no requiere mezclar antes en carretilla para postes ligeros; para portones pesados es mejor mezclar concreto estándar en húmedo.',
+        },
+        {
+          question: '¿Cuántos sacos de concreto necesito para 10 postes de cerca?',
+          answer: 'Diez postes estándar de 4×4 en hoyos de 10×30 pulgadas necesitan 20 sacos de 80 lb (2 por poste) o 30 sacos de 60 lb. Compra 21 o 22 sacos de 80 lb para cubrir desperdicios.',
+        },
+        {
+          question: '¿Qué tan profundo debe ir un poste de cerca en concreto?',
+          answer: 'Entierra de un tercio a la mitad de la altura del poste y siempre por debajo de la línea de congelación local. Una cerca de 6 pies suele pedir de 30 a 36 pulgadas de concreto, con 24 pulgadas como mínimo práctico en zonas sin heladas.',
         },
       ],
     },
@@ -6773,7 +7025,7 @@ const fencePostPt: ArticleTranslation = {
     'Um poste 4×4 em buraco de 10 × 30 pol usa 2 sacos de 80 lb (ou 3 de 60 lb). Fórmula do cilindro, tabela por profundidade e dicas de drenagem.',
   excerpt:
     'Calcule exatamente quantos sacos de concreto usar por mourão ou poste conforme o diâmetro do buraco, profundidade e seção da madeira.',
-  readingTimeMinutes: 7,
+  readingTimeMinutes: 5,
   blocks: [
     { type: 'heading', level: 2, id: 'quick-answer', text: 'Resposta rápida por tamanho de poste' },
     {
@@ -6823,6 +7075,32 @@ const fencePostPt: ArticleTranslation = {
         'Em postes de canto e portão, adote diâmetro mínimo de 12 pol.',
       ],
     },
+    { type: 'heading', level: 2, id: 'hole-layout-and-mixing', text: 'Marcar postes, misturar concreto e estimar sacos' },
+    {
+      type: 'paragraph',
+      text: 'Espaçe os postes de 1,8 a 2,4 m entre eixos em cercas de madeira e deixe postes de portão mais próximos, com buracos mais fundos. Use uma linha esticada para alinhar todos os postes e ligue para marcar serviços subterrâneos antes de cavar. Em terreno inclinado, desça a linha em trechos nivelados.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Misture com a água indicada no saco; excesso de água enfraquece o concreto.',
+        'Em misturas de pega rápida, despeje o pó seco ao redor do poste, adicione água e socade com uma varinha.',
+        'No concreto comum, misture em carrinho e despeje em camadas, removendo o ar.',
+        'Confira o prumo em duas faces e escore o poste com estacas até endurecer.',
+        'Deixe o concreto um pouco acima do solo, inclinado para fora.',
+        'Espere 24 horas para fixar painéis e 48 horas para tensionar portões pesados.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Rendimento por saco',
+      body: 'Saco de 80 lb rende 0,60 ft³; 60 lb, 0,45 ft³; 50 lb, 0,375 ft³; 40 lb, 0,30 ft³. Multiplique pelos postes e compre um saco extra a cada 5 a 10 postes.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Conte separadamente postes intermediários, de canto e de portão. Doze postes intermediários com 2 sacos de 80 lb cada exigem 24 sacos; com uma reserva, compre 25. Guarde os sacos secos e fora do chão.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
     {
       type: 'faq',
@@ -6834,6 +7112,14 @@ const fencePostPt: ArticleTranslation = {
         {
           question: 'Posso usar concreto de pega rápida?',
           answer: 'Sim para postes comuns de cerca; para portões pesados recomenda-se mistura convencional bem homogeneizada.',
+        },
+        {
+          question: 'Quantos sacos de concreto para 10 postes de cerca?',
+          answer: 'Dez postes 4×4 em buracos de 10×30 polegadas pedem 20 sacos de 80 lb (2 por poste) ou 30 sacos de 60 lb. Compre 21 a 22 sacos de 80 lb.',
+        },
+        {
+          question: 'Qual a profundidade do poste no concreto?',
+          answer: 'Enterre de um terço à metade da altura do poste e sempre abaixo da linha de congelamento. Uma cerca de 1,8 m costuma exigir 75 a 90 cm de concreto.',
         },
       ],
     },
@@ -6848,7 +7134,7 @@ const fencePostFr: ArticleTranslation = {
     'Un poteau 4×4 dans un trou de 10 × 30 po demande 2 sacs de 80 lb (ou 3 de 60 lb). Formule cylindrique, tableau par diamètre et conseils de drainage.',
   excerpt:
     'Calculez le nombre exact de sacs de béton de 60 ou 80 lb par poteau selon le diamètre du trou, la profondeur et la taille du poteau.',
-  readingTimeMinutes: 7,
+  readingTimeMinutes: 5,
   blocks: [
     { type: 'heading', level: 2, id: 'quick-answer', text: 'Réponse rapide selon la taille du poteau' },
     {
@@ -6898,6 +7184,32 @@ const fencePostFr: ArticleTranslation = {
         'Pour les poteaux d’angle et de portail, passez à un trou de 12 pouces.',
       ],
     },
+    { type: 'heading', level: 2, id: 'hole-layout-and-mixing', text: 'Tracer les poteaux, gâcher le béton et estimer le total de sacs' },
+    {
+      type: 'paragraph',
+      text: 'Espacez les poteaux de 6 à 8 pieds d’axe pour une clôture en bois et rapprochez les poteaux de portail avec des trous plus profonds. Tendez une corde pour aligner les poteaux et faites repérer les réseaux avant de creuser. En pente, descendez la corde par paliers horizontaux.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Gâchez avec la quantité d’eau indiquée sur le sac, jamais à l’œil.',
+        'Béton à prise rapide : versez le mélange sec autour du poteau, ajoutez l’eau et piquez avec une tige.',
+        'Béton classique : mélangez dans une brouette et coulez par couches en piquant pour chasser l’air.',
+        'Vérifiez l’aplomb sur deux faces et étayez le poteau jusqu’à la prise.',
+        'Formez un léger dôme incliné vers l’extérieur pour évacuer l’eau.',
+        'Attendez 24 heures avant de poser les panneaux et 48 heures avant de tendre un portail lourd.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Rendement par sac',
+      body: 'Un sac de 80 lb donne 0,60 pi³, 60 lb 0,45 pi³, 50 lb 0,375 pi³ et 40 lb 0,30 pi³. Multipliez par le nombre de poteaux et ajoutez un sac pour 5 à 10 poteaux.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Comptez séparément poteaux courants, d’angle et de portail. Douze poteaux courants à 2 sacs de 80 lb demandent 24 sacs ; avec une réserve, prévoyez 25 sacs. Stockez-les au sec, surélevés.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
     {
       type: 'faq',
@@ -6909,6 +7221,14 @@ const fencePostFr: ArticleTranslation = {
         {
           question: 'Béton à prise rapide ou béton standard ?',
           answer: 'Le béton à prise rapide est pratique pour des poteaux courants ; pour un portail lourd, privilégiez un béton standard malaxé.',
+        },
+        {
+          question: 'Combien de sacs de béton pour 10 poteaux de clôture ?',
+          answer: 'Dix poteaux 4×4 dans des trous de 10×30 pouces demandent 20 sacs de 80 lb (2 par poteau) ou 30 sacs de 60 lb. Prévoyez 21 à 22 sacs de 80 lb.',
+        },
+        {
+          question: 'Quelle profondeur pour un poteau dans le béton ?',
+          answer: 'Enterrez un tiers à la moitié de la hauteur et toujours sous la ligne de gel locale. Une clôture de 6 pieds demande souvent 30 à 36 pouces de béton.',
         },
       ],
     },
@@ -6923,7 +7243,7 @@ const fencePostDe: ArticleTranslation = {
     'Ein 4×4-Pfosten im 10 × 30 Zoll Loch braucht 2 Säcke à 80 lb (oder 3 à 60 lb). Zylinderformel, Tabelle nach Tiefe und Drainage-Tipps.',
   excerpt:
     'Berechnen Sie die genaue Sackzahl (60 oder 80 lb) pro Zaunpfosten anhand von Lochdurchmesser, Tiefe und Pfostenstärke.',
-  readingTimeMinutes: 7,
+  readingTimeMinutes: 5,
   blocks: [
     { type: 'heading', level: 2, id: 'quick-answer', text: 'Kurzantwort nach Pfostengröße' },
     {
@@ -6973,6 +7293,32 @@ const fencePostDe: ArticleTranslation = {
         'Für Eck- und Torpfosten mindestens 12 Zoll Durchmesser einplanen.',
       ],
     },
+    { type: 'heading', level: 2, id: 'hole-layout-and-mixing', text: 'Pfosten setzen, Beton mischen und Gesamtsäcke schätzen' },
+    {
+      type: 'paragraph',
+      text: 'Setzen Sie Pfosten bei Holzlattenzäunen im Abstand von 1,8 bis 2,4 m und Torpfosten enger mit tieferen Löchern. Spannen Sie eine Schnur zur Ausrichtung und lassen Sie vor dem Graben Versorgungsleitungen markieren. An Hängen die Schnur in waagerechten Abschnitten führen.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Wasser genau nach Säckenangabe zugeben, nie nach Gefühl.',
+        'Schnellbeton trocken um den Pfosten füllen, Wasser zugeben und mit einem Stock verdichten.',
+        'Normalbeton in der Schubkarre mischen und lagenweise einfüllen, dabei Luft mit einem Stock entfernen.',
+        'Lot mit der Wasserwaage an zwei Seiten prüfen und den Pfosten bis zum Erhärten abstützen.',
+        'Oberfläche leicht über Gelände anhäufen und vom Pfosten weglaufen lassen.',
+        '24 Stunden vor dem Montieren der Felder warten, 48 Stunden vor schweren Toren.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Ergiebigkeit pro Sack',
+      body: '80 lb ergeben 0,60 ft³, 60 lb 0,45 ft³, 50 lb 0,375 ft³ und 40 lb 0,30 ft³. Mit der Pfostenzahl multiplizieren und einen Extrasack je 5 bis 10 Pfosten einplanen.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Zählen Sie Mittel-, Eck- und Torpfosten getrennt. Zwölf Mittelpfosten mit je 2 Säcken à 80 lb brauchen 24 Säcke; mit Reserve 25. Säcke trocken und auf Paletten lagern.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
     {
       type: 'faq',
@@ -6984,6 +7330,14 @@ const fencePostDe: ArticleTranslation = {
         {
           question: 'Schnellbeton oder normalen Beton verwenden?',
           answer: 'Schnellbeton spart Zeit bei Standardpfosten; für schwere Tore ist feucht angemischter Standardbeton stabiler.',
+        },
+        {
+          question: 'Wie viele Säcke Beton für 10 Zaunpfosten?',
+          answer: 'Zehn 4×4-Pfosten in 10×30-Zoll-Löchern brauchen 20 Säcke à 80 lb (2 pro Pfosten) oder 30 Säcke à 60 lb. Planen Sie 21 bis 22 Säcke à 80 lb ein.',
+        },
+        {
+          question: 'Wie tief muss ein Zaunpfosten im Beton stehen?',
+          answer: 'Ein Drittel bis die Hälfte der Pfostenhöhe einbetten und immer unter die lokale Frostgrenze gehen. Ein 6-Fuß-Zaun braucht meist 30 bis 36 Zoll Beton.',
         },
       ],
     },
@@ -7001,7 +7355,7 @@ const fencePostConcreteArticle: ArticleDefinition = {
   excerpt:
     'Find the exact number of 60 lb or 80 lb concrete bags per fence post using post-hole diameter, depth, wood displacement, and a quick-reference table.',
   publishedAt: '2026-12-16',
-  readingTimeMinutes: 7,
+  readingTimeMinutes: 5,
   image: FENCE_POST_HERO_IMAGE,
   ogImage: FENCE_POST_HERO_IMAGE,
   featured: false,
@@ -7058,6 +7412,32 @@ const fencePostConcreteArticle: ArticleDefinition = {
         'Upgrade corner, end, and gate posts to 12-inch holes (3–4 bags of 80 lb) to resist lateral gate torque.',
       ],
     },
+    { type: 'heading', level: 2, id: 'hole-layout-and-mixing', text: 'Laying out posts, mixing concrete & total bag estimate' },
+    {
+      type: 'paragraph',
+      text: 'Space posts 6 to 8 feet apart on center for most wood privacy fences, and set gate posts closer with deeper holes. Run a taut string line so every post sits in one straight plane, and call 811 before digging to mark underground utilities. On sloped ground, step the string line down in level runs rather than following the slope.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Mix each batch to the water amount on the bag, not by eye; too much water weakens the collar.',
+        'For fast-setting mixes, pour the dry mix around the post, add water, and rod it with a stick.',
+        'For standard concrete, mix in a wheelbarrow or tub and pour in lifts, poking each lift to release air pockets.',
+        'Check plumb with a level on two faces and brace the post with stakes until the concrete sets.',
+        'Mound the concrete slightly above grade and slope it away from the post to shed water.',
+        'Wait at least 24 hours before hanging fence panels, and 48 hours before tightening a heavy gate.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Bag yields to estimate the whole job',
+      body: 'An 80 lb bag yields 0.60 ft³, a 60 lb bag 0.45 ft³, a 50 lb bag 0.375 ft³, and a 40 lb bag 0.30 ft³. Multiply bags per post by the number of posts, then buy one extra bag for every 5 to 10 posts for spillage.',
+    },
+    {
+      type: 'paragraph',
+      text: 'To estimate a whole fence, count line posts, corner posts, and gate posts separately. For example, 12 line posts at 2 bags of 80 lb each need 24 bags; add one extra bag and you are at 25 bags. Buy all bags from the same batch when possible and store them off the ground under a dry tarp.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
     {
       type: 'faq',
@@ -7069,6 +7449,14 @@ const fencePostConcreteArticle: ArticleDefinition = {
         {
           question: 'Should I use fast-setting concrete or regular concrete for fence posts?',
           answer: 'Fast-setting mix (dry-poured with water) saves time for standard line posts, while wet-mixed standard concrete gives higher strength and fewer voids on heavy gate and corner posts.',
+        },
+        {
+          question: 'How many bags of concrete for 10 fence posts?',
+          answer: 'Ten standard 4×4 posts in 10×30-inch holes need 20 bags of 80 lb concrete (2 per post), or 30 bags of 60 lb concrete. Buy 21 to 22 bags of 80 lb to cover spillage.',
+        },
+        {
+          question: 'How deep should a fence post be in concrete?',
+          answer: 'Bury one-third to one-half of the post height and always extend below the local frost line. A 6-foot fence usually calls for 30 to 36 inches of concrete, with 24 inches the practical minimum in frost-free areas.',
         },
       ],
     },
@@ -7083,7 +7471,7 @@ const mixRatioEs: ArticleTranslation = {
     'Aprende a usar las proporciones de mezcla de concreto 1-2-3 y 1-2-4 por volumen, cuánta agua agregar y calcula sacos de cemento, arena y grava.',
   excerpt:
     'Tabla completa de proporciones 1-2-3, 1-2-4 y 1-1,5-3 según resistencia PSI, factor de contracción 1,54 y relación agua-cemento.',
-  readingTimeMinutes: 7,
+  readingTimeMinutes: 5,
   blocks: [
     { type: 'heading', level: 2, id: 'mix-ratios-explained', text: 'Qué significan las proporciones 1-2-3 y 1-2-4' },
     {
@@ -7128,6 +7516,33 @@ const mixRatioEs: ArticleTranslation = {
       type: 'paragraph',
       text: 'Mantén la relación agua-cemento entre 0,45 y 0,55 en peso — aproximadamente 5 a 6 galones (19 a 23 litros) de agua limpia por cada saco de cemento de 94 lb, ajustando si la arena ya está húmeda. Agregar agua en exceso vuelve la mezcla fácil de extender pero reduce drásticamente el PSI final y provoca grietas.',
     },
+    { type: 'heading', level: 2, id: 'batching-and-curing', text: 'Mezcla, orden de mezclado y curado del concreto' },
+    {
+      type: 'paragraph',
+      text: 'Mide cada ingrediente con el mismo balde o caja para que la proporción no cambie entre tandas. Un balde estándar de 5 galones contiene unos 0,67 ft³, así que úsalo como tu “parte” y cuenta baldes llenos de cemento, arena y grava. Para colados pequeños mezcla sobre una superficie firme y limpia o en carretilla; arriba de 1 yarda cúbica, renta una revolvedora.',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Mide 1 balde de cemento, 2 de arena y 3 de grava para una tanda 1-2-3.',
+        'Mezcla primero los ingredientes secos hasta que el color sea uniforme.',
+        'Agrega la mayor parte del agua y ajusta poco a poco hasta tener una mezcla trabajable, no aguada.',
+        'Coloca el concreto dentro de los 30 minutos posteriores a la mezcla y compáctalo con una varilla.',
+        'Nivela, aplana y perfila el borde antes de que endurezca.',
+        'Cura manteniendo la superficie húmeda al menos 7 días.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: '¿Cuánto cemento hay en 1 ft³ de concreto?',
+      body: 'Con proporción 1-2-3, un pie cúbico de concreto terminado necesita unos 1,54 ft³ de materiales secos; el cemento es 1,54 ÷ 6 = 0,26 ft³, aproximadamente 24 lb de cemento Portland (cerca de un cuarto de saco de 94 lb).',
+    },
+    {
+      type: 'paragraph',
+      text: 'El curado importa tanto como la proporción. El concreto gana la mayor parte de su resistencia en la primera semana y necesita humedad para lograrlo. Cubre la losa con plástico, humedécela a diario o aplica compuesto de curado, y evita colar por debajo de 40°F (5°C) salvo que uses agua caliente y mantas aislantes.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
     {
       type: 'faq',
@@ -7139,6 +7554,14 @@ const mixRatioEs: ArticleTranslation = {
         {
           question: '¿Por qué multiplicar el volumen húmedo por 1,54?',
           answer: 'Porque el cemento y la arena rellenan los huecos entre las piedras de grava; sin el factor 1,54 te quedarías corto de volumen final.',
+        },
+        {
+          question: '¿Cuántos baldes de 5 galones hay en una yarda cúbica?',
+          answer: 'Unos 40 baldes, porque 27 ft³ ÷ 0,67 ft³ por balde = 40,3. Para una yarda 1-2-3 necesitas cerca de 7 baldes de cemento, 14 de arena y 21 de grava, más el agua.',
+        },
+        {
+          question: '¿Puedo usar arena de albañilería o arena de playa?',
+          answer: 'Usa arena limpia y angulosa para concreto. La arena de albañilería suele ser demasiado fina y la de playa es redondeada y salada; ambas piden más agua y dan concreto más débil.',
         },
       ],
     },
@@ -7153,7 +7576,7 @@ const mixRatioPt: ArticleTranslation = {
     'Entenda os traços de concreto 1-2-3 e 1-2-4 em volume, quanta água adicionar e como calcular sacos de cimento, areia e brita.',
   excerpt:
     'Tabela prática de traços 1-2-3, 1-2-4 e 1-1,5-3 por resistência PSI, fator de rendimento 1,54 e relação água-cimento.',
-  readingTimeMinutes: 7,
+  readingTimeMinutes: 5,
   blocks: [
     { type: 'heading', level: 2, id: 'mix-ratios-explained', text: 'O que significam os traços 1-2-3 e 1-2-4' },
     {
@@ -7198,6 +7621,33 @@ const mixRatioPt: ArticleTranslation = {
       type: 'paragraph',
       text: 'Mantenha a relação água-cimento entre 0,45 e 0,55 em peso (cerca de 19 a 23 litros por saco de 94 lb), descontando a umidade da areia. Água em excesso enfraquece a resistência final e causa fissuras.',
     },
+    { type: 'heading', level: 2, id: 'batching-and-curing', text: 'Mistura, ordem de mistura e cura do concreto' },
+    {
+      type: 'paragraph',
+      text: 'Meça todos os ingredientes com o mesmo balde para manter a proporção. Um balde de 5 galões tem cerca de 0,67 ft³; use-o como “parte”. Para volumes acima de 1 jarda cúbica, alugue uma betoneira.',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Meça 1 balde de cimento, 2 de areia e 3 de brita para o traço 1-2-3.',
+        'Misture primeiro os materiais secos até a cor ficar uniforme.',
+        'Adicione a maior parte da água e ajuste aos poucos até obter mistura trabalhável.',
+        'Lance o concreto em até 30 minutos após a mistura e adense com uma haste.',
+        'Nivele, desempenhe e arremate as bordas antes de endurecer.',
+        'Cure mantendo a superfície úmida por pelo menos 7 dias.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Quanto cimento em 1 ft³?',
+      body: 'No traço 1-2-3, 1 ft³ pronto exige cerca de 1,54 ft³ de materiais secos; o cimento é 1,54 ÷ 6 = 0,26 ft³, cerca de 24 lb (um quarto de saco de 94 lb).',
+    },
+    {
+      type: 'paragraph',
+      text: 'A cura é tão importante quanto o traço: o concreto ganha a maior parte da resistência na primeira semana. Cubra com plástico ou molhe diariamente por 7 dias e evite concretar abaixo de 4°C sem água aquecida.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
     {
       type: 'faq',
@@ -7209,6 +7659,14 @@ const mixRatioPt: ArticleTranslation = {
         {
           question: 'Por que multiplicar o volume úmido por 1,54?',
           answer: 'Porque cimento e areia preenchem os vazios entre as pedras da brita quando molhados e adensados.',
+        },
+        {
+          question: 'Quantos baldes de 5 galões em uma jarda cúbica?',
+          answer: 'Cerca de 40 baldes (27 ft³ ÷ 0,67 ft³). Para 1 jarda no traço 1-2-3, são aproximadamente 7 baldes de cimento, 14 de areia e 21 de brita.',
+        },
+        {
+          question: 'Posso usar areia de praia ou de assentamento?',
+          answer: 'Use areia grossa e lavada para concreto. Areia fina ou de praia redonda e salgada exige mais água e reduz a resistência.',
         },
       ],
     },
@@ -7223,7 +7681,7 @@ const mixRatioFr: ArticleTranslation = {
     'Apprenez les dosages béton 1-2-3 et 1-2-4 en volume, la quantité d’eau idéale et comment calculer ciment, sable et gravier.',
   excerpt:
     'Tableau des dosages 1-2-3, 1-2-4 et 1-1,5-3 selon la résistance PSI, coefficient de foisonnement 1,54 et rapport eau/ciment.',
-  readingTimeMinutes: 7,
+  readingTimeMinutes: 5,
   blocks: [
     { type: 'heading', level: 2, id: 'mix-ratios-explained', text: 'Que signifient les dosages 1-2-3 et 1-2-4 ?' },
     {
@@ -7268,6 +7726,33 @@ const mixRatioFr: ArticleTranslation = {
       type: 'paragraph',
       text: 'Visez un rapport eau/ciment de 0,45 à 0,55 en masse (environ 19 à 23 litres par sac de 94 lb), en tenant compte de l’humidité du sable. Trop d’eau fragilise le béton et favorise le faïençage.',
     },
+    { type: 'heading', level: 2, id: 'batching-and-curing', text: 'Gâchage, ordre de mélange et cure du béton' },
+    {
+      type: 'paragraph',
+      text: 'Mesurez chaque ingrédient avec le même seau pour garder le dosage constant. Un seau de 5 gallons contient environ 0,67 pi³ : servez-vous-en comme « part ». Au-delà d’une verge cube, louez une bétonnière.',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Mesurez 1 seau de ciment, 2 de sable et 3 de gravier pour un gâchage 1-2-3.',
+        'Mélangez d’abord les matériaux secs jusqu’à obtenir une teinte uniforme.',
+        'Ajoutez l’essentiel de l’eau puis ajustez jusqu’à une consistance pâteuse, pas liquide.',
+        'Mettez en place dans les 30 minutes et piquez pour compacter.',
+        'Tirez à la règle, lissez et arasez les bords avant la prise.',
+        'Curez en gardant la surface humide au moins 7 jours.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Quelle quantité de ciment par pied cube ?',
+      body: 'En 1-2-3, 1 pi³ de béton fini demande environ 1,54 pi³ de matériaux secs, dont 0,26 pi³ de ciment, soit près de 24 lb (un quart de sac de 94 lb).',
+    },
+    {
+      type: 'paragraph',
+      text: 'La cure compte autant que le dosage : le béton acquiert l’essentiel de sa résistance la première semaine. Couvrez d’un film, humectez chaque jour ou appliquez un produit de cure, et évitez de couler sous 5 °C sans eau chaude.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
     {
       type: 'faq',
@@ -7279,6 +7764,14 @@ const mixRatioFr: ArticleTranslation = {
         {
           question: 'Pourquoi multiplier le volume humide par 1,54 ?',
           answer: 'Parce que les grains fins et la pâte de ciment remplissent les vides entre les graviers une fois mouillés.',
+        },
+        {
+          question: 'Combien de seaux de 5 gallons dans une verge cube ?',
+          answer: 'Environ 40 seaux (27 pi³ ÷ 0,67 pi³). Pour une verge en 1-2-3, prévoyez 7 seaux de ciment, 14 de sable et 21 de gravier.',
+        },
+        {
+          question: 'Puis-je utiliser du sable de maçonnerie ou de plage ?',
+          answer: 'Utilisez un sable propre et anguleux. Le sable de maçonnerie est souvent trop fin et le sable de plage arrondi et salé : ils demandent plus d’eau et affaiblissent le béton.',
         },
       ],
     },
@@ -7293,7 +7786,7 @@ const mixRatioDe: ArticleTranslation = {
     'Erklärung der Betonmischungsverhältnisse 1-2-3 und 1-2-4 nach Volumen, richtige Wassermenge sowie Berechnung von Zement, Sand und Kies.',
   excerpt:
     'Übersichtstabelle für 1-2-3-, 1-2-4- und 1-1,5-3-Mischungen, Umrechnungsfaktor 1,54 für Trockenvolumen und Wasser-Zement-Wert.',
-  readingTimeMinutes: 7,
+  readingTimeMinutes: 5,
   blocks: [
     { type: 'heading', level: 2, id: 'mix-ratios-explained', text: 'Was bedeuten die Verhältnisse 1-2-3 und 1-2-4?' },
     {
@@ -7338,6 +7831,33 @@ const mixRatioDe: ArticleTranslation = {
       type: 'paragraph',
       text: 'Halten Sie den Wasser-Zement-Wert zwischen 0,45 und 0,55 nach Gewicht (etwa 19 bis 23 Liter pro 94-lb-Zementsack, abzüglich Eigenfeuchte des Sands). Zu viel Wasser senkt die Endfestigkeit erheblich.',
     },
+    { type: 'heading', level: 2, id: 'batching-and-curing', text: 'Mischen, Reihenfolge und Nachbehandlung' },
+    {
+      type: 'paragraph',
+      text: 'Messen Sie alle Zutaten mit demselben Eimer, damit das Verhältnis konstant bleibt. Ein 5-Gallon-Eimer fasst rund 0,67 ft³ und dient als „Teil“. Ab etwa 1 Kubikyard lohnt sich ein Mischer.',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        '1 Eimer Zement, 2 Eimer Sand und 3 Eimer Kies für eine 1-2-3-Mischung abmessen.',
+        'Zuerst die trockenen Zutaten mischen, bis die Farbe gleichmäßig ist.',
+        'Den Großteil des Wassers zugeben und in kleinen Mengen nachjustieren, bis die Mischung gut verarbeitbar ist.',
+        'Beton innerhalb von 30 Minuten einbauen und mit einem Stock verdichten.',
+        'Abziehen, glätten und Kanten formen, bevor er erstarrt.',
+        'Mindestens 7 Tage feucht nachbehandeln.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Wie viel Zement in 1 ft³?',
+      body: 'Bei 1-2-3 braucht 1 ft³ Fertigbeton etwa 1,54 ft³ Trockenstoffe; Zement ist 1,54 ÷ 6 = 0,26 ft³, also rund 24 lb (etwa ein Viertel eines 94-lb-Sacks).',
+    },
+    {
+      type: 'paragraph',
+      text: 'Die Nachbehandlung ist so wichtig wie das Mischverhältnis: In der ersten Woche erreicht Beton den Großteil seiner Festigkeit. Abdecken, täglich befeuchten oder ein Nachbehandlungsmittel auftragen; unter 5 °C nur mit warmem Wasser und Abdeckung arbeiten.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
     {
       type: 'faq',
@@ -7349,6 +7869,14 @@ const mixRatioDe: ArticleTranslation = {
         {
           question: 'Warum multipliziert man das Nassvolumen mit 1,54?',
           answer: 'Weil Zementleim und Sand beim Verdichten die Lücken zwischen dem groben Kies ausfüllen.',
+        },
+        {
+          question: 'Wie viele 5-Gallon-Eimer sind ein Kubikyard?',
+          answer: 'Etwa 40 Eimer (27 ft³ ÷ 0,67 ft³). Für einen Kubikyard in 1-2-3 braucht man rund 7 Eimer Zement, 14 Eimer Sand und 21 Eimer Kies.',
+        },
+        {
+          question: 'Kann ich Mauersand oder Strandsand verwenden?',
+          answer: 'Verwenden Sie sauberen, scharfen Betonsand. Mauersand ist oft zu fein, Strandsand rund und salzhaltig; beides braucht mehr Wasser und ergibt schwächeren Beton.',
         },
       ],
     },
@@ -7366,7 +7894,7 @@ const concreteMixRatioArticle: ArticleDefinition = {
   excerpt:
     'Complete reference for 1-2-3, 1-2-4, and 1-1.5-3 concrete mix ratios, target PSI strength, the 1.54 dry-volume factor, and water-cement guidelines.',
   publishedAt: '2026-12-16',
-  readingTimeMinutes: 7,
+  readingTimeMinutes: 5,
   image: MIX_RATIO_HERO_IMAGE,
   ogImage: MIX_RATIO_HERO_IMAGE,
   featured: false,
@@ -7418,6 +7946,33 @@ const concreteMixRatioArticle: ArticleDefinition = {
       type: 'paragraph',
       text: 'Target a water-to-cement ratio of 0.45 to 0.55 by weight—roughly 5 to 6 gallons of clean water per 94 lb bag of Portland cement, reducing slightly if your sand is damp. Adding extra water to make concrete easier to pour drastically reduces cured PSI strength and increases surface shrinkage cracking.',
     },
+    { type: 'heading', level: 2, id: 'batching-and-curing', text: 'Batching, mixing order & curing the concrete' },
+    {
+      type: 'paragraph',
+      text: 'Measure every ingredient with the same bucket or box so the ratio stays constant from batch to batch. A standard 5-gallon bucket holds about 0.67 cubic feet, so use it as your “part” and count full buckets of cement, sand, and gravel. For small pours, mix on a clean hard surface or in a wheelbarrow; for anything above about 1 cubic yard, rent a drum mixer.',
+    },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Measure 1 bucket cement, 2 buckets sand, and 3 buckets gravel for a 1-2-3 batch.',
+        'Mix the dry ingredients first until the color is uniform.',
+        'Add most of the water, then adjust in small amounts until the mix is workable but not soupy.',
+        'Place the concrete within 30 minutes of mixing and compact it with a stick or vibrating tool.',
+        'Screed, float, and edge the surface before it stiffens.',
+        'Cure by keeping the surface damp for at least 7 days.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'How much cement is in 1 cubic foot?',
+      body: 'At 1-2-3, one cubic foot of finished concrete needs about 1.54 ft³ of dry ingredients, so cement is 1.54 ÷ 6 = 0.26 ft³ — roughly 24 lb of Portland cement (about a quarter of a 94 lb bag).',
+    },
+    {
+      type: 'paragraph',
+      text: 'Curing is as important as the ratio. Concrete gains most of its strength in the first week, and it needs moisture to do so. Cover the slab with plastic, sprinkle it daily, or apply a curing compound, and avoid pouring when the temperature is below 40°F (5°C) unless you use heated water and insulated blankets.',
+    },
     { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
     {
       type: 'faq',
@@ -7429,6 +7984,4183 @@ const concreteMixRatioArticle: ArticleDefinition = {
         {
           question: 'Why do you multiply wet concrete volume by 1.54?',
           answer: 'Dry aggregate has air gaps between stones; when mixed with water and cement paste, the fines fill those voids, shrinking the total bulk volume by about 35%.',
+        },
+        {
+          question: 'How many 5-gallon buckets are in a cubic yard?',
+          answer: 'About 40 buckets, since 27 ft³ ÷ 0.67 ft³ per bucket = 40.3. For 1 cubic yard of 1-2-3 concrete you need roughly 7 buckets of cement, 14 of sand, and 21 of gravel, plus water.',
+        },
+        {
+          question: 'Can I use masonry sand or beach sand in concrete?',
+          answer: 'Use clean sharp concrete sand. Masonry sand is often too fine and beach sand is rounded and salty; both need more water and produce weaker concrete.',
+        },
+      ],
+    },
+  ],
+};
+
+const cmuBlockEs: ArticleTranslation = {
+  imageAlt: 'Diagrama de muro de bloques de concreto CMU 8x8x16 con cálculo por pie cuadrado',
+  ogImageAlt: 'Diagrama de muro de bloques de concreto CMU 8x8x16 con cálculo por pie cuadrado',
+  title: 'Calculadora de bloques de concreto (CMU 8×8×16): cantidad, mortero y relleno',
+  description:
+    'Calcula cuántos bloques de concreto 8×8×16 necesitas multiplicando el área por 1,125, estima sacos de mortero y concreto de relleno para los huecos.',
+  excerpt:
+    'Fórmula exacta de 1,125 bloques por pie cuadrado, ejemplo de muro de 10×8 ft, tabla por medidas, mortero y concreto de relleno.',
+  readingTimeMinutes: 5,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-formula', text: 'Fórmula rápida para bloques de concreto 8×8×16' },
+    {
+      type: 'paragraph',
+      text: 'Un bloque estándar CMU de 8×8×16 pulgadas mide en realidad 15-5/8 × 7-5/8 pulgadas; con una junta de mortero de 3/8 in ocupa exactamente 16 × 8 pulgadas (128 pulgadas cuadradas, o 0,8889 pies cuadrados). Dividiendo 144 entre 128 se obtiene 1,125 bloques por pie cuadrado.',
+    },
+    { type: 'formula', expression: 'Bloques base = Área del muro (sq ft) × 1,125' },
+    { type: 'formula', expression: 'Total a pedir = Bloques base × 1,05 (margen del 5 %)' },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Respuesta rápida: muro de 10 × 8 pies',
+      body: 'Un muro de 10 × 8 ft (80 sq ft) necesita 80 × 1,125 = 90 bloques base. Con un 5 % de desperdicio por cortes y roturas, pide 95 bloques CMU y unos 3 sacos de mortero de 80 lb.',
+    },
+    { type: 'heading', level: 2, id: 'worked-wall-example', text: 'Ejemplo paso a paso con descuento de aberturas' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Calcula el área bruta del muro: Largo × Alto (ej. 20 ft × 8 ft = 160 sq ft).',
+        'Resta puertas o ventanas si existen (ej. una ventana de 3 × 4 ft = 12 sq ft → área neta 148 sq ft).',
+        'Multiplica por 1,125: 148 × 1,125 = 166,5 → 167 bloques base.',
+        'Suma 5 % a 10 % para cortes y esquinas: 167 × 1,05 = 176 bloques.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'block-count-chart', text: 'Tabla de bloques de concreto según tamaño del muro' },
+    {
+      type: 'table',
+      headers: ['Tamaño del muro', 'Área (sq ft)', 'Bloques base', 'Con 5 % merma', 'Sacos mortero (80 lb)'],
+      rows: [
+        ['8 × 4 ft', '32', '36', '38', '1–2 sacos'],
+        ['10 × 8 ft', '80', '90', '95', '3 sacos'],
+        ['20 × 8 ft', '160', '180', '189', '6 sacos'],
+        ['30 × 8 ft', '240', '270', '284', '9 sacos'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'core-fill-and-mortar', text: 'Sacos de mortero y relleno de concreto en los huecos' },
+    {
+      type: 'paragraph',
+      text: 'Para las juntas usa unos 3 sacos de mortero de 80 lb (Tipo S o N) por cada 100 bloques. Si vas a rellenar los huecos con concreto y varilla, cada bloque CMU de 8 pulgadas consume unos 0,25 ft³ (0,0093 yd³) de concreto (unos 25 ft³ por cada 100 bloques, según NCMA TEK 9-4A): unos 4 sacos de 80 lb por cada 10 bloques o 0,93 yd³ por cada 100 bloques.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'brick-mortar-calculator',
+      title: 'Calcula bloques CMU y mortero en la calculadora 3D',
+      body: 'Selecciona el preajuste CMU Block (15⅝"×7⅝") en la calculadora de albañilería para ver tu muro en 3D.',
+    },
+    { type: 'heading', level: 2, id: 'wall-layout-reinforcement-delivery', text: 'Planear un muro de bloque: aparejo, refuerzo y entrega' },
+    {
+      type: 'paragraph',
+      text: 'Un muro de bloque de concreto se coloca a hiladas alternadas (running bond): cada hilada se desplaza medio bloque para que las juntas verticales no coincidan. Empieza cada esquina con un bloque completo y marca la línea del muro sobre una zapata de concreto o una base de grava compactada. En muros de más de 20 a 25 pies, planea juntas de control para que las grietas de contracción aparezcan donde tú quieras. Cualquier muro de más de 4 pies, o que contenga tierra, necesita refuerzo y a menudo permiso.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Muros de jardín huecos: bloque de 8 pulgadas con varilla #4 vertical inyectada cada 4 pies y alambre tipo escalera cada segunda hilada.',
+        'Muros de contención: diseña para la presión del suelo con zapata reforzada bajo la línea de congelación, capa de grava drenante y agujeros de drenaje en la base.',
+        'Muros de cerca y privacidad: agrega pilastras cada 8 a 12 pies, porque los muros delgados se agrietan con el viento.',
+        'Antes de pedir, confirma el tipo de bloque (portante, ligero o cara partida) y si las celdas se rellenarán con concreto.',
+        'Pregunta cuántos bloques hay por tarima: una tarima estándar lleva de 72 a 90 bloques y 100 bloques pesan aproximadamente 3,500 a 4,000 lb.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Un muro de contención no es un muro de cerca',
+      body: 'La tierra y el agua empujan de lado. Un muro de contención necesita zapata calculada, grava drenante y agujeros de drenaje; copiar el diseño de un muro de jardín puede causar derrumbes y reparaciones más caras que la obra original.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Entrega los bloques lo más cerca posible del área de trabajo, pero deja la tarima sobre suelo firme para que no se hunda. Apila los bloques sobrantes con un máximo de cuatro de altura y mantenlos secos si vas a usar mortero de pega superficial. Revisa la primera hilada con nivel en ambos sentidos antes de que fragüe el mortero, porque todas las hiladas siguientes la siguen.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuántos bloques de 8×8×16 entran en un pie cuadrado?',
+          answer: 'Con juntas de 3/8 de pulgada, exactamente 1,125 bloques por pie cuadrado (9 bloques cada 8 pies cuadrados).',
+        },
+        {
+          question: '¿Cuántos bloques trae un pallet?',
+          answer: 'Un pallet estándar en EE. UU. trae entre 72 y 90 bloques huecos de 8×8×16 pulgadas.',
+        },
+        {
+          question: '¿Cuántos bloques de 8×8×16 necesito para 100 pies cuadrados?',
+          answer: 'Multiplica 100 pies cuadrados por 1,125 bloques por pie cuadrado: 112,5 bloques base. Suma 5% por cortes y roturas y pide 119 bloques (unas 2 tarimas).',
+        },
+        {
+          question: '¿Cuánto pesa un bloque de concreto de 8×8×16?',
+          answer: 'Un bloque hueco pesa entre 35 y 40 lb. Rellenar la celda con concreto agrega unos 30 a 35 lb por bloque, algo importante al planear camión, patín hidráulico o la zapata del muro.',
+        },
+      ],
+    },
+  ],
+};
+
+const cmuBlockPt: ArticleTranslation = {
+  imageAlt: 'Diagrama de muro de blocos de concreto CMU 8x8x16 com cálculo por pé quadrado',
+  ogImageAlt: 'Diagrama de muro de blocos de concreto CMU 8x8x16 com cálculo por pé quadrado',
+  title: 'Calculadora de blocos de concreto (CMU 8×8×16): quantidade e argamassa',
+  description:
+    'Calcule quantos blocos de concreto 8×8×16 você precisa multiplicando a área por 1,125, além de sacos de argamassa e grauteamento dos furos.',
+  excerpt:
+    'Fórmula prática de 1,125 blocos por pé quadrado, exemplo de muro 10×8 ft, tabela por medidas e cálculo de argamassa e enchimento.',
+  readingTimeMinutes: 5,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-formula', text: 'Fórmula rápida para blocos de concreto 8×8×16' },
+    {
+      type: 'paragraph',
+      text: 'Um bloco CMU padrão de 8×8×16 pol tem dimensão real de 15-5/8 × 7-5/8 pol; com junta de 3/8 pol ocupa 16 × 8 pol (0,8889 sq ft), ou seja, 1,125 blocos por pé quadrado.',
+    },
+    { type: 'formula', expression: 'Blocos base = Área da parede (sq ft) × 1,125' },
+    { type: 'formula', expression: 'Total a pedir = Blocos base × 1,05 (margem de 5%)' },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Resposta rápida: parede de 10 × 8 pés',
+      body: 'Uma parede de 10 × 8 ft (80 sq ft) consome 80 × 1,125 = 90 blocos base, ou 95 blocos com 5% de margem, mais cerca de 3 sacos de argamassa de 80 lb.',
+    },
+    { type: 'heading', level: 2, id: 'worked-wall-example', text: 'Exemplo passo a passo descontando aberturas' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Calcule a área bruta: Comprimento × Altura (ex.: 20 ft × 8 ft = 160 sq ft).',
+        'Desconte janelas ou portas (ex.: janela 3 × 4 ft = 12 sq ft → área líquida 148 sq ft).',
+        'Multiplique por 1,125: 148 × 1,125 = 167 blocos base.',
+        'Acrescente 5% a 10% para cortes: 167 × 1,05 = 176 blocos.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'block-count-chart', text: 'Tabela de blocos por tamanho da parede' },
+    {
+      type: 'table',
+      headers: ['Tamanho da parede', 'Área (sq ft)', 'Blocos base', 'Com 5% perda', 'Sacos argamassa (80 lb)'],
+      rows: [
+        ['8 × 4 ft', '32', '36', '38', '1–2 sacos'],
+        ['10 × 8 ft', '80', '90', '95', '3 sacos'],
+        ['20 × 8 ft', '160', '180', '189', '6 sacos'],
+        ['30 × 8 ft', '240', '270', '284', '9 sacos'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'core-fill-and-mortar', text: 'Argamassa e concreto para preenchimento dos furos' },
+    {
+      type: 'paragraph',
+      text: 'Reserve cerca de 3 sacos de argamassa de 80 lb para cada 100 blocos. Para preencher os vazios com concreto estrutural, cada bloco CMU de 8 pol leva cerca de 0,25 ft³ (0,0093 yd³) — cerca de 4 sacos de 80 lb a cada 10 blocos, ou 0,93 yd³ a cada 100 blocos.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'brick-mortar-calculator',
+      title: 'Calcule blocos CMU e argamassa na calculadora 3D',
+      body: 'Escolha a opção Bloco CMU (15⅝"×7⅝") na calculadora de alvenaria para visualizar a parede em 3D.',
+    },
+    { type: 'heading', level: 2, id: 'wall-layout-reinforcement-delivery', text: 'Planejar parede de bloco: amarração, reforço e entrega' },
+    {
+      type: 'paragraph',
+      text: 'A parede de bloco de concreto é assentada em amarração, deslocando meia peça a cada fiada para as juntas verticais não coincidirem. Comece cada canto com bloco inteiro e marque a linha sobre sapata de concreto ou base de brita compactada. Em paredes acima de 6 a 7,5 m, preveja juntas de controle. Paredes com mais de 1,2 m ou que contenham terra precisam de reforço e, muitas vezes, autorização.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Muros de jardim vazados: bloco de 8 polegadas com barra #4 vertical grauteada a cada 1,2 m e tela escalonada a cada segunda fiada.',
+        'Muros de contenção: sapata reforçada abaixo da linha de congelamento, brita drenante e drenos na base.',
+        'Muros de vedação: pilastras a cada 2,5 a 3,5 m, pois paredes esbeltas fissuram com o vento.',
+        'Confirme o tipo de bloco (estrutural, leve ou face dividida) e se as células serão grauteadas.',
+        'Pergunte quantos blocos há por palete: 72 a 90 blocos, e 100 blocos pesam cerca de 1 600 a 1 800 kg.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Muro de contenção não é muro de cerca',
+      body: 'Terra e água empurram de lado. O muro de contenção exige sapata calculada, drenagem e drenos; copiar um muro de jardim pode causar desabamento e prejuízo maior que a obra.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Entregue os blocos perto da área de trabalho, mas mantenha o palete em solo firme. Empilhe sobras com no máximo quatro blocos de altura e mantenha tudo seco se usar argamassa de aderência superficial. Confira a primeira fiada com nível nos dois sentidos antes de a argamassa secar.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quantos blocos 8×8×16 vão por pé quadrado?',
+          answer: 'Com junta de 3/8 pol, são exatos 1,125 blocos por pé quadrado.',
+        },
+        {
+          question: 'Quantos blocos vêm em um pallet?',
+          answer: 'Um pallet padrão nos EUA traz de 72 a 90 blocos vazados de 8×8×16 pol.',
+        },
+        {
+          question: 'Quantos blocos 8×8×16 para 100 pés quadrados?',
+          answer: 'Multiplique 100 sq ft por 1,125 bloco por sq ft: 112,5 blocos base. Acrescente 5% para cortes e quebras e peça 119 blocos (cerca de 2 paletes).',
+        },
+        {
+          question: 'Quanto pesa um bloco de concreto 8×8×16?',
+          answer: 'Um bloco vazado pesa de 16 a 18 kg. Preencher a célula com graute adiciona cerca de 14 a 16 kg por bloco.',
+        },
+      ],
+    },
+  ],
+};
+
+const cmuBlockFr: ArticleTranslation = {
+  imageAlt: 'Schéma d’un mur en parpaings CMU 8x8x16 avec calcul par pied carré',
+  ogImageAlt: 'Schéma d’un mur en parpaings CMU 8x8x16 avec calcul par pied carré',
+  title: 'Calculateur de blocs de béton (CMU 8×8×16) : quantité et mortier',
+  description:
+    'Calculez le nombre de blocs de béton 8×8×16 en multipliant la surface par 1,125, plus les sacs de mortier et le béton de remplissage.',
+  excerpt:
+    'Formule exacte de 1,125 bloc par pied carré, exemple de mur 10×8 pi, tableau par dimensions, mortier et remplissage des alvéoles.',
+  readingTimeMinutes: 5,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-formula', text: 'Formule rapide pour blocs de béton 8×8×16' },
+    {
+      type: 'paragraph',
+      text: 'Un bloc CMU standard 8×8×16 po mesure 15-5/8 × 7-5/8 po réels ; avec un joint de 3/8 po il couvre 16 × 8 po (0,8889 pi²), soit exactement 1,125 bloc par pied carré.',
+    },
+    { type: 'formula', expression: 'Blocs de base = Surface du mur (pi²) × 1,125' },
+    { type: 'formula', expression: 'Total à commander = Blocs de base × 1,05 (marge 5 %)' },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Réponse rapide : mur de 10 × 8 pieds',
+      body: 'Un mur de 10 × 8 pi (80 pi²) demande 80 × 1,125 = 90 blocs de base, soit 95 blocs avec 5 % de perte et environ 3 sacs de mortier de 80 lb.',
+    },
+    { type: 'heading', level: 2, id: 'worked-wall-example', text: 'Exemple chiffré avec déduction d’ouverture' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Calculez la surface brute : Longueur × Hauteur (ex. 20 pi × 8 pi = 160 pi²).',
+        'Déduisez portes et fenêtres (ex. fenêtre 3 × 4 pi = 12 pi² → 148 pi² nets).',
+        'Multipliez par 1,125 : 148 × 1,125 = 167 blocs de base.',
+        'Ajoutez 5 % pour les coupes : 167 × 1,05 = 176 blocs.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'block-count-chart', text: 'Tableau des blocs selon la taille du mur' },
+    {
+      type: 'table',
+      headers: ['Dimensions du mur', 'Surface (pi²)', 'Blocs de base', 'Avec 5 % perte', 'Sacs mortier (80 lb)'],
+      rows: [
+        ['8 × 4 pi', '32', '36', '38', '1–2 sacs'],
+        ['10 × 8 pi', '80', '90', '95', '3 sacs'],
+        ['20 × 8 pi', '160', '180', '189', '6 sacs'],
+        ['30 × 8 pi', '240', '270', '284', '9 sacs'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'core-fill-and-mortar', text: 'Quantité de mortier et béton de remplissage' },
+    {
+      type: 'paragraph',
+      text: 'Prévoyez environ 3 sacs de mortier de 80 lb pour 100 blocs. Pour remplir les alvéoles de béton, comptez environ 0,25 pi³ (0,0093 vg³) par bloc (environ 25 pi³ par 100 blocs, selon NCMA TEK 9-4A), soit ~4 sacs de béton de 80 lb pour 10 blocs ou 0,93 vg³ par 100 blocs.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'brick-mortar-calculator',
+      title: 'Estimez vos blocs CMU et le mortier en 3D',
+      body: 'Sélectionnez le format Parpaing CMU (15⅝"×7⅝") dans l’outil de maçonnerie pour voir votre mur en 3D.',
+    },
+    { type: 'heading', level: 2, id: 'wall-layout-reinforcement-delivery', text: 'Concevoir un mur en blocs : appareillage, armatures et livraison' },
+    {
+      type: 'paragraph',
+      text: 'Un mur en blocs béton se monte en appareil à joints décalés : chaque rangée est décalée d’un demi-bloc pour que les joints verticaux ne se superposent pas. Commencez chaque angle par un bloc entier et tracez la ligne sur une semelle béton ou un lit de gravier compacté. Au-delà de 20 à 25 pieds, prévoyez des joints de contrôle. Tout mur de plus de 4 pieds, ou retenant de la terre, demande des armatures et souvent un permis.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Murs de jardin creux : blocs de 8 pouces avec barre #4 verticale scellée tous les 4 pieds et treillis en échelle tous les deux rangs.',
+        'Murs de soutènement : semelle armée sous la ligne de gel, lit de gravier drainant et barbacanes en pied.',
+        'Murs clôture : piliers tous les 8 à 12 pieds, car les murs minces se fissurent au vent.',
+        'Confirmez le type de bloc (porteur, léger ou face éclatée) et le remplissage des alvéoles.',
+        'Demandez le nombre de blocs par palette : 72 à 90, et 100 blocs pèsent environ 3 500 à 4 000 lb.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Un mur de soutènement n’est pas un mur de clôture',
+      body: 'La terre et l’eau poussent latéralement. Il faut une semelle calculée, un drainage et des barbacanes ; copier un mur de jardin peut provoquer un effondrement.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Livrez les blocs au plus près du chantier, palette sur sol ferme. Empilez les surplus sur quatre blocs de haut au maximum et gardez-les au sec pour un mortier à prise superficielle. Vérifiez le premier rang au niveau dans les deux sens avant la prise.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Combien de blocs 8×8×16 par pied carré ?',
+          answer: 'Avec un joint de 3/8 po, il faut exactement 1,125 bloc par pied carré.',
+        },
+        {
+          question: 'Combien de blocs contient une palette ?',
+          answer: 'Une palette standard en Amérique du Nord contient entre 72 et 90 blocs creux 8×8×16 po.',
+        },
+        {
+          question: 'Combien de blocs 8×8×16 pour 100 pieds carrés ?',
+          answer: 'Multipliez 100 pi² par 1,125 bloc par pi² : 112,5 blocs de base. Ajoutez 5 % pour coupes et casse : commandez 119 blocs (environ 2 palettes).',
+        },
+        {
+          question: 'Combien pèse un bloc béton 8×8×16 ?',
+          answer: 'Un bloc creux pèse environ 35 à 40 lb. Le remplissage au coulis ajoute 30 à 35 lb par bloc.',
+        },
+      ],
+    },
+  ],
+};
+
+const cmuBlockDe: ArticleTranslation = {
+  imageAlt: 'Diagramm einer 8x8x16-CMU-Betonsteinwand mit Bedarfsberechnung pro Quadratfuß',
+  ogImageAlt: 'Diagramm einer 8x8x16-CMU-Betonsteinwand mit Bedarfsberechnung pro Quadratfuß',
+  title: 'Betonstein-Rechner (8×8×16 CMU): Steinbedarf, Mörtel & Kernfüllung',
+  description:
+    'Berechnen Sie 8×8×16 Betonsteine (CMU) mit dem Faktor 1,125 pro Quadratfuß plus Mörtelsäcke und Beton zum Ausgießen der Hohlkammern.',
+  excerpt:
+    'Exakte Formel mit 1,125 Steinen je sq ft, Rechenbeispiel für eine 10×8-ft-Mauer, Maßtabelle sowie Mörtel- und Füllbetonbedarf.',
+  readingTimeMinutes: 5,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-formula', text: 'Schnellformel für 8×8×16-Betonsteine' },
+    {
+      type: 'paragraph',
+      text: 'Ein US-Standard-CMU-Stein (8×8×16 Zoll Nennmaß) misst real 15-5/8 × 7-5/8 Zoll; mit 3/8-Zoll-Mörtelfuge deckt er 16 × 8 Zoll (0,8889 sq ft), also exakt 1,125 Steine pro Quadratfuß.',
+    },
+    { type: 'formula', expression: 'Basissteine = Wandfläche (sq ft) × 1,125' },
+    { type: 'formula', expression: 'Bestellmenge = Basissteine × 1,05 (5 % Reserve)' },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Kurzantwort: 10 × 8 ft Wand',
+      body: 'Eine 10 × 8 ft Wand (80 sq ft) benötigt 80 × 1,125 = 90 Basissteine bzw. 95 Steine mit 5 % Reserve und ca. 3 Säcke à 80 lb Mörtel.',
+    },
+    { type: 'heading', level: 2, id: 'worked-wall-example', text: 'Rechenbeispiel mit Fensterabzug' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Bruttofläche berechnen: Länge × Höhe (z. B. 20 ft × 8 ft = 160 sq ft).',
+        'Öffnungen abziehen (z. B. Fenster 3 × 4 ft = 12 sq ft → 148 sq ft netto).',
+        'Mit 1,125 multiplizieren: 148 × 1,125 = 167 Basissteine.',
+        '5 % für Zuschnitt addieren: 167 × 1,05 = 176 Steine.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'block-count-chart', text: 'Bedarfstabelle nach Wandgröße' },
+    {
+      type: 'table',
+      headers: ['Wandgröße', 'Fläche (sq ft)', 'Basissteine', 'Mit 5 % Reserve', '80-lb-Mörtelsäcke'],
+      rows: [
+        ['8 × 4 ft', '32', '36', '38', '1–2 Säcke'],
+        ['10 × 8 ft', '80', '90', '95', '3 Säcke'],
+        ['20 × 8 ft', '160', '180', '189', '6 Säcke'],
+        ['30 × 8 ft', '240', '270', '284', '9 Säcke'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'core-fill-and-mortar', text: 'Mörtelmenge und Beton für Hohlkammern' },
+    {
+      type: 'paragraph',
+      text: 'Rechnen Sie pro 100 Steine mit rund 3 Säcken à 80 lb Mauermörtel. Werden die Kammern mit Beton verfüllt, benötigt ein 8-Zoll-CMU-Block etwa 0,25 ft³ (0,0093 yd³) Füllbeton (rund 25 ft³ pro 100 Steine, nach NCMA TEK 9-4A) — ca. 4 Säcke à 80 lb pro 10 Steine bzw. 0,93 yd³ pro 100 Steine.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'brick-mortar-calculator',
+      title: 'Betonsteine & Mörtel direkt im 3D-Rechner ermitteln',
+      body: 'Wählen Sie im Mauerwerksrechner die Vorlage Betonstein (15⅝"×7⅝"), um Ihre Wand in 3D zu berechnen.',
+    },
+    { type: 'heading', level: 2, id: 'wall-layout-reinforcement-delivery', text: 'Blockwand planen: Verband, Bewehrung und Lieferung' },
+    {
+      type: 'paragraph',
+      text: 'Eine Betonblockwand wird im Läuferverband gesetzt: Jede Reihe ist um einen halben Block versetzt, damit Fugen nicht übereinanderliegen. Jede Ecke beginnt mit einem ganzen Block; die Wandlinie wird auf einem Betonfundament oder verdichtetem Kiesbett angerissen. Bei Längen über 20 bis 25 Fuß Kontrollfugen einplanen. Wände über 4 Fuß Höhe oder mit Erddruck brauchen Bewehrung und oft eine Genehmigung.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Hohle Gartenmauern: 8-Zoll-Blöcke mit vertikalem #4-Stab, alle 4 Fuß vergossen, und Leiterdraht in jeder zweiten Reihe.',
+        'Stützwände: bewehrtes Fundament unter der Frostgrenze, Drainagekies und Ablauföffnungen am Fuß.',
+        'Sichtschutzwände: Pfeiler alle 8 bis 12 Fuß, da schlanke Wände im Wind reißen.',
+        'Vor der Bestellung Blockart (tragend, leicht, gespaltene Sichtfläche) und Verfüllung klären.',
+        'Palettenanzahl erfragen: 72 bis 90 Blöcke; 100 Blöcke wiegen etwa 3 500 bis 4 000 lb.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Stützwände sind keine Gartenmauern',
+      body: 'Erde und Wasser drücken seitlich. Eine Stützwand braucht berechnetes Fundament, Drainage und Ablauföffnungen; das Kopieren einer Gartenmauer kann zum Einsturz führen.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Blöcke so nah wie möglich an die Arbeitsstelle liefern, die Palette aber auf festen Boden stellen. Reste höchstens vier Blöcke hoch stapeln und trocken halten, wenn mit oberflächenhaftendem Mörtel gearbeitet wird. Den ersten Ring vor dem Abbinden in beide Richtungen mit der Wasserwaage prüfen.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Wie viele 8×8×16-Steine gehen auf einen Quadratfuß?',
+          answer: 'Bei 3/8-Zoll-Fuge sind es genau 1,125 Steine pro Quadratfuß.',
+        },
+        {
+          question: 'Wie viele Betonsteine sind auf einer Palette?',
+          answer: 'Eine US-Standardpalette enthält meist 72 bis 90 Hohlblocksteine im Format 8×8×16 Zoll.',
+        },
+        {
+          question: 'Wie viele 8×8×16-Blöcke für 100 Quadratfuß?',
+          answer: '100 sq ft × 1,125 Blöcke pro sq ft = 112,5 Grundblöcke. 5 % für Schnitte und Bruch zugeben: 119 Blöcke bestellen (rund 2 Paletten).',
+        },
+        {
+          question: 'Wie schwer ist ein 8×8×16-Betonblock?',
+          answer: 'Ein Hohlblock wiegt etwa 35 bis 40 lb. Vergussfüllung erhöht das Gewicht um rund 30 bis 35 lb pro Block.',
+        },
+      ],
+    },
+  ],
+};
+
+const cmuBlockArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'cmu-concrete-block-calculator',
+  slug: 'how-many-cinder-blocks-do-i-need',
+  category: 'masonry',
+  title: 'Concrete Block Calculator Guide: 8×8×16 Blocks, Mortar & Core Fill',
+  description:
+    'Calculate how many 8×8×16 concrete blocks (CMU) you need by multiplying wall sq ft by 1.125, plus mortar bags and concrete core fill estimates.',
+  excerpt:
+    'Exact 1.125 blocks-per-sq-ft formula for 8×8×16 cinder blocks, a 10×8 ft worked wall example, quick-lookup table, mortar bags, and solid core fill math.',
+  publishedAt: '2026-12-16',
+  readingTimeMinutes: 5,
+  image: CMU_BLOCK_HERO_IMAGE,
+  ogImage: CMU_BLOCK_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['brick-mortar-calculator', 'concrete-slab-calculator'],
+  relatedArticleSlugs: ['how-many-bricks-do-i-need-to-make-a-fire-pit', 'sonotube-and-concrete-footing-calculator-guide'],
+  localized: { es: cmuBlockEs, pt: cmuBlockPt, fr: cmuBlockFr, de: cmuBlockDe },
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-formula', text: 'Quick formula for 8×8×16 concrete blocks (CMU)' },
+    {
+      type: 'paragraph',
+      text: 'A standard 8×8×16 concrete block (CMU or cinder block) actually measures 15-5/8 × 7-5/8 inches. Laid with a 3/8-inch mortar joint, each block occupies 16 × 8 inches (128 sq in, or 0.8889 sq ft). Dividing 144 sq in per square foot by 128 sq in gives the standard factor: 1.125 blocks per square foot.',
+    },
+    { type: 'formula', expression: 'Base Blocks = Net Wall Area (sq ft) × 1.125' },
+    { type: 'formula', expression: 'Order Quantity = Base Blocks × 1.05 (5% cut & waste allowance)' },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Quick answer: 10 × 8 ft concrete block wall',
+      body: 'A 10 ft long × 8 ft tall wall (80 sq ft) needs 80 × 1.125 = 90 base blocks. Adding 5% for corner cuts and breakage brings the order to 95 blocks and about 3 bags of 80 lb mortar.',
+    },
+    { type: 'heading', level: 2, id: 'worked-wall-example', text: 'Step-by-step wall calculation (with window deduction)' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Measure gross wall area: Length × Height (for example, 20 ft × 8 ft = 160 sq ft).',
+        'Subtract doors and windows (for example, one 3 × 4 ft window = 12 sq ft → 148 sq ft net area).',
+        'Multiply by 1.125 blocks/sq ft: 148 × 1.125 = 166.5 → 167 base blocks.',
+        'Add 5% to 10% for half-blocks and cuts: 167 × 1.05 = 176 concrete blocks.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'block-count-chart', text: 'Concrete block count chart by wall size' },
+    {
+      type: 'table',
+      headers: ['Wall size', 'Wall area (sq ft)', 'Base 8×8×16 blocks', 'With 5% waste', '80 lb mortar bags'],
+      rows: [
+        ['8 × 4 ft', '32', '36', '38', '1–2 bags'],
+        ['10 × 8 ft', '80', '90', '95', '3 bags'],
+        ['20 × 8 ft', '160', '180', '189', '6 bags'],
+        ['30 × 8 ft', '240', '270', '284', '9 bags'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'core-fill-and-mortar', text: 'Mortar bags & concrete core fill calculator math' },
+    {
+      type: 'paragraph',
+      text: 'Plan on roughly 3 bags of 80 lb Type S or Type N mortar per 100 standard 8×8×16 blocks (about 33 blocks per bag). If your wall or retaining wall requires solid concrete core fill around rebar, each 8-inch hollow block holds about 0.25 cubic feet (0.0093 yd³) of grout/concrete (about 25 cubic feet per 100 blocks, per NCMA TEK 9-4A) — roughly 4 bags of 80 lb concrete per 10 blocks, or about 0.93 cubic yards per 100 blocks.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'brick-mortar-calculator',
+      title: 'Calculate concrete blocks & mortar in our 3D Masonry Calculator',
+      body: 'Click the CMU Block (15⅝"×7⅝") preset in our Masonry Calculator to estimate block counts, mortar bags, and total wall cost with a live 3D model.',
+    },
+    { type: 'heading', level: 2, id: 'wall-layout-reinforcement-delivery', text: 'Planning a block wall: layout, reinforcement & delivery' },
+    {
+      type: 'paragraph',
+      text: 'A concrete block wall is laid in a running bond, with each course shifted half a block so vertical joints never line up. Start every corner with a full block and mark the wall line on a concrete footing or a compacted gravel pad. For walls longer than 20 to 25 feet, plan control joints so shrinkage cracks form where you want them. Any wall taller than 4 feet, or any wall that holds back soil, needs reinforcement and often a permit.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Hollow garden walls: 8-inch CMU with vertical #4 rebar grouted every 4 feet and horizontal ladder wire in every second course.',
+        'Retaining walls: design for soil pressure with a reinforced footing below frost, a drainage gravel layer, and weep holes near the base.',
+        'Fence and privacy walls: add pilasters every 8 to 12 feet because slender walls crack in wind.',
+        'Before ordering, confirm block type (load-bearing, lightweight, or split-face) and whether cells will be grouted.',
+        'Ask for the pallet count: a standard pallet holds 72 to 90 blocks, and 100 blocks weigh roughly 3,500 to 4,000 lb.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Retaining walls are not fence walls',
+      body: 'Soil and water push sideways. A retaining wall needs an engineered footing, drainage stone, and weep holes; copying a garden wall design can lead to collapse and repair costs that exceed the original build.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Deliver blocks as close to the work area as possible, but keep the pallet on firm ground so it does not sink. Stack extra blocks no more than four high, and keep them dry if you plan to use surface-bonded mortar. Check the first course with a level in both directions before the mortar sets, because every later course follows it.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'How many 8×8×16 cinder blocks are in a square foot?',
+          answer: 'With standard 3/8-inch mortar joints, there are exactly 1.125 concrete blocks per square foot (9 blocks per 8 sq ft).',
+        },
+        {
+          question: 'How many concrete blocks come on a pallet?',
+          answer: 'A standard US pallet holds 72 to 90 hollow 8×8×16 CMU blocks depending on manufacturer and block weight.',
+        },
+        {
+          question: 'How many 8×8×16 blocks do I need for 100 square feet?',
+          answer: 'Multiply 100 sq ft by 1.125 blocks per sq ft to get 112.5 base blocks, then add 5% for cuts and breakage: order 119 blocks (about 2 pallets).',
+        },
+        {
+          question: 'How much does one 8×8×16 concrete block weigh?',
+          answer: 'A hollow block weighs about 35 to 40 lb. Filling the core with concrete grout adds roughly 30 to 35 lb per block, which matters when planning a truck, pallet jack, or wall footing.',
+        },
+      ],
+    },
+  ],
+};
+
+const slabCostEs: ArticleTranslation = {
+  imageAlt: 'Losa de cochera de concreto y tabla comparativa de costos por pie cuadrado y yarda cúbica',
+  ogImageAlt: 'Losa de cochera de concreto y tabla comparativa de costos por pie cuadrado y yarda cúbica',
+  title: 'Guía de costos de losas y cocheras de concreto: precio por pie² y yarda³',
+  description:
+    'Calcula cuánto cuesta una losa o cochera de concreto en EE. UU.: precio del premezclado por yarda ($140–$185), mano de obra ($6–$12/sq ft) y tabla de precios.',
+  excerpt:
+    'Desglose real de costos de concreto por yarda cúbica y por pie cuadrado instalado para losas 10×10, patios 12×12 y cocheras 20×20.',
+  readingTimeMinutes: 5,
+  blocks: [
+    { type: 'heading', level: 2, id: 'average-slab-cost', text: 'Cuánto cuesta una losa o cochera de concreto en EE. UU.' },
+    {
+      type: 'paragraph',
+      text: 'En EE. UU., una losa estándar de 4 pulgadas instalada con acabado liso o escobillado cuesta entre $6 y $12 USD por pie cuadrado (material + mano de obra). Si compras solo el concreto premezclado para hacerlo tú mismo, el precio suele ubicarse entre $140 y $185 USD por yarda cúbica.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Presupuesto rápido de referencia',
+      body: 'Base de 10 × 10 ft (4 in): $190–$250 solo concreto o $750–$1200 instalado. Cochera de 20 × 20 ft (4–6 in): $800–$1500 solo concreto o $3200–$6000 instalado.',
+    },
+    { type: 'heading', level: 2, id: 'material-vs-installed', text: 'Costo de material vs. losa instalada llave en mano' },
+    {
+      type: 'list',
+      items: [
+        'Concreto premezclado: $140–$185 USD por yarda cúbica (más $50–$150 de cargo por carga pequeña si pides menos de 3–5 yardas).',
+        'Sacos de 80 lb (proyectos pequeños): $6–$7 por saco (~$270–$315 por yarda cúbica equivalente).',
+        'Refuerzo y base: malla o varilla ($0,60–$1,20/sq ft) y cama de grava compactada ($1–$2/sq ft).',
+        'Acabados decorativos: estampado o color integral suma $4–$10 USD adicionales por pie cuadrado.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'cost-by-size-table', text: 'Tabla de costos estimados por tamaño de losa' },
+    {
+      type: 'table',
+      headers: ['Tamaño (4 in)', 'Área (sq ft)', 'Yardas (+10 %)', 'Solo material', 'Instalado ($6–$12/sq ft)'],
+      rows: [
+        ['10 × 10 ft', '100', '1,36 yd³', '$190–$250', '$750–$1200'],
+        ['12 × 12 ft', '144', '1,96 yd³', '$275–$365', '$900–$1750'],
+        ['20 × 10 ft', '200', '2,72 yd³', '$380–$505', '$1200–$2400'],
+        ['20 × 20 ft', '400', '5,43 yd³', '$760–$1005', '$2400–$4800'],
+      ],
+    },
+    { type: 'calculator-cta', view: 'concrete-slab-calculator', title: 'Calcula el costo exacto de tu losa en 3D', body: 'Activa la estimación de costo en la calculadora para multiplicar yardas por el precio de tu proveedor.' },
+    { type: 'heading', level: 2, id: 'ways-to-save', text: 'Cómo ahorrar sin sacrificar resistencia' },
+    {
+      type: 'list',
+      items: [
+        'Compacta y nivela tú mismo la grava antes de que llegue el camión para evitar pedir volumen extra por desnivel.',
+        'Agrupa vaciados (por ejemplo patio + banqueta el mismo día) para superar el mínimo del camión y evitar recargos.',
+        'Mantén 4 pulgadas en patios peatonales y reserva 5–6 pulgadas con varilla solo para zonas de vehículos.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'quotes-permits-hidden-costs', text: 'Permisos, presupuestos y costos ocultos antes de colar' },
+    {
+      type: 'paragraph',
+      text: 'Los presupuestos escritos para la misma losa pueden variar 30% o más, así que compara partida por partida y no solo el total. Pide a cada contratista detallar preparación de base, cimbras, refuerzo, espesor y resistencia del concreto, acabado y limpieza. Un presupuesto bajo suele omitir nivelación, retiro del concreto viejo o el cargo de bomba, y esos extras aparecen después como cargos adicionales.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Permisos: muchas ciudades los exigen para cocheras, patios unidos a la casa y losas que soportan estructuras; las plataformas pequeñas separadas suelen estar exentas. Presupuesta $50 a $300 cuando se requiera.',
+        'Camión bomba: $400 a $800 cuando el camión no alcanza con su canal de descarga.',
+        'Retiro de losa vieja: $1 a $3 por pie cuadrado, más tarifas del relleno sanitario.',
+        'Bordes engrosados, zapatas, escalones o cenefa estampada aumentan material y mano de obra.',
+        'Suelos blandos o de relleno pueden exigir excavación y sustitución por grava antes del colado.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Por qué varían tanto los precios',
+      body: 'El costo depende del precio local del concreto premezclado, combustible, disponibilidad de cuadrillas y acceso a la obra. Usa estos rangos como guía y confirma con dos o tres proveedores y contratistas locales.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Programa el colado en clima templado cuando puedas; muchas mezclas se colocan bien entre 50°F y 80°F. El calor acelera el fraguado y puede requerir retardante o empezar temprano, mientras que el frío exige agua caliente, mantas y costo extra. Confirma también quién llama al 811 para marcar servicios antes de excavar.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuánto cuesta una losa de concreto de 10×10?',
+          answer: 'Una losa de 10×10 a 4 pulgadas requiere unas 1,36 yardas cúbicas (con 10 % de merma): entre $190 y $250 de material o $750–$1200 instalada profesionalmente.',
+        },
+        {
+          question: '¿Cuánto sube el precio pasar de 4 a 6 pulgadas?',
+          answer: 'Pasar de 4 a 6 pulgadas aumenta el volumen de concreto en un 50 % exacto, lo que suele sumar entre $2 y $4 por pie cuadrado al presupuesto.',
+        },
+        {
+          question: '¿Una cochera de concreto es más barata que una de asfalto?',
+          answer: 'El asfalto cuesta normalmente $3 a $7 por pie cuadrado instalado y el concreto $6 a $12, pero el concreto dura más y exige menos mantenimiento. En 25 a 30 años, el concreto suele ser el costo total más bajo.',
+        },
+        {
+          question: '¿Necesito permiso para una losa de concreto?',
+          answer: 'Depende del tamaño y del uso. Las cocheras, plataformas estructurales y patios unidos a la casa suelen requerir permiso; las plataformas pequeñas separadas pueden no necesitarlo. Llama al departamento de construcción local antes de pedir concreto.',
+        },
+        {
+          question: '¿Cuánto cuesta una losa de concreto de 20×20 pies?',
+          answer: 'Una losa de 20×20 pies a 4 pulgadas de espesor necesita 5,43 yardas cúbicas con 10% de desperdicio: entre $760 y $1,005 solo de material premezclado, o entre $2,400 y $4,800 instalada por un profesional.',
+        },
+      ],
+    },
+  ],
+};
+
+const slabCostPt: ArticleTranslation = {
+  imageAlt: 'Laje de garagem em concreto e comparativo de custos por pé quadrado e jarda cúbica',
+  ogImageAlt: 'Laje de garagem em concreto e comparativo de custos por pé quadrado e jarda cúbica',
+  title: 'Guia de custos de lajes e entradas de concreto: preço por m² e jarda',
+  description:
+    'Estime quanto custa uma laje ou entrada de concreto nos EUA: concreto usinado por jarda ($140–$185), mão de obra ($6–$12/sq ft) e tabela por tamanho.',
+  excerpt:
+    'Comparativo de preços entre material e obra instalada para lajes 10×10, pátios 12×12 e garagens 20×20.',
+  readingTimeMinutes: 5,
+  blocks: [
+    { type: 'heading', level: 2, id: 'average-slab-cost', text: 'Quanto custa uma laje ou entrada de concreto' },
+    {
+      type: 'paragraph',
+      text: 'Nos EUA, uma laje padrão de 4 polegadas instalada custa em média de US$ 6 a US$ 12 por pé quadrado (material + mão de obra). Comprando apenas o concreto usinado, o valor fica em torno de US$ 140 a US$ 185 por jarda cúbica.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Resumo de orçamento rápido',
+      body: 'Base 10 × 10 ft (4 pol): US$ 190–250 só material ou US$ 750–1200 instalada. Garagem 20 × 20 ft: US$ 760–1500 só concreto ou US$ 2400–6000 instalada.',
+    },
+    { type: 'heading', level: 2, id: 'material-vs-installed', text: 'Custo apenas do material vs. obra instalada' },
+    {
+      type: 'list',
+      items: [
+        'Concreto usinado: US$ 140–185 por jarda cúbica (além de taxa de entrega fracionada abaixo de 3–5 jardas).',
+        'Sacos de 80 lb: cerca de US$ 6–7 por saco (equivalente a US$ 270–315 por jarda cúbica).',
+        'Armação e sub-base: tela/vergalhão (US$ 0,60–1,20/sq ft) e brita compactada (US$ 1–2/sq ft).',
+        'Acabamento estampado ou colorido: adiciona US$ 4–10 por pé quadrado.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'cost-by-size-table', text: 'Tabela de custos por tamanho de laje (4 pol)' },
+    {
+      type: 'table',
+      headers: ['Tamanho (4 pol)', 'Área (sq ft)', 'Jardas (+10%)', 'Só material', 'Instalado ($6–$12/sq ft)'],
+      rows: [
+        ['10 × 10 ft', '100', '1,36 yd³', '$190–$250', '$750–$1200'],
+        ['12 × 12 ft', '144', '1,96 yd³', '$275–$365', '$900–$1750'],
+        ['20 × 10 ft', '200', '2,72 yd³', '$380–$505', '$1200–$2400'],
+        ['20 × 20 ft', '400', '5,43 yd³', '$760–$1005', '$2400–$4800'],
+      ],
+    },
+    { type: 'calculator-cta', view: 'concrete-slab-calculator', title: 'Calcule o custo da sua laje na calculadora 3D', body: 'Ative a estimativa de custo na calculadora para multiplicar o volume pelo preço do seu fornecedor.' },
+    { type: 'heading', level: 2, id: 'ways-to-save', text: 'Como economizar mantendo a qualidade' },
+    {
+      type: 'list',
+      items: [
+        'Nivele e compacte a brita antes da entrega para evitar desperdício de concreto em buracos.',
+        'Combine concretagens no mesmo dia para atingir o volume mínimo do caminhão sem taxas extras.',
+        'Use 4 polegadas em calçadas e pátios e 5–6 polegadas apenas onde passam veículos.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'quotes-permits-hidden-costs', text: 'Alvarás, orçamentos e custos ocultos antes de concretar' },
+    {
+      type: 'paragraph',
+      text: 'Orçamentos para a mesma laje podem variar 30% ou mais; compare item por item. Peça a discriminação de preparo da base, fôrmas, armadura, espessura e resistência do concreto, acabamento e limpeza. O preço baixo costuma omitir terraplenagem, remoção do concreto antigo ou taxa de bomba, que aparecem depois como aditivos.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Alvará: muitas cidades exigem para garagens, pátios ligados à casa e lajes que suportam estruturas; pequenas plataformas isoladas frequentemente são isentas. Reserve de $50 a $300 quando exigido.',
+        'Bomba de concreto: $400 a $800 quando o caminhão não alcança com a calha.',
+        'Remoção de laje antiga: $1 a $3 por pé quadrado, mais taxa de entulho.',
+        'Bordas engrossadas, sapatas, degraus ou faixa estampada aumentam material e mão de obra.',
+        'Solo mole ou aterro pode exigir escavação e substituição por brita.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Por que os preços variam tanto',
+      body: 'O custo depende do concreto usinado local, diesel, disponibilidade de equipes e acesso à obra. Use os valores como referência e confirme com dois ou três fornecedores locais.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Agende a concretagem em clima ameno, entre 10°C e 27°C. Calor acelera a pega e pode exigir retardador ou início pela manhã; frio exige água aquecida e mantas, com custo extra. Confirme também quem aciona o serviço de marcação de redes antes da escavação.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quanto custa uma laje de concreto 10×10?',
+          answer: 'Uma laje 10×10 de 4 pol usa cerca de 1,36 jarda cúbica (com 10% de perda): cerca de US$ 190–250 em material ou US$ 750–1200 instalada.',
+        },
+        {
+          question: 'Quanto aumenta o custo ao passar de 4 para 6 polegadas?',
+          answer: 'Aumentar de 4 para 6 pol eleva o volume de concreto em 50%, somando cerca de US$ 2–4 por pé quadrado.',
+        },
+        {
+          question: 'Garagem de concreto é mais barata que asfalto?',
+          answer: 'O asfalto custa cerca de $3 a $7 por pé quadrado instalado e o concreto $6 a $12, mas dura mais e exige menos manutenção. Em 25 a 30 anos, o concreto costuma ser mais econômico.',
+        },
+        {
+          question: 'Preciso de alvará para uma laje de concreto?',
+          answer: 'Depende do tamanho e do uso. Garagens, bases estruturais e pátios ligados à casa costumam exigir; pequenas plataformas isoladas podem ser isentas. Consulte a prefeitura antes de encomendar.',
+        },
+        {
+          question: 'Quanto custa uma laje de concreto de 20×20 pés?',
+          answer: 'Uma laje de 20×20 pés com 4 polegadas precisa de 5,43 jardas cúbicas com 10% de perda: cerca de $760 a $1 005 só de concreto usinado, ou $2 400 a $4 800 instalada por profissional.',
+        },
+      ],
+    },
+  ],
+};
+
+const slabCostFr: ArticleTranslation = {
+  imageAlt: 'Dalle d’allée en béton avec repères de prix au pied carré et à la verge cube',
+  ogImageAlt: 'Dalle d’allée en béton avec repères de prix au pied carré et à la verge cube',
+  title: 'Guide des coûts de dalle et allée en béton : prix au pi² et verge³',
+  description:
+    'Estimez le coût d’une dalle en béton en Amérique du Nord : toupie par verge ($140–$185), pose complète ($6–$12/pi²) et tableau par surface.',
+  excerpt:
+    'Détail des coûts matériau vs pose clé en main pour une dalle 10×10, terrasse 12×12 et entrée de garage 20×20.',
+  readingTimeMinutes: 5,
+  blocks: [
+    { type: 'heading', level: 2, id: 'average-slab-cost', text: 'Coût moyen d’une dalle ou allée en béton' },
+    {
+      type: 'paragraph',
+      text: 'En Amérique du Nord, une dalle de 4 pouces posée revient généralement entre 6 et 12 $ US par pied carré (matériaux et main-d’œuvre). Pour le béton prêt à l’emploi seul, comptez environ 140 à 185 $ US par verge cube.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Repères budgétaires rapides',
+      body: 'Dalle 10 × 10 pi (4 po) : 190–250 $ en matériau ou 750–1200 $ posée. Entrée 20 × 20 pi : 760–1500 $ en matériau ou 2400–6000 $ posée.',
+    },
+    { type: 'heading', level: 2, id: 'material-vs-installed', text: 'Matériau seul vs dalle posée par un pro' },
+    {
+      type: 'list',
+      items: [
+        'Béton en toupie : 140–185 $ US / vg³ (plus frais de petit chargement sous 3 à 5 verges).',
+        'Sacs de 80 lb : environ 6–7 $ par sac (~270–315 $ par verge cube équivalente).',
+        'Armature et assise : treillis ou barres (0,60–1,20 $/pi²) et gravier compacté (1–2 $/pi²).',
+        'Finition décorative : béton estampé ou teinté ajoute 4–10 $ US par pied carré.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'cost-by-size-table', text: 'Tableau des coûts par taille de dalle (4 po)' },
+    {
+      type: 'table',
+      headers: ['Dimensions (4 po)', 'Surface (pi²)', 'Verges (+10 %)', 'Matériau seul', 'Posée ($6–$12/pi²)'],
+      rows: [
+        ['10 × 10 pi', '100', '1,36 vg³', '$190–$250', '$750–$1200'],
+        ['12 × 12 pi', '144', '1,96 vg³', '$275–$365', '$900–$1750'],
+        ['20 × 10 pi', '200', '2,72 vg³', '$380–$505', '$1200–$2400'],
+        ['20 × 20 pi', '400', '5,43 vg³', '$760–$1005', '$2400–$4800'],
+      ],
+    },
+    { type: 'calculator-cta', view: 'concrete-slab-calculator', title: 'Estimez le coût exact de votre dalle en 3D', body: 'Activez le module de coût dans notre calculateur pour multiplier le volume par votre tarif local.' },
+    { type: 'heading', level: 2, id: 'ways-to-save', text: 'Comment réduire le budget sans perdre en solidité' },
+    {
+      type: 'list',
+      items: [
+        'Nivelez et compactez le gravier vous-même avant la livraison afin d’éviter toute surconsommation.',
+        'Regroupez terrasse et allée dans une seule livraison pour éviter les frais de petit volume.',
+        'Gardez 4 pouces pour les zones piétonnes et 5–6 pouces armés uniquement pour les véhicules.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'quotes-permits-hidden-costs', text: 'Permis, devis et coûts cachés avant de couler' },
+    {
+      type: 'paragraph',
+      text: 'Pour une même dalle, les devis écrits varient de 30 % ou plus : comparez ligne par ligne. Demandez le détail du terrassement, du coffrage, des armatures, de l’épaisseur et de la résistance du béton, de la finition et du nettoyage. Un devis bas omet souvent le nivellement, l’évacuation de l’ancienne dalle ou la pompe, facturés ensuite en avenants.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Permis : souvent exigé pour allées carrossables, terrasses attenantes et dalles portant une structure ; les petites dalles isolées sont parfois dispensées. Prévoir 50 à 300 $ si nécessaire.',
+        'Pompe à béton : 400 à 800 $ quand le camion n’atteint pas la zone avec sa goulotte.',
+        'Démolition de l’ancienne dalle : 1 à 3 $ par pied carré, plus frais de décharge.',
+        'Nervures, semelles, marches ou bordure imprimée augmentent matériaux et main-d’œuvre.',
+        'Un sol mou ou remblayé peut exiger excavation et remplacement par du gravier.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Pourquoi les prix varient autant',
+      body: 'Le coût dépend du béton local, du carburant, des équipes disponibles et de l’accès. Utilisez ces fourchettes comme repère puis confirmez avec deux ou trois fournisseurs locaux.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Coulez par temps doux, idéalement entre 50 °F et 80 °F. La chaleur accélère la prise et peut imposer un retardateur ou un départ matinal ; le gel exige eau chaude et couvertures, donc un surcoût. Vérifiez aussi qui fait repérer les réseaux avant les travaux.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Combien coûte une dalle de béton de 10×10 pi ?',
+          answer: 'Une dalle de 10×10 à 4 po demande 1,36 verge cube (avec 10 % de perte) : environ 190–250 $ en béton seul ou 750–1200 $ posée.',
+        },
+        {
+          question: 'Quel surcoût pour passer de 4 à 6 pouces ?',
+          answer: 'Passer à 6 po augmente le volume de béton de 50 %, soit environ 2 à 4 $ US supplémentaires par pied carré.',
+        },
+        {
+          question: 'Une allée en béton coûte-t-elle moins cher qu’en asphalte ?',
+          answer: 'L’asphalte coûte environ 3 à 7 $ par pied carré posé, le béton 6 à 12 $, mais il dure plus longtemps avec moins d’entretien. Sur 25 à 30 ans, le béton revient souvent moins cher.',
+        },
+        {
+          question: 'Faut-il un permis pour une dalle béton ?',
+          answer: 'Cela dépend de la taille et de l’usage. Allées carrossables, dalles porteuses et terrasses attenantes en demandent souvent un ; les petites dalles isolées peuvent en être dispensées. Renseignez-vous auprès de la mairie.',
+        },
+        {
+          question: 'Combien coûte une dalle béton de 20 × 20 pieds ?',
+          answer: 'Une dalle de 20 × 20 pieds sur 4 pouces demande 5,43 verges cubes avec 10 % de perte : environ 760 à 1 005 $ de béton prêt à l’emploi seul, ou 2 400 à 4 800 $ posée par un professionnel.',
+        },
+      ],
+    },
+  ],
+};
+
+const slabCostDe: ArticleTranslation = {
+  imageAlt: 'Beton-Einfahrtsplatte mit US-Kostenrichtwerten pro Quadratfuß und Kubikyard',
+  ogImageAlt: 'Beton-Einfahrtsplatte mit US-Kostenrichtwerten pro Quadratfuß und Kubikyard',
+  title: 'Betonplatten- & Einfahrtskosten: Preis pro Quadratfuß & Kubikyard',
+  description:
+    'Was kostet eine Betonplatte oder Einfahrt in den USA? Transportbeton (140–185 $/yd³), Einbau (6–12 $/sq ft) und Kostenübersicht nach Größe.',
+  excerpt:
+    'Material- vs. Einbaukosten für 10×10-Fundamente, 12×12-Terrassen und 20×20-Einfahrten inklusive Zuschlägen und Spartipps.',
+  readingTimeMinutes: 5,
+  blocks: [
+    { type: 'heading', level: 2, id: 'average-slab-cost', text: 'Durchschnittskosten für Betonplatten & Einfahrten' },
+    {
+      type: 'paragraph',
+      text: 'Eine fachgerecht verlegte 4-Zoll-Betonplatte kostet in den USA typischerweise 6 bis 12 US-$ pro Quadratfuß (Material + Arbeit). Reiner Transportbeton liegt meist bei 140 bis 185 US-$ pro Kubikyard.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Schnelle Budget-Richtwerte',
+      body: '10 × 10 ft Platte (4 Zoll): 190–250 $ nur Beton oder 750–1200 $ eingebaut. 20 × 20 ft Einfahrt: 760–1500 $ nur Beton oder 2400–6000 $ komplett.',
+    },
+    { type: 'heading', level: 2, id: 'material-vs-installed', text: 'Reine Materialkosten vs. schlüsselfertiger Einbau' },
+    {
+      type: 'list',
+      items: [
+        'Transportbeton: 140–185 $ pro Kubikyard (zuzüglich Mindermengengebühr unter 3–5 yd³).',
+        '80-lb-Sackware: ca. 6–7 $ pro Sack (entspricht ~270–315 $ pro Kubikyard).',
+        'Bewehrung & Unterbau: Baustahlmatte/Bewehrung (0,60–1,20 $/sq ft) und verdichteter Schotter (1–2 $/sq ft).',
+        'Stempelbeton / Dekor: erhöht den Preis um 4–10 $ pro Quadratfuß.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'cost-by-size-table', text: 'Kostentabelle nach Plattengröße (4 Zoll Dicke)' },
+    {
+      type: 'table',
+      headers: ['Größe (4 Zoll)', 'Fläche (sq ft)', 'Kubikyard (+10 %)', 'Nur Material', 'Eingebaut ($6–$12/sq ft)'],
+      rows: [
+        ['10 × 10 ft', '100', '1,36 yd³', '$190–$250', '$750–$1200'],
+        ['12 × 12 ft', '144', '1,96 yd³', '$275–$365', '$900–$1750'],
+        ['20 × 10 ft', '200', '2,72 yd³', '$380–$505', '$1200–$2400'],
+        ['20 × 20 ft', '400', '5,43 yd³', '$760–$1005', '$2400–$4800'],
+      ],
+    },
+    { type: 'calculator-cta', view: 'concrete-slab-calculator', title: 'Betonkosten direkt im 3D-Rechner ermitteln', body: 'Aktivieren Sie die Kostenschätzung, um Bestellvolumen und Lieferantenpreis sofort zu berechnen.' },
+    { type: 'heading', level: 2, id: 'ways-to-save', text: 'So sparen Sie ohne Qualitätseinbußen' },
+    {
+      type: 'list',
+      items: [
+        'Schotterbett selbst sauber abziehen und verdichten, damit keine Mehrkubikmeter durch Unebenheiten anfallen.',
+        'Mehrere Teilflächen am selben Tag gießen, um Mindermengenzuschläge zu vermeiden.',
+        'Gehwege bei 4 Zoll belassen und nur befahrene Einfahrten mit 5–6 Zoll und Bewehrung ausführen.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'quotes-permits-hidden-costs', text: 'Genehmigungen, Angebote und versteckte Kosten' },
+    {
+      type: 'paragraph',
+      text: 'Angebote für dieselbe Platte können um 30 % oder mehr abweichen; vergleichen Sie Position für Position. Lassen Sie Untergrundvorbereitung, Schalung, Bewehrung, Dicke und Festigkeit des Betons, Oberfläche und Reinigung einzeln auflisten. Günstige Angebote lassen oft Planieren, Abtransport der alten Platte oder Pumpenkosten weg, die später als Nachträge kommen.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Genehmigung: Städte verlangen sie häufig für Einfahrten, hausnahe Terrassen und Platten unter Bauwerken; kleine freistehende Flächen sind oft ausgenommen. 50 bis 300 $ einplanen.',
+        'Betonpumpe: 400 bis 800 $, wenn der Mischer die Fläche mit der Rutsche nicht erreicht.',
+        'Abbruch alter Platten: 1 bis 3 $ pro Quadratfuß plus Deponiekosten.',
+        'Verstärkte Ränder, Fundamente, Stufen oder Stempelmuster erhöhen Material und Arbeit.',
+        'Weicher oder aufgefüllter Boden kann Austausch gegen Kies erfordern.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Warum die Preise so schwanken',
+      body: 'Der Preis hängt von lokalem Transportbeton, Treibstoff, verfügbaren Teams und Zugang ab. Nutzen Sie die Spannen als Orientierung und fragen Sie zwei bis drei lokale Anbieter.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Planen Sie bei mildem Wetter, idealerweise 10 bis 27 °C. Hitze beschleunigt das Erstarren und erfordert Verzögerer oder frühen Start; Frost braucht warmes Wasser und Abdeckung und kostet mehr. Klären Sie auch, wer vor dem Aushub Leitungen markieren lässt.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Was kostet eine 10×10-Betonplatte?',
+          answer: 'Bei 4 Zoll Dicke benötigt eine 10×10-Platte rund 1,36 Kubikyard (inkl. 10 % Reserve): etwa 190–250 $ für Beton oder 750–1200 $ komplett verlegt.',
+        },
+        {
+          question: 'Wie viel teurer sind 6 Zoll statt 4 Zoll Dicke?',
+          answer: '6 Zoll erfordern genau 50 % mehr Beton, was etwa 2–4 $ pro Quadratfuß Mehrkosten bedeutet.',
+        },
+        {
+          question: 'Ist eine Betoneinfahrt günstiger als Asphalt?',
+          answer: 'Asphalt kostet etwa 3 bis 7 $ pro Quadratfuß, Beton 6 bis 12 $, hält aber länger und braucht weniger Pflege. Über 25 bis 30 Jahre ist Beton oft insgesamt günstiger.',
+        },
+        {
+          question: 'Brauche ich eine Genehmigung für eine Betonplatte?',
+          answer: 'Das hängt von Größe und Nutzung ab. Einfahrten, tragende Platten und hausnahe Terrassen brauchen oft eine Genehmigung; kleine freistehende Flächen manchmal nicht. Fragen Sie vor der Bestellung beim Bauamt nach.',
+        },
+        {
+          question: 'Was kostet eine Betonplatte von 20 × 20 Fuß?',
+          answer: 'Eine Platte von 20 × 20 Fuß in 4 Zoll Dicke braucht 5,43 Kubikyard mit 10 % Reserve: etwa 760 bis 1 005 $ nur für Transportbeton oder 2 400 bis 4 800 $ schlüsselfertig verlegt.',
+        },
+      ],
+    },
+  ],
+};
+
+const slabCostArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'concrete-slab-cost-guide',
+  slug: 'concrete-slab-and-driveway-cost-guide',
+  category: 'concrete',
+  title: 'Concrete Slab & Driveway Cost Guide: Price Per Sq Ft & Yard',
+  description:
+    'Estimate concrete slab, pad, and driveway costs: ready-mix price per cubic yard ($140–$185), installed cost per sq ft ($6–$12), and size-by-size chart.',
+  excerpt:
+    'Compare ready-mix material costs vs. installed contractor pricing ($6–$12/sq ft) for 10×10 pads, 12×12 patios, and 20×20 driveways, plus tips to avoid short-load fees.',
+  publishedAt: '2026-12-16',
+  readingTimeMinutes: 2,
+  image: SLAB_COST_HERO_IMAGE,
+  ogImage: SLAB_COST_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['concrete-slab-calculator'],
+  relatedArticleSlugs: ['how-to-calculate-yards-of-concrete', 'how-much-concrete-do-i-need-for-a-10x10-slab'],
+  localized: { es: slabCostEs, pt: slabCostPt, fr: slabCostFr, de: slabCostDe },
+  blocks: [
+    { type: 'heading', level: 2, id: 'average-slab-cost', text: 'Average concrete slab, pad & driveway cost' },
+    {
+      type: 'paragraph',
+      text: 'In the United States, a professionally poured 4-inch concrete slab or patio pad typically costs $6 to $12 per square foot installed (including grading, formwork, concrete, and a broom finish). If you only buy ready-mix concrete for a DIY pour, expect $140 to $185 per cubic yard.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Quick cost benchmarks by project',
+      body: '10 × 10 ft pad (4 in): $190–$250 ready-mix material or $750–$1,200 installed. 20 × 20 ft driveway (4–6 in): $760–$1,500 ready-mix material or $2,400–$6,000 installed.',
+    },
+    { type: 'heading', level: 2, id: 'material-vs-installed', text: 'Material-only vs. installed concrete slab cost' },
+    {
+      type: 'list',
+      items: [
+        'Ready-mix concrete delivery: $140–$185 per cubic yard, plus a $50–$150 short-load fee if ordering under 3 to 5 yards.',
+        'Bagged 80 lb concrete (for small pads under 1.5 yd³): $6–$7 per bag (~$270–$315 per cubic yard equivalent).',
+        'Rebar / wire mesh & gravel base: add $0.60–$1.20/sq ft for steel reinforcement and $1–$2/sq ft for a 4-inch compacted stone subbase.',
+        'Decorative finishes: stamped, colored, or exposed aggregate concrete typically adds $4–$10/sq ft.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'cost-by-size-table', text: 'Concrete slab cost chart by dimensions (4 in thick)' },
+    {
+      type: 'table',
+      headers: ['Slab / pad size', 'Area (sq ft)', 'Yards (+10% waste)', 'Material only', 'Installed ($6–$12/sq ft)'],
+      rows: [
+        ['10 × 10 ft', '100', '1.36 yd³', '$190–$250', '$750–$1,200'],
+        ['12 × 12 ft', '144', '1.96 yd³', '$275–$365', '$900–$1,750'],
+        ['20 × 10 ft', '200', '2.72 yd³', '$380–$505', '$1,200–$2,400'],
+        ['20 × 20 ft', '400', '5.43 yd³', '$760–$1,005', '$2,400–$4,800'],
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calculate your exact concrete slab cost in 3D',
+      body: 'Enter your slab dimensions and check "Estimate Material Cost" to multiply total cubic yards (with waste) by your local supplier price.',
+    },
+    { type: 'heading', level: 2, id: 'ways-to-save', text: 'How to lower your concrete slab cost safely' },
+    {
+      type: 'list',
+      items: [
+        'Prep and compact the gravel base accurately yourself so uneven low spots do not eat extra concrete.',
+        'Combine a patio pad and walkway into a single pour to clear minimum truckload thresholds and avoid short-load fees.',
+        'Use 4 inches for walkways and shed pads, reserving 5–6 inch reinforced pours for driveways and heavy vehicles.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'quotes-permits-hidden-costs', text: 'Permits, quotes & hidden costs to check before you pour' },
+    {
+      type: 'paragraph',
+      text: 'Written quotes for the same slab can differ by 30% or more, so compare line by line rather than by the final number. Ask each contractor to list base preparation, formwork, reinforcement, concrete thickness and strength, finish, and cleanup separately. A low quote often leaves out grading, hauling away old concrete, or a pump fee, and those extras appear later as change orders.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Permits: many cities require a permit for driveways, patios attached to a house, and any slab that supports a structure; small detached pads are often exempt. Budget $50 to $300 where a permit is required.',
+        'Pump truck: $400 to $800 when the truck cannot reach the pour area with its chute.',
+        'Old slab removal: $1 to $3 per square foot, plus dump fees.',
+        'Thickened edges, footings, steps, or a stamped border add to both material and labor.',
+        'Soil problems such as soft clay or fill may require excavation and gravel replacement before the pour.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Why concrete prices vary so much',
+      body: 'Concrete cost depends on local ready-mix prices, fuel surcharges, crew availability, and access to the site. Use the ranges here as a planning guide, then confirm with two or three local suppliers and contractors.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Schedule the pour for mild weather when possible; most mixes place well between 50°F and 80°F. Hot weather speeds up setting and may need a retarder or an early-morning start, while freezing weather requires heated water, blankets, and extra cost. Also confirm who is responsible for calling 811 to mark utility lines before excavation.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'How much does a 10×10 concrete slab cost?',
+          answer: 'A 10×10 slab at 4 inches thick uses 1.36 cubic yards (with 10% waste): roughly $190–$250 for ready-mix material only, or $750–$1,200 professionally installed.',
+        },
+        {
+          question: 'How much more does a 6-inch driveway cost than a 4-inch slab?',
+          answer: 'Stepping up from 4 to 6 inches increases concrete volume by exactly 50%, adding roughly $2 to $4 per square foot to total project cost.',
+        },
+        {
+          question: 'Is a concrete driveway cheaper than asphalt?',
+          answer: 'Asphalt usually costs $3 to $7 per square foot installed and concrete $6 to $12, but concrete lasts longer with less maintenance. Over 25 to 30 years, concrete is often the lower total cost.',
+        },
+        {
+          question: 'Do I need a permit for a concrete slab?',
+          answer: 'It depends on size and use. Driveways, structural pads, and patios attached to a house often need a permit, while small detached pads may not. Call your local building department before you order concrete.',
+        },
+        {
+          question: 'How much does a 20×20 concrete slab cost?',
+          answer: 'A 20×20 ft slab at 4 inches thick needs 5.43 cubic yards with 10% waste: about $760 to $1,005 for ready-mix material only, or $2,400 to $4,800 professionally installed.',
+        },
+      ],
+    },
+  ],
+};
+
+const sonotubeEs: ArticleTranslation = {
+  imageAlt: 'Corte de pilares cilíndricos Sonotube de 8, 10 y 12 pulgadas junto a zapata corrida con varilla',
+  ogImageAlt: 'Corte de pilares cilíndricos Sonotube de 8, 10 y 12 pulgadas junto a zapata corrida con varilla',
+  title: 'Calculadora de Sonotube y zapatas de concreto: pilares, profundidad y sacos',
+  description:
+    'Calcula el concreto y los sacos de 60 y 80 lb para tubos Sonotube de 8, 10 y 12 pulgadas y zapatas corridas con nuestra fórmula cilíndrica y tabla.',
+  excerpt:
+    'Volumen por pie de altura para Sonotubes de 8, 10 y 12 pulgadas, cálculo de zapatas corridas de cimentación y consejos sobre línea de heladas.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'sonotube-formula', text: 'Fórmula de concreto para tubos Sonotube (pilares)' },
+    {
+      type: 'paragraph',
+      text: 'Un tubo Sonotube es un cilindro. Multiplica π (3,1416) por el radio al cuadrado (la mitad del diámetro) y por la profundidad del pilar para obtener el volumen:',
+    },
+    { type: 'formula', expression: 'Volumen (ft³) = π × (Radio (in)²) × Profundidad (in) ÷ 1728' },
+    { type: 'formula', expression: 'Sacos de 80 lb = Volumen (ft³) ÷ 0,60' },
+    { type: 'heading', level: 2, id: 'trench-footing-formula', text: 'Cómo calcular zapatas corridas de cimentación' },
+    {
+      type: 'paragraph',
+      text: 'Para una zapata corrida rectangular (como cimentación de muro o cochera), multiplica Largo × Ancho × Profundidad en pies y divide entre 27: por ejemplo, 40 ft × 1,5 ft (18 in) × 1 ft (12 in) = 60 ft³ ÷ 27 = 2,22 yd³ (2,44 yd³ con 10 % de merma).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calcula zapatas rectangulares al instante en la calculadora 3D',
+      body: 'Introduce largo, ancho y altura de la zapata como espesor para obtener yardas y sacos.',
+    },
+    { type: 'heading', level: 2, id: 'sonotube-bag-chart', text: 'Tabla de sacos por diámetro de Sonotube (4 pies de profundidad)' },
+    {
+      type: 'table',
+      headers: ['Diámetro', 'ft³ por pie de alto', 'Volumen a 4 ft', 'Sacos 80 lb (4 ft)', 'Sacos 60 lb (4 ft)'],
+      rows: [
+        ['8 in', '0,35 ft³', '1,40 ft³', '3 sacos', '4 sacos'],
+        ['10 in', '0,55 ft³', '2,18 ft³', '4 sacos', '5 sacos'],
+        ['12 in', '0,79 ft³', '3,14 ft³', '6 sacos', '7 sacos'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'frost-depth-and-rebar', text: 'Profundidad de heladas y refuerzo con varilla' },
+    {
+      type: 'list',
+      items: [
+        'Excava siempre hasta quedar por debajo de la línea de heladas local (36–48 pulgadas en climas fríos) para evitar levantamientos.',
+        'Coloca 2 a 4 varillas verticales del #4 en pilares de 10–12 in y dos varillas corridas del #4 en zapatas de cimentación.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'tube-sizing-and-pouring', text: 'Elegir diámetro de Sonotube, arriostrar y colar' },
+    {
+      type: 'paragraph',
+      text: 'Los tubos Sonotube se venden en diámetros de 8, 10, 12, 14 y 16 pulgadas. Para un poste de 4×4, un tubo de 10 o 12 pulgadas deja suficiente concreto alrededor del poste y la varilla; un poste de 6×6 suele pedir tubo de 12 pulgadas. Cava el hoyo más ancho que el tubo para poder rellenar y arriostrar, y apoya el fondo sobre una capa firme de grava. Deja la parte superior del tubo sobre el nivel del suelo para que la madera nunca quede en tierra húmeda.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Consulta la profundidad de congelación local y entierra el pilar al menos 6 pulgadas por debajo, o más si lo exige tu departamento de construcción.',
+        'Arriostra el tubo a plomo en dos direcciones con estacas y tornillos o cinchos antes de colar.',
+        'Vierte por capas de 12 a 18 pulgadas y golpea cada capa con una varilla para sacar el aire y evitar huecos.',
+        'Deja 2 a 3 pulgadas de tubo sobre el nivel previsto de concreto y luego enrasa la superficie o dale una ligera pendiente.',
+        'Fija una base metálica para poste en el concreto fresco o anclada al pilar curado para que la madera quede sobre el agua.',
+        'Espera al menos 24 a 48 horas antes de cargar y respeta el tiempo de curado del saco para la resistencia completa.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'La profundidad de congelación la fija tu código local',
+      body: 'Va de menos de 12 pulgadas en zonas cálidas del sur a 48 pulgadas o más en estados del norte. Pregunta al departamento de construcción local la profundidad requerida antes de cortar el tubo o pedir concreto.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Para estimar una terraza completa, multiplica el volumen por pilar por el número de pilares y suma 10% por desperdicio y fondos irregulares. El volumen crece con el cuadrado del diámetro: un tubo de 12 pulgadas contiene unas 2,25 veces más concreto por pie que uno de 8 pulgadas. Pide los sacos después de confirmar diámetro, profundidad y cantidad.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuántos sacos de concreto lleva un Sonotube de 12 pulgadas por 4 pies?',
+          answer: 'Un tubo de 12 pulgadas y 4 pies (48 in) contiene 3,14 ft³ de concreto, equivalentes a 6 sacos de 80 lb o 7 sacos de 60 lb.',
+        },
+        {
+          question: '¿Cuántos sacos lleva un Sonotube de 8 pulgadas por 4 pies?',
+          answer: 'Un tubo de 8 pulgadas y 4 pies necesita 1,40 ft³ de concreto: 3 sacos de 80 lb o 4 sacos de 60 lb.',
+        },
+        {
+          question: '¿Cuántos sacos de concreto para un Sonotube de 10 pulgadas y 4 pies de profundidad?',
+          answer: 'Un tubo de 10 pulgadas lleno 4 pies contiene unos 2,18 pies cúbicos, es decir 4 sacos de 80 lb o 5 sacos de 60 lb. Agrega un saco extra si el fondo del hoyo es irregular.',
+        },
+        {
+          question: '¿Puedo apoyar el poste de la terraza sobre un pilar de concreto en vez de enterrarlo?',
+          answer: 'Sí. Una base metálica anclada al pilar mantiene la madera arriba del concreto y lejos del agua estancada, lo que reduce la pudrición. Deja un pequeño drenaje y fija la base con los anclajes aprobados del fabricante.',
+        },
+      ],
+    },
+  ],
+};
+
+const sonotubePt: ArticleTranslation = {
+  imageAlt: 'Corte de tubulões Sonotube de 8, 10 e 12 polegadas ao lado de sapata corrida armada',
+  ogImageAlt: 'Corte de tubulões Sonotube de 8, 10 e 12 polegadas ao lado de sapata corrida armada',
+  title: 'Calculadora de Sonotube e sapatas de concreto: pilares e sacos',
+  description:
+    'Calcule o concreto e sacos de 60 e 80 lb para tubos Sonotube de 8, 10 e 12 polegadas e sapatas corridas com fórmula cilíndrica e tabela.',
+  excerpt:
+    'Volume por pé de altura para tubos de 8, 10 e 12 pol, cálculo de sapatas corridas e orientações sobre profundidade de geada e aço.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'sonotube-formula', text: 'Fórmula de concreto para tubos Sonotube (pilares)' },
+    {
+      type: 'paragraph',
+      text: 'Um tubo Sonotube é um cilindro: multiplique π (3,1416) pelo raio ao quadrado e pela altura preenchida para achar o volume exato:',
+    },
+    { type: 'formula', expression: 'Volume (ft³) = π × (Raio (in)²) × Profundidade (in) ÷ 1728' },
+    { type: 'formula', expression: 'Sacos de 80 lb = Volume (ft³) ÷ 0,60' },
+    { type: 'heading', level: 2, id: 'trench-footing-formula', text: 'Como calcular sapatas corridas de fundação' },
+    {
+      type: 'paragraph',
+      text: 'Para uma sapata retangular contínua, multiplique Comprimento × Largura × Altura em pés e divida por 27. Exemplo: 40 ft × 1,5 ft (18 in) × 1 ft (12 in) = 60 ft³ ÷ 27 = 2,22 yd³ (2,44 yd³ com 10% de perda).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calcule sapatas retangulares na calculadora 3D',
+      body: 'Insira comprimento, largura e altura da sapata para obter jardas e sacos instantaneamente.',
+    },
+    { type: 'heading', level: 2, id: 'sonotube-bag-chart', text: 'Tabela de sacos por diâmetro (4 pés de profundidade)' },
+    {
+      type: 'table',
+      headers: ['Diâmetro', 'ft³ por pé', 'Volume em 4 ft', 'Sacos 80 lb (4 ft)', 'Sacos 60 lb (4 ft)'],
+      rows: [
+        ['8 in', '0,35 ft³', '1,40 ft³', '3 sacos', '4 sacos'],
+        ['10 in', '0,55 ft³', '2,18 ft³', '4 sacos', '5 sacos'],
+        ['12 in', '0,79 ft³', '3,14 ft³', '6 sacos', '7 sacos'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'frost-depth-and-rebar', text: 'Profundidade e armadura de aço' },
+    {
+      type: 'list',
+      items: [
+        'Apoie sempre a base abaixo da linha de congelamento local (36–48 pol em regiões frias).',
+        'Utilize 2 a 4 barras verticais #4 nos pilares de 10–12 pol e duas barras contínuas #4 nas sapatas corridas.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'tube-sizing-and-pouring', text: 'Escolher diâmetro do Sonotube, escorar e concretar' },
+    {
+      type: 'paragraph',
+      text: 'Os tubos Sonotube vêm em diâmetros de 8, 10, 12, 14 e 16 polegadas. Para poste de 4×4, um tubo de 10 ou 12 polegadas deixa concreto suficiente ao redor do poste e da barra; poste de 6×6 pede tubo de 12 polegadas. Cave mais largo que o tubo para reaterrar e escorar, e apoie o fundo em brita firme. Deixe o topo do tubo acima do nível do solo para a madeira não ficar em terra úmida.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Confira a profundidade de congelamento local e enterre a base pelo menos 15 cm abaixo dela, ou mais se a prefeitura exigir.',
+        'Escore o tubo em prumo em duas direções com estacas e parafusos ou cintas antes de concretar.',
+        'Despeje em camadas de 30 a 45 cm e socade cada uma com haste para eliminar bolhas.',
+        'Deixe 5 a 8 cm de tubo acima do nível previsto e depois desempenhe a superfície levemente inclinada.',
+        'Fixe uma base metálica para poste no concreto fresco ou chumbada ao pilar curado.',
+        'Espere 24 a 48 horas antes de carregar e siga o tempo de cura do saco.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'A profundidade de congelamento vem do código local',
+      body: 'Varia de menos de 30 cm em regiões quentes a 1,2 m ou mais em regiões frias. Pergunte à prefeitura antes de cortar o tubo ou encomendar concreto.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Para estimar o deck, multiplique o volume por pilar pelo número de pilares e acrescente 10% para perdas e fundos irregulares. O volume cresce com o quadrado do diâmetro: um tubo de 12 polegadas contém cerca de 2,25 vezes mais concreto por pé que um de 8 polegadas. Encomende os sacos após confirmar diâmetro, profundidade e quantidade.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quantos sacos vão em um Sonotube de 12 pol por 4 pés?',
+          answer: 'Um tubo de 12 pol com 4 ft de altura exige 3,14 ft³ de concreto — cerca de 6 sacos de 80 lb ou 7 sacos de 60 lb.',
+        },
+        {
+          question: 'Quantos sacos vão em um Sonotube de 8 pol por 4 pés?',
+          answer: 'São necessários 1,40 ft³ de concreto, o que equivale a 3 sacos de 80 lb ou 4 sacos de 60 lb.',
+        },
+        {
+          question: 'Quantos sacos para um Sonotube de 10 polegadas com 4 pés?',
+          answer: 'O tubo contém cerca de 2,18 ft³, ou 4 sacos de 80 lb / 5 sacos de 60 lb. Acrescente um saco se o fundo do buraco for irregular.',
+        },
+        {
+          question: 'Posso apoiar o poste sobre o pilar de concreto em vez de enterrar?',
+          answer: 'Sim. Uma base metálica chumbada mantém a madeira acima do concreto e longe de água parada, reduzindo a podridão. Deixe um vão de drenagem e use os chumbadores aprovados pelo fabricante.',
+        },
+      ],
+    },
+  ],
+};
+
+const sonotubeFr: ArticleTranslation = {
+  imageAlt: 'Coupe de piliers Sonotube de 8, 10 et 12 pouces à côté d’une semelle filante armée',
+  ogImageAlt: 'Coupe de piliers Sonotube de 8, 10 et 12 pouces à côté d’une semelle filante armée',
+  title: 'Calculateur Sonotube et semelles béton : piliers, profondeur et sacs',
+  description:
+    'Calculez le volume et les sacs de 60 et 80 lb pour tubes Sonotube de 8, 10 et 12 pouces et semelles filantes avec formule cylindrique et tableau.',
+  excerpt:
+    'Volume par pied de hauteur pour tubes Sonotube 8, 10 et 12 po, calcul de semelle filante et repères de hors-gel.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'sonotube-formula', text: 'Formule béton pour tubes Sonotube (piliers)' },
+    {
+      type: 'paragraph',
+      text: 'Un coffrage Sonotube est un cylindre : multipliez π (3,1416) par le rayon au carré puis par la hauteur coulée :',
+    },
+    { type: 'formula', expression: 'Volume (pi³) = π × (Rayon (po)²) × Profondeur (po) ÷ 1728' },
+    { type: 'formula', expression: 'Sacs de 80 lb = Volume (pi³) ÷ 0,60' },
+    { type: 'heading', level: 2, id: 'trench-footing-formula', text: 'Calculer une semelle filante en tranchée' },
+    {
+      type: 'paragraph',
+      text: 'Pour une semelle rectangulaire continue, multipliez Longueur × Largeur × Hauteur en pieds et divisez par 27 : ex. 40 pi × 1,5 pi (18 po) × 1 pi (12 po) = 60 pi³ ÷ 27 = 2,22 vg³ (2,44 vg³ avec 10 % de perte).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Estimez vos semelles rectangulaires dans l’outil 3D',
+      body: 'Saisissez longueur, largeur et hauteur de la semelle pour obtenir verges et sacs.',
+    },
+    { type: 'heading', level: 2, id: 'sonotube-bag-chart', text: 'Tableau des sacs par diamètre (profondeur 4 pieds)' },
+    {
+      type: 'table',
+      headers: ['Diamètre', 'pi³ par pied', 'Volume à 4 pi', 'Sacs 80 lb (4 pi)', 'Sacs 60 lb (4 pi)'],
+      rows: [
+        ['8 po', '0,35 pi³', '1,40 pi³', '3 sacs', '4 sacs'],
+        ['10 po', '0,55 pi³', '2,18 pi³', '4 sacs', '5 sacs'],
+        ['12 po', '0,79 pi³', '3,14 pi³', '6 sacs', '7 sacs'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'frost-depth-and-rebar', text: 'Profondeur hors-gel et ferraillage' },
+    {
+      type: 'list',
+      items: [
+        'Descendez toujours sous la profondeur de gel locale (36–48 po en climat froid).',
+        'Ajoutez 2 à 4 barres verticales #4 dans les piliers de 10–12 po et deux barres filantes #4 en semelle.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'tube-sizing-and-pouring', text: 'Choisir le diamètre du Sonotube, étayer et couler' },
+    {
+      type: 'paragraph',
+      text: 'Les tubes Sonotube existent en 8, 10, 12, 14 et 16 pouces de diamètre. Pour un poteau 4×4, un tube de 10 ou 12 pouces laisse assez de béton autour du poteau et de l’armature ; un poteau 6×6 demande plutôt 12 pouces. Creusez plus large que le tube pour remblayer et étayer, et posez le fond sur une couche ferme de gravier. Le haut du tube doit dépasser le sol pour que le bois ne reste pas dans la terre humide.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Vérifiez la profondeur de gel locale et enterrez le fût au moins 6 pouces en dessous, ou plus si la mairie l’exige.',
+        'Étayez le tube d’aplomb dans deux directions avec piquets et vis ou sangles avant le coulage.',
+        'Coulez par couches de 12 à 18 pouces et piquez chacune pour chasser l’air.',
+        'Laissez 2 à 3 pouces de tube au-dessus du niveau prévu, puis arasez ou donnez une légère pente.',
+        'Fixez un support métallique dans le béton frais ou ancré au fût durci pour garder le poteau hors de l’eau.',
+        'Attendez 24 à 48 heures avant de charger et respectez le temps de cure indiqué sur le sac.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'La profondeur de gel dépend de votre code local',
+      body: 'Elle va de moins de 12 pouces dans les régions chaudes à 48 pouces ou plus dans le nord. Demandez la profondeur exigée à votre service d’urbanisme avant de couper le tube ou de commander.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Pour une terrasse complète, multipliez le volume par fût par le nombre de fûts et ajoutez 10 % pour pertes et fonds irréguliers. Le volume varie avec le carré du diamètre : un tube de 12 pouces contient environ 2,25 fois plus de béton par pied qu’un tube de 8 pouces. Commandez après avoir confirmé diamètre, profondeur et nombre.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Combien de sacs pour un Sonotube de 12 po sur 4 pieds ?',
+          answer: 'Un tube de 12 po sur 4 pi contient 3,14 pi³ de béton, soit 6 sacs de 80 lb ou 7 sacs de 60 lb.',
+        },
+        {
+          question: 'Combien de sacs pour un Sonotube de 8 po sur 4 pieds ?',
+          answer: 'Il faut 1,40 pi³ de béton, soit 3 sacs de 80 lb ou 4 sacs de 60 lb.',
+        },
+        {
+          question: 'Combien de sacs pour un Sonotube de 10 pouces sur 4 pieds ?',
+          answer: 'Le tube contient environ 2,18 pi³, soit 4 sacs de 80 lb ou 5 sacs de 60 lb. Ajoutez un sac si le fond du trou est irrégulier.',
+        },
+        {
+          question: 'Peut-on poser le poteau sur le fût béton au lieu de l’enterrer ?',
+          answer: 'Oui. Un support métallique ancré au fût garde le bois au-dessus du béton et de l’eau stagnante, ce qui limite la pourriture. Prévoyez un petit drainage et utilisez les ancrages du fabricant.',
+        },
+      ],
+    },
+  ],
+};
+
+const sonotubeDe: ArticleTranslation = {
+  imageAlt: 'Querschnitt von 8-, 10- und 12-Zoll-Sonotube-Punktfundamenten neben einem Streifenfundament',
+  ogImageAlt: 'Querschnitt von 8-, 10- und 12-Zoll-Sonotube-Punktfundamenten neben einem Streifenfundament',
+  title: 'Sonotube- & Fundament-Betonrechner: Punktfundamente, Tiefe & Säcke',
+  description:
+    'Berechnen Sie Betonvolumen und 60-/80-lb-Säcke für 8-, 10- und 12-Zoll-Sonotube-Schalungsrohre sowie Streifenfundamente mit Tabelle.',
+  excerpt:
+    'Volumen pro Fuß Höhe für 8-, 10- und 12-Zoll-Sonotubes, Streifenfundament-Formel sowie Tipps zu Frosttiefe und Bewehrung.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'sonotube-formula', text: 'Betonformel für Sonotube-Schalungsrohre' },
+    {
+      type: 'paragraph',
+      text: 'Ein Sonotube ist ein Zylinder: Multiplizieren Sie π (3,1416) mit dem Quadrat des Radius und der Füllhöhe:',
+    },
+    { type: 'formula', expression: 'Volumen (ft³) = π × (Radius (in)²) × Tiefe (in) ÷ 1728' },
+    { type: 'formula', expression: '80-lb-Säcke = Volumen (ft³) ÷ 0,60' },
+    { type: 'heading', level: 2, id: 'trench-footing-formula', text: 'Streifenfundament berechnen' },
+    {
+      type: 'paragraph',
+      text: 'Für ein rechteckiges Streifenfundament multiplizieren Sie Länge × Breite × Tiefe in Fuß und teilen durch 27: z. B. 40 ft × 1,5 ft (18 in) × 1 ft (12 in) = 60 ft³ ÷ 27 = 2,22 yd³ (2,44 yd³ mit 10 % Reserve).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Streifenfundamente direkt im 3D-Rechner berechnen',
+      body: 'Geben Sie Länge, Breite und Tiefe als Dicke ein, um Kubikyard und Säcke zu erhalten.',
+    },
+    { type: 'heading', level: 2, id: 'sonotube-bag-chart', text: 'Sacktabelle nach Sonotube-Durchmesser (4 ft Tiefe)' },
+    {
+      type: 'table',
+      headers: ['Durchmesser', 'ft³ pro Fuß', 'Volumen bei 4 ft', '80-lb-Säcke (4 ft)', '60-lb-Säcke (4 ft)'],
+      rows: [
+        ['8 in', '0,35 ft³', '1,40 ft³', '3 Säcke', '4 Säcke'],
+        ['10 in', '0,55 ft³', '2,18 ft³', '4 Säcke', '5 Säcke'],
+        ['12 in', '0,79 ft³', '3,14 ft³', '6 Säcke', '7 Säcke'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'frost-depth-and-rebar', text: 'Frosttiefe und Bewehrungsstahl' },
+    {
+      type: 'list',
+      items: [
+        'Gründen Sie immer frostfrei unterhalb der lokalen Frostgrenze (36–48 Zoll in kalten Regionen).',
+        'Setzen Sie bei 10–12-Zoll-Rohren 2–4 vertikale #4-Bewehrungsstäbe und im Streifenfundament zwei durchlaufende #4-Stäbe ein.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'tube-sizing-and-pouring', text: 'Sonotube-Durchmesser wählen, abstützen und füllen' },
+    {
+      type: 'paragraph',
+      text: 'Sonotube-Hüllen gibt es mit 8, 10, 12, 14 und 16 Zoll Durchmesser. Für einen 4×4-Pfosten bietet ein 10- oder 12-Zoll-Rohr genug Beton um Pfosten und Stab; ein 6×6-Pfosten braucht meist 12 Zoll. Das Loch breiter graben als das Rohr, um verfüllen und abstützen zu können, und den Boden auf festen Kies setzen. Das Rohr oben über Gelände enden lassen, damit Holz nie in nassem Boden steht.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Lokale Frosttiefe prüfen und das Fundament mindestens 6 Zoll darunter setzen, oder tiefer nach Vorgabe des Bauamts.',
+        'Das Rohr in zwei Richtungen mit Pfählen und Schrauben oder Bändern lotrecht abstützen.',
+        'In Lagen von 12 bis 18 Zoll füllen und jede Lage mit einem Stock verdichten.',
+        '2 bis 3 Zoll Rohr über dem geplanten Betonniveau stehen lassen, dann abziehen oder leicht anböschen.',
+        'Einen Metall-Pfostenschuh in den Frischbeton setzen oder am erhärteten Fundament verankern.',
+        '24 bis 48 Stunden vor Belastung warten und die Aushärtezeit des Sacks beachten.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Die Frosttiefe gibt der örtliche Code vor',
+      body: 'Sie reicht von unter 12 Zoll in warmen Regionen bis 48 Zoll oder mehr im Norden. Fragen Sie vor dem Zuschnitt oder der Bestellung beim Bauamt nach der geforderten Tiefe.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Für ein komplettes Deck das Volumen pro Fundament mit der Anzahl multiplizieren und 10 % für Verluste und unebene Lochsohlen zugeben. Das Volumen wächst mit dem Quadrat des Durchmessers: Ein 12-Zoll-Rohr hält pro Fuß etwa 2,25-mal so viel Beton wie ein 8-Zoll-Rohr. Säcke erst nach Bestätigung von Durchmesser, Tiefe und Anzahl bestellen.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Wie viele Säcke braucht ein 12-Zoll-Sonotube bei 4 ft Tiefe?',
+          answer: 'Ein 12-Zoll-Rohr mit 4 ft Höhe benötigt 3,14 ft³ Beton — etwa 6 Säcke à 80 lb oder 7 Säcke à 60 lb.',
+        },
+        {
+          question: 'Wie viele Säcke braucht ein 8-Zoll-Sonotube bei 4 ft Tiefe?',
+          answer: 'Es werden 1,40 ft³ Beton benötigt: 3 Säcke à 80 lb oder 4 Säcke à 60 lb.',
+        },
+        {
+          question: 'Wie viele Säcke für ein 10-Zoll-Sonotube, 4 Fuß tief?',
+          answer: 'Das Rohr fasst etwa 2,18 ft³, also 4 Säcke à 80 lb oder 5 Säcke à 60 lb. Bei unebenem Lochboden einen Extrasack einplanen.',
+        },
+        {
+          question: 'Kann der Pfosten auf dem Betonfundament stehen statt eingegraben zu werden?',
+          answer: 'Ja. Ein am Fundament verankerter Metallschuh hält das Holz über dem Beton und aus stehendem Wasser, was Fäulnis reduziert. Einen kleinen Wasserablauf lassen und die Anker des Herstellers verwenden.',
+        },
+      ],
+    },
+  ],
+};
+
+const sonotubeFootingArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'sonotube-footing-calculator',
+  slug: 'sonotube-and-concrete-footing-calculator-guide',
+  category: 'concrete',
+  title: 'Sonotube & Concrete Footing Calculator Guide: Piers, Depth & Bags',
+  description:
+    'Calculate concrete volume and 60 lb or 80 lb bags for 8-inch, 10-inch, and 12-inch Sonotube piers and continuous trench footings with our chart.',
+  excerpt:
+    'Cylinder volume math for 8", 10", and 12" Sonotube deck piers, continuous trench footing formula, frost-line depth rules, and an instant bag lookup chart.',
+  publishedAt: '2026-12-16',
+  readingTimeMinutes: 2,
+  image: SONOTUBE_FOOTING_HERO_IMAGE,
+  ogImage: SONOTUBE_FOOTING_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['concrete-slab-calculator'],
+  relatedArticleSlugs: ['how-many-bags-of-concrete-for-a-fence-post', 'how-to-calculate-yards-of-concrete'],
+  localized: { es: sonotubeEs, pt: sonotubePt, fr: sonotubeFr, de: sonotubeDe },
+  blocks: [
+    { type: 'heading', level: 2, id: 'sonotube-formula', text: 'Sonotube concrete volume formula (cylindrical piers)' },
+    {
+      type: 'paragraph',
+      text: 'A Sonotube deck pier or column form is a cylinder. Multiply π (3.1416) by the square of the tube radius (half its diameter) and the poured depth to find cubic feet, then divide by 0.60 for 80 lb bags:',
+    },
+    { type: 'formula', expression: 'Volume (ft³) = π × (Radius (in)²) × Depth (in) ÷ 1728' },
+    { type: 'formula', expression: '80 lb Bags = Volume (ft³) ÷ 0.60   (or ÷ 0.45 for 60 lb bags)' },
+    { type: 'heading', level: 2, id: 'trench-footing-formula', text: 'How to calculate continuous trench footings' },
+    {
+      type: 'paragraph',
+      text: 'For a rectangular wall or garage foundation footing, multiply Length × Width × Depth in feet and divide by 27 for cubic yards. For example, a 40 ft footing that is 18 inches (1.5 ft) wide and 12 inches (1.0 ft) deep equals 40 × 1.5 × 1.0 = 60 ft³ ÷ 27 = 2.22 yd³ (2.44 yd³ with 10% waste).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calculate rectangular concrete footings in our 3D Calculator',
+      body: 'Enter your trench footing length, width, and depth to get cubic yards, 60 lb / 80 lb bags, and cost estimates.',
+    },
+    { type: 'heading', level: 2, id: 'sonotube-bag-chart', text: 'Sonotube concrete bag chart (at 4 ft / 48 in depth)' },
+    {
+      type: 'table',
+      headers: ['Tube diameter', 'ft³ per vertical ft', 'Volume at 4 ft', '80 lb bags (4 ft)', '60 lb bags (4 ft)'],
+      rows: [
+        ['8 in', '0.35 ft³', '1.40 ft³', '3 bags', '4 bags'],
+        ['10 in', '0.55 ft³', '2.18 ft³', '4 bags', '5 bags'],
+        ['12 in', '0.79 ft³', '3.14 ft³', '6 bags', '7 bags'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'frost-depth-and-rebar', text: 'Frost-line depth and rebar placement' },
+    {
+      type: 'list',
+      items: [
+        'Always dig deck piers and foundation footings below your local frost line (often 36 to 48 inches in northern US states) to prevent frost heave.',
+        'Place 2 to 4 vertical #4 rebar sticks inside 10-inch and 12-inch piers, and run two continuous #4 rebar bars along trench footings.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'tube-sizing-and-pouring', text: 'Choosing Sonotube diameter, bracing & pouring' },
+    {
+      type: 'paragraph',
+      text: 'Sonotube forms are sold in 8, 10, 12, 14, and 16 inch diameters. For a 4×4 deck post, a 10 or 12 inch tube gives enough concrete around the post and rebar; a 6×6 post usually calls for a 12 inch tube. Dig the hole wider than the tube so you can backfill and brace it, and set the bottom on a firm layer of gravel. The top of the tube should finish above grade so wood never sits in wet soil.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Check local frost depth and embed the pier at least 6 inches below it, or deeper if your building department requires it.',
+        'Brace the tube plumb in two directions with stakes and screws or straps before pouring.',
+        'Pour in lifts of 12 to 18 inches and rod each lift to remove air pockets and avoid voids.',
+        'Leave 2 to 3 inches of tube above the planned concrete level, then strike the top level or slightly domed.',
+        'Set a metal post base bracket into the wet concrete or anchor it to the cured pier so the post stays above water.',
+        'Wait at least 24 to 48 hours before placing heavy loads, and follow the bag’s cure time for full strength.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Frost depth is set by your local code',
+      body: 'Frost depth ranges from less than 12 inches in warm southern areas to 48 inches or more in northern states. Ask your local building department for the required depth before you cut a tube or order concrete.',
+    },
+    {
+      type: 'paragraph',
+      text: 'To estimate a whole deck, multiply the volume per pier by the number of piers, then add 10% for spillage and uneven excavation bottoms. Volume rises with the square of the diameter: a 12 inch tube holds about 2.25 times as much concrete per foot as an 8 inch tube. Order bags after you have confirmed tube diameter, depth, and count.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'How many bags of concrete do I need for a 12-inch Sonotube 4 feet deep?',
+          answer: 'A 12-inch diameter Sonotube filled 4 feet (48 inches) deep holds 3.14 cubic feet of concrete, which requires 6 bags of 80 lb concrete or 7 bags of 60 lb concrete.',
+        },
+        {
+          question: 'How many bags of concrete for an 8-inch Sonotube 4 feet deep?',
+          answer: 'An 8-inch Sonotube 4 feet deep holds 1.40 cubic feet of concrete, requiring 3 bags of 80 lb concrete or 4 bags of 60 lb concrete.',
+        },
+        {
+          question: 'How many bags of concrete for a 10-inch Sonotube 4 feet deep?',
+          answer: 'A 10 inch tube filled 4 feet deep holds about 2.18 cubic feet, which takes 4 bags of 80 lb concrete or 5 bags of 60 lb concrete. Add one extra bag if the bottom of the hole is uneven.',
+        },
+        {
+          question: 'Can I put a deck post on top of a concrete pier instead of burying it?',
+          answer: 'Yes. A metal post base anchored to the pier keeps the wood above the concrete and away from standing water, which reduces rot. Leave a small gap so water drains and fasten the base with the manufacturer’s approved anchors.',
+        },
+      ],
+    },
+  ],
+};
+
+const stepsEs: ArticleTranslation = {
+  imageAlt: 'Diagrama en corte de escalera sólida de concreto de 3 peldaños con fórmula por prisma',
+  ogImageAlt: 'Diagrama en corte de escalera sólida de concreto de 3 peldaños con fórmula por prisma',
+  title: 'Calculadora de escaleras y peldaños de concreto: volumen, yardas y sacos',
+  description:
+    'Aprende a calcular yardas cúbicas y sacos de 60 y 80 lb para escaleras de concreto sumando el volumen de cada peldaño. Ejemplo de 3 escalones y tabla.',
+  excerpt:
+    'Cómo dividir una escalera de concreto en prismas rectangulares por huella y contrahuella, ejemplo resuelto de 3 peldaños y tabla rápida.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'steps-formula', text: 'Fórmula para calcular concreto en escaleras y peldaños' },
+    {
+      type: 'paragraph',
+      text: 'Para una escalera maciza de concreto sobre el suelo, cada peldaño forma un prisma rectangular cuya altura total se acumula desde el suelo hasta su huella. Calcula el volumen de cada peldaño y súmalos:',
+    },
+    { type: 'formula', expression: 'Volumen de cada peldaño (ft³) = Ancho (in) × Huella (in) × Altura acumulada (in) ÷ 1728' },
+    { type: 'formula', expression: 'Yardas cúbicas = Volumen total (ft³) ÷ 27' },
+    { type: 'heading', level: 2, id: 'worked-3-step-example', text: 'Ejemplo resuelto: escalera de 3 peldaños (36 in de ancho)' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Peldaño 1 (7 in de alto × 11 in de huella × 36 in ancho): 2772 in³.',
+        'Peldaño 2 (14 in altura acumulada × 11 in × 36 in): 5544 in³.',
+        'Peldaño 3 con descanso de 24 in (21 in altura acumulada × 24 in × 36 in): 18 144 in³.',
+        'Suma total: 26 460 in³ ÷ 1728 = 15,31 ft³ = 0,57 yd³ (0,62 yd³ con 10 % de merma → 28 sacos de 80 lb).',
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: '¿Vas a vaciar también la banqueta o el descanso? Usa la calculadora 3D',
+      body: 'Estima yardas cúbicas y sacos de 60/80 lb para la losa de apoyo y el descanso.',
+    },
+    { type: 'heading', level: 2, id: 'steps-volume-table', text: 'Tabla rápida para escaleras de concreto (36 in de ancho)' },
+    {
+      type: 'table',
+      headers: ['Peldaños (7" alto × 11" huella)', 'Ancho', 'Volumen base', 'Con 10 % merma', 'Sacos 80 lb (+10 %)'],
+      rows: [
+        ['2 peldaños (sin descanso)', '36 in', '4,81 ft³ (0,18 yd³)', '0,20 yd³', '9 sacos'],
+        ['3 peldaños (con descanso 24")', '36 in', '15,31 ft³ (0,57 yd³)', '0,62 yd³', '28 sacos'],
+        ['4 peldaños (sin descanso)', '48 in', '21,39 ft³ (0,79 yd³)', '0,87 yd³', '40 sacos'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'pouring-tips', text: 'Consejos al cimbrar y vaciar escaleras de concreto' },
+    {
+      type: 'list',
+      items: [
+        'Usa una mezcla más seca (menor revenimiento) para que el concreto no se desborde por los contrahuellas inferiores.',
+        'Ancla la escalera con varilla del #4 a la losa existente y descansa la base sobre grava compactada.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'measuring-rise-and-run', text: 'Medir la altura total, huella y contrahuella, y límites del código' },
+    {
+      type: 'paragraph',
+      text: 'Antes de calcular el concreto, define cuántos escalones necesitas y de qué tamaño. Mide la altura total desde el suelo terminado o la banqueta hasta la parte superior del porche o descanso. Divide esa altura entre 7 pulgadas para estimar el número de escalones, redondea a un número entero y vuelve a dividir para que todas las contrahuellas sean iguales. Los códigos residenciales limitan la contrahuella a 7-3/4 pulgadas y suelen exigir huellas de al menos 10 pulgadas.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Ejemplo: 22 pulgadas de altura total ÷ 7 = 3,14, así que usa 3 contrahuellas de 7-1/3 pulgadas en lugar de 4 escalones desiguales.',
+        'Mantén todas las contrahuellas dentro de 3/8 de pulgada entre sí; un escalón más alto o más bajo es un tropiezo seguro.',
+        'Mide la huella desde el frente del escalón inferior hasta el fondo del descanso superior, incluyendo un descanso de al menos 36 pulgadas o lo que abra la puerta.',
+        'Usa huellas de 11 a 12 pulgadas para comodidad exterior, con una pendiente ligera de 1/4 de pulgada por pie para drenar.',
+        'Revisa el código local para barandales cuando la altura total sea de 30 pulgadas o más.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Incluye el descanso superior en el colado',
+      body: 'Un descanso de 4 por 4 pies se termina más fácil en el mismo colado que los escalones. Necesita la misma profundidad de base y una junta de expansión contra la pared de la casa.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Coloca las cimbras sobre una base de grava compactada de 4 a 6 pulgadas, nunca sobre tierra suelta. Si los escalones se unen a una losa existente, perfora e incrusta varillas #4 con epoxi en el borde de la losa y llévalas al escalón superior, luego aplica puente de adherencia en la junta. Después del colado, cubre con plástico y mantén húmedo al menos 3 días antes de pisar.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuánto concreto necesita una escalera de 3 peldaños?',
+          answer: 'Un conjunto típico de 3 peldaños de 36 in de ancho con descanso de 24 in requiere unos 15,3 ft³ (0,57 yd³ base o 28 sacos de 80 lb con 10 % de merma).',
+        },
+        {
+          question: '¿Cuál es la medida estándar de contrahuella y huella?',
+          answer: 'La mayoría de los códigos residenciales en EE. UU. establecen una contrahuella máxima de 7-3/4 in (habitualmente 7 in) y una huella mínima de 10–11 in.',
+        },
+        {
+          question: '¿Cuántos escalones necesito para una altura de 3 pies?',
+          answer: '36 pulgadas ÷ 7 = 5,14, así que construye 5 contrahuellas de 7-1/5 pulgadas cada una. Cinco contrahuellas crean cuatro huellas entre el suelo y el descanso superior.',
+        },
+        {
+          question: '¿Puedo colar escalones sobre una escalera de concreto existente?',
+          answer: 'Solo si la base existente está sana y unes la capa nueva con varillas y puente de adherencia. El concreto nuevo debe tener al menos 4 pulgadas de espesor; las capas delgadas se agrietan y se separan.',
+        },
+      ],
+    },
+  ],
+};
+
+const stepsPt: ArticleTranslation = {
+  imageAlt: 'Corte de escada sólida de concreto com 3 degraus mostrando cálculo por prismas',
+  ogImageAlt: 'Corte de escada sólida de concreto com 3 degraus mostrando cálculo por prismas',
+  title: 'Calculadora de escadas e degraus de concreto: volume, jardas e sacos',
+  description:
+    'Calcule jardas cúbicas e sacos de 60 e 80 lb para escadas de concreto somando o volume de cada degrau. Exemplo prático de 3 degraus e tabela.',
+  excerpt:
+    'Como calcular escada maciça de concreto dividindo cada degrau em prismas retangulares, com exemplo de 3 degraus e quantidade de sacos.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'steps-formula', text: 'Fórmula para calcular concreto em escadas e degraus' },
+    {
+      type: 'paragraph',
+      text: 'Em uma escada maciça de concreto apoiada no solo, cada degrau forma um prisma retangular com altura acumulada até o piso de cada degrau. Calcule cada degrau e some todos:',
+    },
+    { type: 'formula', expression: 'Volume do degrau (ft³) = Largura (in) × Piso (in) × Altura acumulada (in) ÷ 1728' },
+    { type: 'formula', expression: 'Jardas cúbicas = Volume total (ft³) ÷ 27' },
+    { type: 'heading', level: 2, id: 'worked-3-step-example', text: 'Exemplo prático: escada de 3 degraus (36 in de largura)' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Degrau 1 (7 in altura × 11 in piso × 36 in largura): 2772 in³.',
+        'Degrau 2 (14 in altura acumulada × 11 in × 36 in): 5544 in³.',
+        'Degrau 3 com patamar de 24 in (21 in altura × 24 in × 36 in): 18 144 in³.',
+        'Soma total: 26 460 in³ ÷ 1728 = 15,31 ft³ = 0,57 yd³ (0,62 yd³ com 10% de perda → 28 sacos de 80 lb).',
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Vai concretar também o patamar ou calçada? Use a calculadora 3D',
+      body: 'Calcule o volume e sacos de 60/80 lb da base de apoio em segundos.',
+    },
+    { type: 'heading', level: 2, id: 'steps-volume-table', text: 'Tabela rápida para escadas de concreto (36 in largura)' },
+    {
+      type: 'table',
+      headers: ['Degraus (7" espelho × 11" piso)', 'Largura', 'Volume base', 'Com 10% perda', 'Sacos 80 lb (+10%)'],
+      rows: [
+        ['2 degraus (sem patamar)', '36 in', '4,81 ft³ (0,18 yd³)', '0,20 yd³', '9 sacos'],
+        ['3 degraus (com patamar 24")', '36 in', '15,31 ft³ (0,57 yd³)', '0,62 yd³', '28 sacos'],
+        ['4 degraus (sem patamar)', '48 in', '21,39 ft³ (0,79 yd³)', '0,87 yd³', '40 sacos'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'pouring-tips', text: 'Dicas de concretagem para escadas' },
+    {
+      type: 'list',
+      items: [
+        'Use um concreto com abatimento mais firme para não estufar os espelhos inferiores.',
+        'Ancore com barras #4 na laje existente e prepare uma sub-base de brita compactada.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'measuring-rise-and-run', text: 'Medir altura total, pisada e espelho e limites do código' },
+    {
+      type: 'paragraph',
+      text: 'Antes de calcular o concreto, defina o número e o tamanho dos degraus. Meça a altura total do piso acabado até o topo da varanda. Divida por 7 polegadas para estimar os degraus, arredonde e divida novamente para igualar os espelhos. Códigos residenciais limitam o espelho a 7-3/4 polegadas e costumam exigir pisada mínima de 10 polegadas.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Exemplo: 22 polegadas ÷ 7 = 3,14, então use 3 espelhos de 7-1/3 polegadas em vez de 4 degraus desiguais.',
+        'Mantenha todos os espelhos com diferença máxima de 3/8 de polegada.',
+        'Meça a pisada do degrau inferior até o fundo do patamar superior, com patamar de pelo menos 36 polegadas.',
+        'Use pisadas de 11 a 12 polegadas com inclinação de 1/4 de polegada por pé para drenar.',
+        'Verifique a exigência de corrimão para altura total de 30 polegadas ou mais.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Inclua o patamar na mesma concretagem',
+      body: 'Um patamar de 1,2 por 1,2 m facilita o acabamento junto com os degraus. Use a mesma base e junta de dilatação contra a parede.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Monte as fôrmas sobre brita compactada de 10 a 15 cm, nunca sobre terra solta. Se os degraus encostam numa laje existente, fixe barras #4 com epóxi e avance para o degrau superior, aplicando ponte de aderência. Após concretar, cubra com plástico e mantenha úmido por pelo menos 3 dias.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quanto concreto vai em uma escada de 3 degraus?',
+          answer: 'Uma escada de 3 degraus com 36 in de largura e patamar de 24 in consome cerca de 15,3 ft³ (0,57 yd³ base ou 28 sacos de 80 lb com 10% de margem).',
+        },
+        {
+          question: 'Qual a medida padrão de espelho e piso?',
+          answer: 'Os códigos residenciais nos EUA geralmente adotam espelho de até 7-3/4 in (comum 7 in) e piso mínimo de 10–11 in.',
+        },
+        {
+          question: 'Quantos degraus para 90 cm de altura?',
+          answer: '90 cm ÷ 18 cm ≈ 5, então faça 5 espelhos iguais de cerca de 18 cm. Cinco espelhos geram quatro pisadas entre o solo e o patamar.',
+        },
+        {
+          question: 'Posso concretar degraus sobre uma escada existente?',
+          answer: 'Só se a base estiver firme e a nova camada tiver no mínimo 10 cm, ligada com barras e ponte de aderência. Camadas finas fissuram e soltam.',
+        },
+      ],
+    },
+  ],
+};
+
+const stepsFr: ArticleTranslation = {
+  imageAlt: 'Coupe d’un escalier plein en béton à 3 marches avec calcul par prismes rectangulaires',
+  ogImageAlt: 'Coupe d’un escalier plein en béton à 3 marches avec calcul par prismes rectangulaires',
+  title: 'Calculateur d’escalier et marches en béton : volume, verges et sacs',
+  description:
+    'Calculez les verges cubes et sacs de 60 et 80 lb pour un escalier en béton en additionnant chaque marche. Exemple à 3 marches et tableau.',
+  excerpt:
+    'Méthode par prismes rectangulaires pour marches en béton pleines, exemple chiffré à 3 marches et tableau des sacs nécessaires.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'steps-formula', text: 'Formule pour calculer le béton d’un escalier' },
+    {
+      type: 'paragraph',
+      text: 'Pour un escalier plein posé sur terre-plein, chaque marche forme un prisme rectangulaire dont la hauteur cumulée part du sol. Additionnez le volume de chaque marche :',
+    },
+    { type: 'formula', expression: 'Volume par marche (pi³) = Largeur (po) × Giron (po) × Hauteur cumulée (po) ÷ 1728' },
+    { type: 'formula', expression: 'Verges cubes = Volume total (pi³) ÷ 27' },
+    { type: 'heading', level: 2, id: 'worked-3-step-example', text: 'Exemple chiffré : escalier 3 marches (largeur 36 po)' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Marche 1 (7 po hauteur × 11 po giron × 36 po largeur) : 2772 po³.',
+        'Marche 2 (14 po hauteur cumulée × 11 po × 36 po) : 5544 po³.',
+        'Marche 3 avec palier de 24 po (21 po hauteur × 24 po × 36 po) : 18 144 po³.',
+        'Total : 26 460 po³ ÷ 1728 = 15,31 pi³ = 0,57 vg³ (0,62 vg³ avec 10 % de perte → 28 sacs de 80 lb).',
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Vous coulez aussi le palier ou l’allée ? Ouvrez l’outil 3D',
+      body: 'Estimez le volume et les sacs pour la dalle d’appui en quelques secondes.',
+    },
+    { type: 'heading', level: 2, id: 'steps-volume-table', text: 'Tableau rapide pour marches en béton (largeur 36 po)' },
+    {
+      type: 'table',
+      headers: ['Marches (7" haut × 11" giron)', 'Largeur', 'Volume de base', 'Avec 10 % perte', 'Sacs 80 lb (+10 %)'],
+      rows: [
+        ['2 marches (sans palier)', '36 po', '4,81 pi³ (0,18 vg³)', '0,20 vg³', '9 sacs'],
+        ['3 marches (palier 24")', '36 po', '15,31 pi³ (0,57 vg³)', '0,62 vg³', '28 sacs'],
+        ['4 marches (sans palier)', '48 po', '21,39 pi³ (0,79 vg³)', '0,87 vg³', '40 sacs'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'pouring-tips', text: 'Conseils de coffrage et coulage' },
+    {
+      type: 'list',
+      items: [
+        'Utilisez un béton ferme (faible affaissement) afin d’éviter que le béton ne déborde des contremarches basses.',
+        'Ancrez l’escalier avec des barres #4 dans la dalle existante sur un lit de gravier compacté.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'measuring-rise-and-run', text: 'Mesurer la hauteur totale, hauteur de marche et giron, limites du code' },
+    {
+      type: 'paragraph',
+      text: 'Avant de calculer le béton, fixez le nombre et la taille des marches. Mesurez la hauteur totale du sol fini au haut de la terrasse. Divisez par 7 pouces pour estimer le nombre de marches, arrondissez puis divisez à nouveau pour égaliser les hauteurs. Les codes résidentiels limitent la marche à 7-3/4 pouces et exigent souvent un giron d’au moins 10 pouces.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Exemple : 22 pouces ÷ 7 = 3,14, donc 3 marches de 7-1/3 pouces plutôt que 4 marches inégales.',
+        'Tolérance maximale de 3/8 de pouce entre les hauteurs de marches.',
+        'Mesurez le giron du bas de la première marche au fond du palier supérieur, avec un palier d’au moins 36 pouces.',
+        'Prévoyez des girons de 11 à 12 pouces avec une pente de 1/4 de pouce par pied pour l’écoulement.',
+        'Vérifiez l’obligation de garde-corps au-delà de 30 pouces de hauteur totale.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Intégrez le palier supérieur au coulage',
+      body: 'Un palier de 4 par 4 pieds se finit plus facilement dans le même coulage que les marches. Même profondeur de base et joint de dilatation contre le mur.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Posez les coffrages sur un lit de gravier compacté de 4 à 6 pouces, jamais sur de la terre meuble. Si les marches touchent une dalle existante, scellez des barres #4 au mortier époxy dans la dalle et prolongez-les dans la marche supérieure, puis appliquez un primaire d’accrochage. Après le coulage, couvrez d’un film et gardez humide au moins 3 jours avant de marcher.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Combien de béton pour un escalier de 3 marches ?',
+          answer: 'Un escalier de 3 marches large de 36 po avec palier de 24 po demande environ 15,3 pi³ (0,57 vg³ de base, soit 28 sacs de 80 lb avec 10 % de perte).',
+        },
+        {
+          question: 'Quelles sont les dimensions standards d’une marche ?',
+          answer: 'Les normes nord-américaines prévoient une contremarche max de 7-3/4 po (souvent 7 po) et un giron minimal de 10 à 11 po.',
+        },
+        {
+          question: 'Combien de marches pour 3 pieds de hauteur ?',
+          answer: '36 pouces ÷ 7 ≈ 5,14 : prévoyez 5 marches d’environ 7-1/5 pouces. Cinq marches créent quatre girons entre le sol et le palier.',
+        },
+        {
+          question: 'Peut-on couler des marches sur un perron existant ?',
+          answer: 'Seulement si le support est sain, avec une couche neuve d’au moins 4 pouces, des barres et un primaire d’accrochage. Les couches minces se fissurent et se détachent.',
+        },
+      ],
+    },
+  ],
+};
+
+const stepsDe: ArticleTranslation = {
+  imageAlt: 'Querschnitt einer 3-stufigen massiven Betontreppe mit Prismen-Volumenberechnung',
+  ogImageAlt: 'Querschnitt einer 3-stufigen massiven Betontreppe mit Prismen-Volumenberechnung',
+  title: 'Betontreppen- & Stufen-Rechner: Volumen, Kubikyard & Säcke',
+  description:
+    'Berechnen Sie Betonvolumen und 60-/80-lb-Säcke für massive Betontreppen, indem Sie jede Stufe als Quader addieren. Mit 3-Stufen-Beispiel.',
+  excerpt:
+    'Treppenvolumen Schritt für Schritt berechnen: Auftritt und Steigung je Stufe addieren, inklusive 3-Stufen-Rechenbeispiel und Sacktabelle.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'steps-formula', text: 'Formel für Betontreppen und Podeststufen' },
+    {
+      type: 'paragraph',
+      text: 'Bei einer massiv gegossenen Betontreppe bildet jede Stufe einen eigenen Quader mit aufsummierter Gesamthöhe bis zur Trittfläche. Addieren Sie die Einzelvolumina aller Stufen:',
+    },
+    { type: 'formula', expression: 'Stufenvolumen (ft³) = Breite (in) × Auftritt (in) × Gesamthöhe (in) ÷ 1728' },
+    { type: 'formula', expression: 'Kubikyard = Gesamtvolumen (ft³) ÷ 27' },
+    { type: 'heading', level: 2, id: 'worked-3-step-example', text: 'Rechenbeispiel: 3-stufige Treppe (36 in Breite)' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Stufe 1 (7 in Höhe × 11 in Auftritt × 36 in Breite): 2772 in³.',
+        'Stufe 2 (14 in Gesamthöhe × 11 in × 36 in): 5544 in³.',
+        'Stufe 3 inkl. 24-in-Podest (21 in Gesamthöhe × 24 in × 36 in): 18 144 in³.',
+        'Summe: 26 460 in³ ÷ 1728 = 15,31 ft³ = 0,57 yd³ (0,62 yd³ mit 10 % Reserve → 28 Säcke à 80 lb).',
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Auch Podest oder Zugangsweg gießen? 3D-Rechner nutzen',
+      body: 'Berechnen Sie Kubikyard und Säcke für die Bodenplatte direkt online.',
+    },
+    { type: 'heading', level: 2, id: 'steps-volume-table', text: 'Schnelltabelle für Betontreppen (36 in Breite)' },
+    {
+      type: 'table',
+      headers: ['Stufen (7" Steigung × 11" Auftritt)', 'Breite', 'Basisvolumen', 'Mit 10 % Reserve', '80-lb-Säcke (+10 %)'],
+      rows: [
+        ['2 Stufen (ohne Podest)', '36 in', '4,81 ft³ (0,18 yd³)', '0,20 yd³', '9 Säcke'],
+        ['3 Stufen (24"-Podest)', '36 in', '15,31 ft³ (0,57 yd³)', '0,62 yd³', '28 Säcke'],
+        ['4 Stufen (ohne Podest)', '48 in', '21,39 ft³ (0,79 yd³)', '0,87 yd³', '40 Säcke'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'pouring-tips', text: 'Schalungs- und Betoniertipps für Treppen' },
+    {
+      type: 'list',
+      items: [
+        'Mischen Sie den Beton etwas steifer an, damit er nicht unter den unteren Setzstufen hervorquillt.',
+        'Verdübeln Sie die Treppe mit #4-Bewehrungsstäben an der bestehenden Platte auf verdichtetem Schotter.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'measuring-rise-and-run', text: 'Gesamthöhe, Steigung und Auftritt messen sowie Code-Grenzen' },
+    {
+      type: 'paragraph',
+      text: 'Legen Sie vor der Betonberechnung Anzahl und Größe der Stufen fest. Messen Sie die Gesamthöhe vom Fertigboden bis zur Terrassenkante. Teilen Sie durch 7 Zoll, runden Sie auf eine ganze Zahl und teilen Sie erneut, damit alle Steigungen gleich sind. Vorschriften begrenzen Steigungen auf 7-3/4 Zoll und verlangen meist mindestens 10 Zoll Auftritt.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Beispiel: 22 Zoll ÷ 7 = 3,14, also 3 Steigungen von je 7-1/3 Zoll statt 4 ungleicher Stufen.',
+        'Alle Steigungen dürfen höchstens 3/8 Zoll voneinander abweichen.',
+        'Auftritt von der Vorderkante der untersten Stufe bis zur Hinterkante des oberen Podests messen, Podest mindestens 36 Zoll tief.',
+        '11 bis 12 Zoll Auftritt für draußen, mit 1/4 Zoll Gefälle pro Fuß zum Haus hin.',
+        'Örtliche Vorschrift zu Handläufen ab 30 Zoll Gesamthöhe prüfen.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Oberes Podest mit einplanen',
+      body: 'Ein Podest von 4 mal 4 Fuß lässt sich im selben Guss wie die Stufen sauber ausführen. Gleiche Basis und Dehnungsfuge zur Hauswand.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Setzen Sie die Schalung auf 4 bis 6 Zoll verdichteten Kies, nie auf lockere Erde. Trifft die Treppe auf eine bestehende Platte, Stäbe #4 mit Epoxid in die Plattenkante setzen und in die obere Stufe führen, Fuge mit Haftbrücke bestreichen. Nach dem Guss mit Folie abdecken und mindestens 3 Tage feucht halten, bevor begangen wird.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Wie viel Beton braucht eine 3-stufige Betontreppe?',
+          answer: 'Eine typische 36 Zoll breite 3-Stufen-Treppe mit 24-Zoll-Podest benötigt rund 15,3 ft³ (0,57 yd³ bzw. 28 Säcke à 80 lb mit 10 % Reserve).',
+        },
+        {
+          question: 'Welche Steigungs- und Auftrittsmaße sind üblich?',
+          answer: 'US-Bauvorschriften erlauben meist maximal 7-3/4 Zoll Steigung (üblich 7 in) und mindestens 10–11 Zoll Auftritt.',
+        },
+        {
+          question: 'Wie viele Stufen bei 3 Fuß Höhenunterschied?',
+          answer: '36 Zoll ÷ 7 ≈ 5,14, also 5 Steigungen von etwa 7-1/5 Zoll. Fünf Steigungen ergeben vier Auftritte zwischen Boden und Podest.',
+        },
+        {
+          question: 'Kann ich Stufen auf eine vorhandene Betontreppe gießen?',
+          answer: 'Nur wenn der Untergrund fest ist und die neue Schicht mindestens 4 Zoll dick, mit Stäben und Haftbrücke verbunden wird. Dünne Schichten reißen und lösen sich.',
+        },
+      ],
+    },
+  ],
+};
+
+const concreteStepsArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'concrete-steps-stairs-calculator',
+  slug: 'how-to-calculate-concrete-for-steps-and-stairs',
+  category: 'concrete',
+  title: 'Concrete Step & Stair Calculator Guide: Volume, Yards & Bags',
+  description:
+    'Calculate concrete volume, cubic yards, and 60 lb or 80 lb bags for solid concrete porch steps and stairs using the prism method, 3-step example, and chart.',
+  excerpt:
+    'Break solid concrete stairs into stacked rectangular prisms using rise, tread run, and width—with a worked 3-step porch example and quick-lookup bag chart.',
+  publishedAt: '2026-12-16',
+  readingTimeMinutes: 2,
+  image: CONCRETE_STEPS_HERO_IMAGE,
+  ogImage: CONCRETE_STEPS_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['concrete-slab-calculator'],
+  relatedArticleSlugs: ['how-to-calculate-yards-of-concrete', 'concrete-slab-and-driveway-cost-guide'],
+  localized: { es: stepsEs, pt: stepsPt, fr: stepsFr, de: stepsDe },
+  blocks: [
+    { type: 'heading', level: 2, id: 'steps-formula', text: 'How to calculate concrete for steps and stairs' },
+    {
+      type: 'paragraph',
+      text: 'For solid ground-supported concrete porch steps, each step forms a rectangular prism extending all the way down to the base slab or gravel pad. Compute each step individually using its cumulative height from the ground and add them together:',
+    },
+    { type: 'formula', expression: 'Step Volume (ft³) = Width (in) × Tread Run (in) × Cumulative Rise (in) ÷ 1,728' },
+    { type: 'formula', expression: 'Cubic Yards = Total Cubic Feet ÷ 27' },
+    { type: 'heading', level: 2, id: 'worked-3-step-example', text: 'Worked example: 3-step concrete porch (36 in wide)' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Step 1 (7 in rise × 11 in run × 36 in wide): 2,772 in³.',
+        'Step 2 (14 in cumulative rise × 11 in run × 36 in wide): 5,544 in³.',
+        'Step 3 with 24 in top landing (21 in cumulative rise × 24 in run × 36 in wide): 18,144 in³.',
+        'Total volume: 26,460 in³ ÷ 1,728 = 15.31 ft³ = 0.57 yd³ (0.62 yd³ with 10% waste → 28 bags of 80 lb concrete).',
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Pouring a landing pad or sidewalk with your steps? Use our 3D Calculator',
+      body: 'Compute exact cubic yards and 60 lb / 80 lb concrete bags for the supporting pad or landing.',
+    },
+    { type: 'heading', level: 2, id: 'steps-volume-table', text: 'Quick concrete step volume & bag chart' },
+    {
+      type: 'table',
+      headers: ['Steps (7" rise × 11" run)', 'Width', 'Base volume', 'With 10% waste', '80 lb bags (+10%)'],
+      rows: [
+        ['2 steps (no landing)', '36 in', '4.81 ft³ (0.18 yd³)', '0.20 yd³', '9 bags'],
+        ['3 steps (24" top landing)', '36 in', '15.31 ft³ (0.57 yd³)', '0.62 yd³', '28 bags'],
+        ['4 steps (no landing)', '48 in', '21.39 ft³ (0.79 yd³)', '0.87 yd³', '40 bags'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'pouring-tips', text: 'Forming and pouring tips for concrete steps' },
+    {
+      type: 'list',
+      items: [
+        'Mix concrete slightly stiffer (lower slump) so concrete does not bulge out beneath lower riser boards.',
+        'Pin the step pour to an existing slab with #4 rebar dowels and rest the bottom step on compacted crushed gravel.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'measuring-rise-and-run', text: 'Measuring total rise, rise and run, and code limits' },
+    {
+      type: 'paragraph',
+      text: 'Before you calculate concrete, decide the number and size of steps. Measure the total rise from the finished ground or sidewalk to the top of the porch or landing. Divide that height by 7 inches to get a first step count, then round to a whole number and divide again to make every riser equal. Building codes limit residential risers to 7-3/4 inches and usually require treads at least 10 inches deep.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Example: a 22-inch total rise divided by 7 gives 3.14, so use 3 risers of 7-1/3 inches each instead of 4 uneven steps.',
+        'Keep every riser within 3/8 inch of the others; tripping hazards come from one tall or short step.',
+        'Measure the run from the front of the bottom step to the back of the top landing, including a landing at least as deep as the door swing or 36 inches.',
+        'Set tread depth at 11 to 12 inches for outdoor comfort, with a slight 1/4 inch per foot slope away from the house for drainage.',
+        'Check local code for handrail requirements when the total rise is 30 inches or more.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Make the top landing part of the pour',
+      body: 'A 4 by 4 foot landing is easier to finish in one pour with the steps. It needs the same base depth and expansion joint against the house wall.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Set the forms on a compacted gravel base 4 to 6 inches thick, never on loose topsoil. If the steps meet an existing slab, drill and epoxy #4 rebar dowels into the slab edge and extend them into the top step, then coat the joint with bonding agent. After the pour, cover the steps with plastic and keep them damp for at least 3 days before walking on them.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'How much concrete do I need for 3 steps?',
+          answer: 'A standard 36-inch-wide 3-step porch with a 24-inch top landing takes 15.31 cubic feet (0.57 cubic yards base, or 28 bags of 80 lb concrete with a 10% waste allowance).',
+        },
+        {
+          question: 'What is the standard rise and run for concrete steps?',
+          answer: 'Most US residential building codes limit stair rise to a maximum of 7-3/4 inches (7 inches is standard) and require a minimum tread run of 10 to 11 inches.',
+        },
+        {
+          question: 'How many steps do I need for a 3-foot rise?',
+          answer: 'A 36-inch rise divided by 7 inches is about 5.14, so build 5 risers of 7-1/5 inches each. Five risers create four tread runs between the ground and the top landing.',
+        },
+        {
+          question: 'Can I pour concrete steps over an existing concrete stoop?',
+          answer: 'Only if the existing stoop is sound and you bond the new layer with dowels and bonding agent. The new concrete should be at least 4 inches thick; thin overlays crack and separate.',
+        },
+      ],
+    },
+  ],
+};
+
+const paintGallonEs: ArticleTranslation = {
+  imageAlt: 'Comparativa de envases de pintura de cuarto, 1 galón y 5 galones con su rendimiento',
+  ogImageAlt: 'Comparativa de envases de pintura de cuarto, 1 galón y 5 galones con su rendimiento',
+  title: '¿Cuánto cubre un galón de pintura? Tamaños de envase y rendimiento',
+  description:
+    'Un galón de pintura cubre de 350 a 400 pies cuadrados por mano. Revisa tamaños de envase (cuarto, 1 galón, cubeta de 5 galones) y tabla por superficie.',
+  excerpt:
+    'Rendimiento exacto por cuarto, galón y cubeta de 5 galones según textura de pared, peso del galón y fórmula para calcular tus envases.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Respuesta rápida: rendimiento por galón de pintura' },
+    {
+      type: 'paragraph',
+      text: 'Un galón estándar de pintura látex interior cubre entre 350 y 400 pies cuadrados (unos 32 a 37 m²) en una sola mano sobre pared lisa previamente pintada. Para dos manos, calcula unos 175 a 200 pies cuadrados de pared por galón.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Equivalencias rápidas de envases en EE. UU.',
+      body: '1 cuarto (quart, 32 oz) cubre 85–100 sq ft · 1 galón cubre 350–400 sq ft · 1 cubeta de 5 galones cubre 1750–2000 sq ft por mano.',
+    },
+    { type: 'heading', level: 2, id: 'paint-can-sizes-chart', text: 'Tamaños de latas de pintura y área cubierta' },
+    {
+      type: 'table',
+      headers: ['Envase', 'Volumen', 'Cobertura (1 mano)', 'Cobertura (2 manos)', 'Uso ideal'],
+      rows: [
+        ['1 pinta (pint)', '16 oz (0,47 L)', '40–50 sq ft', '20–25 sq ft', 'Muestras y retoques'],
+        ['1 cuarto (quart)', '32 oz (0,95 L)', '85–100 sq ft', '42–50 sq ft', 'Puertas, molduras y baños'],
+        ['1 galón', '128 oz (3,79 L)', '350–400 sq ft', '175–200 sq ft', 'Una habitación estándar'],
+        ['Cubeta 5 galones', '640 oz (18,9 L)', '1750–2000 sq ft', '875–1000 sq ft', 'Varios cuartos o exteriores'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'surface-texture-coverage', text: 'Cómo cambia el rendimiento según la textura' },
+    {
+      type: 'list',
+      items: [
+        'Tablaroca lisa sellada o pared ya pintada: 350–400 sq ft por galón.',
+        'Tablaroca nueva sin imprimar o texturizado ligero: 250–300 sq ft por galón.',
+        'Estuco rugoso, ladrillo o bloque de concreto (CMU): 200–275 sq ft por galón.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'how-to-calculate-gallons', text: 'Fórmula para convertir área a galones' },
+    { type: 'formula', expression: 'Galones = (Área neta de pared × Número de manos) ÷ Rendimiento por galón' },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calcula galones y cubetas al instante en 3D',
+      body: 'Introduce dimensiones de la habitación, puertas, ventanas y manos para obtener latas de 1 galón y cubetas de 5 galones.',
+    },
+    { type: 'heading', level: 2, id: 'worked-gallon-examples', text: 'Ejemplos resueltos: galones para paredes, techos y molduras' },
+    {
+      type: 'paragraph',
+      text: 'Un dormitorio estándar de 12 × 10 pies con techo de 8 pies tiene un perímetro de pared de 44 pies, es decir 352 pies cuadrados antes de descuentos. Resta una puerta de 21 pies cuadrados y una ventana de 15 para obtener 316 pies cuadrados. Para dos capas a 375 pies cuadrados por galón: 316 × 2 ÷ 375 = 1,69 galones, así que compra 2 galones. Redondea siempre al galón entero siguiente para evitar una segunda tanda que pueda variar ligeramente de color.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Techo: un techo de 12 × 10 pies tiene 120 pies cuadrados. Dos capas necesitan 240 ÷ 375 = 0,64 galones, así que 1 galón lo cubre con sobrante para retoques.',
+        'Molduras y zócalos: aproximadamente 1 cuarto de galón cubre de 40 a 50 pies cuadrados de moldura con dos capas, lo típico de un dormitorio.',
+        'Puertas: una puerta estándar, ambas caras y marco, necesita cerca de 1 cuarto de galón para dos capas.',
+        'Imprimador: sobre tablaroca nueva usa 300 pies cuadrados por galón; una habitación de 333 pies cuadrados necesita unos 1,1 galones de imprimador.',
+        'Colores oscuros o vivos: rojo, amarillo y azul marino intenso suelen necesitar imprimador pigmentado y 3 capas en lugar de 2.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Compra toda la pintura del mismo lote',
+      body: 'La pintura se mezcla por lotes y las diferencias leves de color se notan en paredes grandes. Anota el código de tintado y compra 10% extra para retoques del mismo lote.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Guarda la pintura sobrante bien cerrada en un lugar fresco, sin congelarse. Anota en la tapa la habitación, el código de color y la fecha. La pintura de látex entre 50°F y 80°F suele durar varios años; si huele agria o tiene grumos que no se disuelven, reemplázala. Para retoques, prueba primero en un punto oculto porque la pintura se oscurece un poco al curar.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuánto pesa un galón de pintura?',
+          answer: 'Un galón de pintura látex interior pesa entre 10,5 y 12 libras (4,8 a 5,4 kg); una cubeta de 5 galones pesa entre 52 y 60 libras.',
+        },
+        {
+          question: '¿Cuánto cubre una cubeta de 5 galones de pintura?',
+          answer: 'Una cubeta de 5 galones rinde aproximadamente 1750 a 2000 pies cuadrados en una mano o 875 a 1000 pies cuadrados a dos manos.',
+        },
+        {
+          question: '¿Cuánta pared cubren 2 galones de pintura?',
+          answer: 'Dos galones cubren de 700 a 800 pies cuadrados a una capa, o de 350 a 400 pies cuadrados a dos capas sobre tablaroca lisa y previamente pintada.',
+        },
+        {
+          question: '¿Necesito dos capas en el techo?',
+          answer: 'Sí, para un acabado uniforme. La pintura plana para techo suele aplicar una capa sobre imprimador y una capa final, con un rendimiento similar al de paredes, de 350 a 400 pies cuadrados por galón.',
+        },
+      ],
+    },
+  ],
+};
+
+const paintGallonPt: ArticleTranslation = {
+  imageAlt: 'Comparativo de tamanhos de lata de tinta (quarto, 1 galão e 5 galões) e rendimento',
+  ogImageAlt: 'Comparativo de tamanhos de lata de tinta (quarto, 1 galão e 5 galões) e rendimento',
+  title: 'Quanto rende um galão de tinta? Tamanhos de embalagem e cobertura',
+  description:
+    'Um galão de tinta cobre de 350 a 400 pés quadrados por demão. Veja os tamanhos de lata (quarto, 1 galão, 5 galões) e rendimento por superfície.',
+  excerpt:
+    'Tabela de cobertura para quarto, galão e balde de 5 galões, rendimento em superfícies lisas ou rugosas, peso do galão e fórmula exata.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Resposta rápida: cobertura por galão de tinta' },
+    {
+      type: 'paragraph',
+      text: 'Um galão padrão americano de tinta látex rende cerca de 350 a 400 pés quadrados (32 a 37 m²) em uma demão sobre parede lisa já pintada, ou 175 a 200 pés quadrados com duas demãos.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Referência rápida por tamanho de lata',
+      body: '1 quarto (32 oz) cobre 85–100 sq ft · 1 galão cobre 350–400 sq ft · 1 balde de 5 galões cobre 1750–2000 sq ft por demão.',
+    },
+    { type: 'heading', level: 2, id: 'paint-can-sizes-chart', text: 'Tamanhos de lata de tinta e área coberta' },
+    {
+      type: 'table',
+      headers: ['Embalagem', 'Volume', 'Cobertura (1 demão)', 'Cobertura (2 demãos)', 'Uso ideal'],
+      rows: [
+        ['1 pinta (pint)', '16 oz (0,47 L)', '40–50 sq ft', '20–25 sq ft', 'Testes de cor e retoques'],
+        ['1 quarto (quart)', '32 oz (0,95 L)', '85–100 sq ft', '42–50 sq ft', 'Portas, rodapés e lavabos'],
+        ['1 galão', '128 oz (3,79 L)', '350–400 sq ft', '175–200 sq ft', 'Um quarto padrão'],
+        ['Balde 5 galões', '640 oz (18,9 L)', '1750–2000 sq ft', '875–1000 sq ft', 'Vários ambientes e fachadas'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'surface-texture-coverage', text: 'Como a textura da parede muda o rendimento' },
+    {
+      type: 'list',
+      items: [
+        'Drywall selado liso ou parede já pintada: 350–400 sq ft por galão.',
+        'Drywall novo sem selador ou textura leve: 250–300 sq ft por galão.',
+        'Reboco rústico, tijolo ou bloco aparente: 200–275 sq ft por galão.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'how-to-calculate-gallons', text: 'Fórmula para calcular latas e galões' },
+    { type: 'formula', expression: 'Galões = (Área líquida de parede × Número de demãos) ÷ Rendimento por galão' },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calcule galões e latas na calculadora 3D',
+      body: 'Digite medidas do ambiente, portas, janelas e demãos para ver o volume e a combinação ideal de embalagens.',
+    },
+    { type: 'heading', level: 2, id: 'worked-gallon-examples', text: 'Exemplos práticos: galões para paredes, tetos e rodapés' },
+    {
+      type: 'paragraph',
+      text: 'Um quarto de 12 × 10 pés com pé-direito de 8 pés tem perímetro de 44 pés, ou 352 sq ft antes dos descontos. Subtraia uma porta de 21 sq ft e uma janela de 15 sq ft e restam 316 sq ft. Para duas demãos a 375 sq ft por galão: 316 × 2 ÷ 375 = 1,69 galões; compre 2 galões. Arredonde sempre para o galão inteiro seguinte.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Teto: 120 sq ft; duas demãos pedem 240 ÷ 375 = 0,64 galão, então 1 galão cobre com sobra para retoques.',
+        'Rodapés e molduras: cerca de 1 quarto de galão cobre 40 a 50 sq ft com duas demãos.',
+        'Portas: uma porta padrão, dois lados e batente, usa cerca de 1 quarto de galão para duas demãos.',
+        'Selador: em drywall novo, 300 sq ft por galão; um quarto de 333 sq ft precisa de cerca de 1,1 galão.',
+        'Cores escuras ou vivas: vermelho, amarelo e azul-marinho pedem selador pigmentado e 3 demãos.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Compre toda a tinta do mesmo lote',
+      body: 'A tinta é misturada em lotes e diferenças leves aparecem em paredes grandes. Anote o código de cor e compre 10% a mais para retoques.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Guarde a sobra bem fechada em local fresco, sem congelar, e anote na tampa o ambiente, o código e a data. Látex entre 10°C e 27°C dura vários anos; se cheirar mal ou tiver grumos, descarte. Teste retoques em local pouco visível, pois a cor escurece levemente ao curar.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quanto pesa um galão de tinta?',
+          answer: 'Um galão de tinta látex pesa entre 10,5 e 12 lb (4,8 a 5,4 kg); um balde de 5 galões pesa de 52 a 60 lb.',
+        },
+        {
+          question: 'Quanto rende um balde de 5 galões?',
+          answer: 'Um balde de 5 galões cobre cerca de 1750 a 2000 sq ft em 1 demão ou 875 a 1000 sq ft em 2 demãos.',
+        },
+        {
+          question: 'Quanto 2 galões de tinta cobrem?',
+          answer: 'Dois galões cobrem 700 a 800 sq ft com uma demão, ou 350 a 400 sq ft com duas demãos em drywall liso já pintado.',
+        },
+        {
+          question: 'Preciso de duas demãos no teto?',
+          answer: 'Sim, para acabamento uniforme. Tinta fosca para teto costuma levar uma demão sobre selador e uma final, com rendimento de 350 a 400 sq ft por galão.',
+        },
+      ],
+    },
+  ],
+};
+
+const paintGallonFr: ArticleTranslation = {
+  imageAlt: 'Comparatif des formats de pots de peinture (quart, 1 gallon et 5 gallons)',
+  ogImageAlt: 'Comparatif des formats de pots de peinture (quart, 1 gallon et 5 gallons)',
+  title: 'Quelle surface couvre un gallon de peinture ? Formats et rendement',
+  description:
+    'Un gallon de peinture couvre 350 à 400 pi² par couche. Tableau des formats (pinte, quart, 1 gallon, 5 gallons) et ajustements par surface.',
+  excerpt:
+    'Rendement réel d’un quart, d’un gallon et d’un seau de 5 gallons selon la porosité du mur, poids d’un gallon et formule de calcul.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Réponse rapide : surface couverte par 1 gallon' },
+    {
+      type: 'paragraph',
+      text: 'Un gallon standard de peinture au latex couvre 350 à 400 pieds carrés (32 à 37 m²) en une couche sur un mur lisse déjà peint, soit environ 175 à 200 pi² en deux couches.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Repères par format de pot',
+      body: '1 quart (32 oz) couvre 85–100 pi² · 1 gallon couvre 350–400 pi² · 1 seau de 5 gallons couvre 1750–2000 pi² en 1 couche.',
+    },
+    { type: 'heading', level: 2, id: 'paint-can-sizes-chart', text: 'Tableau des formats de pots de peinture' },
+    {
+      type: 'table',
+      headers: ['Format', 'Contenance', 'Surface (1 couche)', 'Surface (2 couches)', 'Usage courant'],
+      rows: [
+        ['1 pinte (pint)', '16 oz (0,47 L)', '40–50 pi²', '20–25 pi²', 'Échantillons et retouches'],
+        ['1 quart', '32 oz (0,95 L)', '85–100 pi²', '42–50 pi²', 'Portes, boiseries, WC'],
+        ['1 gallon', '128 oz (3,79 L)', '350–400 pi²', '175–200 pi²', 'Une chambre standard'],
+        ['Seau 5 gallons', '640 oz (18,9 L)', '1750–2000 pi²', '875–1000 pi²', 'Plusieurs pièces ou façade'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'surface-texture-coverage', text: 'Variation selon la texture du support' },
+    {
+      type: 'list',
+      items: [
+        'Placo lisse apprêté ou mur déjà peint : 350–400 pi² par gallon.',
+        'Placo brut ou crépi léger : 250–300 pi² par gallon.',
+        'Stuc rugueux, brique ou parpaing : 200–275 pi² par gallon.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'how-to-calculate-gallons', text: 'Formule pour calculer vos gallons' },
+    { type: 'formula', expression: 'Gallons = (Surface nette à peindre × Nombre de couches) ÷ Rendement par gallon' },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calculez vos gallons et seaux dans l’outil 3D',
+      body: 'Saisissez longueur, largeur, hauteur, portes et fenêtres pour obtenir le nombre exact de pots.',
+    },
+    { type: 'heading', level: 2, id: 'worked-gallon-examples', text: 'Exemples chiffrés : gallons pour murs, plafonds et boiseries' },
+    {
+      type: 'paragraph',
+      text: 'Une chambre de 12 × 10 pieds avec 8 pieds de hauteur a un périmètre de 44 pieds, soit 352 pi² avant déductions. Retirez une porte de 21 pi² et une fenêtre de 15 pi² pour obtenir 316 pi². Pour deux couches à 375 pi² par gallon : 316 × 2 ÷ 375 = 1,69 gallon, achetez donc 2 gallons. Arrondissez toujours au gallon supérieur pour éviter un second lot légèrement différent.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Plafond : 12 × 10 pi = 120 pi². Deux couches demandent 240 ÷ 375 = 0,64 gallon ; 1 gallon suffit avec un reste pour les retouches.',
+        'Plinthes et moulures : environ 1 quart couvre 40 à 50 pi² en deux couches, typique d’une chambre.',
+        'Portes : une porte standard, deux faces et cadre, demande environ 1 quart pour deux couches.',
+        'Primaire : sur plâtre neuf, comptez 300 pi² par gallon, soit environ 1,1 gallon pour 333 pi².',
+        'Couleurs foncées ou vives : rouge, jaune et bleu marine demandent souvent un primaire teinté et 3 couches.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Achetez toute la peinture du même lot',
+      body: 'La peinture est préparée par lots et de légères différences se voient sur un grand mur. Notez le code teinte et prenez 10 % de plus pour les retouches.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Conservez les restes bien fermés au frais, sans congélation, et notez sur le couvercle la pièce, le code et la date. Une peinture acrylique entre 50 °F et 80 °F se garde plusieurs années ; si elle sent aigre ou reste grumeleuse, remplacez-la. Testez les retouches dans un endroit caché car la teinte fonce légèrement en séchant.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Combien pèse un gallon de peinture ?',
+          answer: 'Un gallon de peinture acrylique/latex pèse environ 10,5 à 12 livres (4,8 à 5,4 kg) ; un seau de 5 gallons pèse 52 à 60 livres.',
+        },
+        {
+          question: 'Quelle surface couvre un seau de 5 gallons ?',
+          answer: 'Un seau de 5 gallons couvre 1750 à 2000 pi² en une couche ou 875 à 1000 pi² en deux couches.',
+        },
+        {
+          question: 'Quelle surface couvrent 2 gallons de peinture ?',
+          answer: 'Deux gallons couvrent 700 à 800 pi² en une couche, ou 350 à 400 pi² en deux couches sur plâtre lisse déjà peint.',
+        },
+        {
+          question: 'Faut-il deux couches au plafond ?',
+          answer: 'Oui pour un fini uniforme. Une peinture mate plafond s’applique en une couche sur primaire et une couche de finition, avec environ 350 à 400 pi² par gallon.',
+        },
+      ],
+    },
+  ],
+};
+
+const paintGallonDe: ArticleTranslation = {
+  imageAlt: 'Übersicht zu Farbdosengrößen (Quart, 1 Gallone, 5 Gallonen) und Deckkraft',
+  ogImageAlt: 'Übersicht zu Farbdosengrößen (Quart, 1 Gallone, 5 Gallonen) und Deckkraft',
+  title: 'Wie viel Fläche deckt 1 Gallone Farbe? Gebindegrößen & Verbrauch',
+  description:
+    'Eine Gallone Wandfarbe deckt 350–400 sq ft pro Anstrich. Übersicht aller Gebindegrößen (Quart, 1 Gallone, 5-Gallonen-Eimer) nach Untergrund.',
+  excerpt:
+    'Reichweite für Quart, 1-Gallonen-Dose und 5-Gallonen-Eimer je nach Wandstruktur, Gewicht einer Gallone und Berechnungsformel.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Kurzantwort: Reichweite pro Gallone Farbe' },
+    {
+      type: 'paragraph',
+      text: 'Eine US-Gallone Latexfarbe deckt auf glatten, bereits gestrichenen Innenwänden etwa 350 bis 400 Quadratfuß (32–37 m²) bei einem Anstrich ab — bei zwei Anstrichen rund 175 bis 200 Quadratfuß.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Schnellübersicht nach Gebindegröße',
+      body: '1 Quart (32 oz) deckt 85–100 sq ft · 1 Gallone deckt 350–400 sq ft · 1 5-Gallonen-Eimer deckt 1750–2000 sq ft je Anstrich.',
+    },
+    { type: 'heading', level: 2, id: 'paint-can-sizes-chart', text: 'Farbdosengrößen und Flächenleistung' },
+    {
+      type: 'table',
+      headers: ['Gebinde', 'Inhalt', 'Fläche (1 Anstrich)', 'Fläche (2 Anstriche)', 'Einsatzbereich'],
+      rows: [
+        ['1 Pint', '16 oz (0,47 L)', '40–50 sq ft', '20–25 sq ft', 'Farbmuster & Ausbesserungen'],
+        ['1 Quart', '32 oz (0,95 L)', '85–100 sq ft', '42–50 sq ft', 'Türen, Leisten & kleine Bäder'],
+        ['1 Gallone', '128 oz (3,79 L)', '350–400 sq ft', '175–200 sq ft', 'Standard-Wohnraum'],
+        ['5-Gallonen-Eimer', '640 oz (18,9 L)', '1750–2000 sq ft', '875–1000 sq ft', 'Mehrere Räume & Fassaden'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'surface-texture-coverage', text: 'Einfluss der Wandstruktur auf die Deckkraft' },
+    {
+      type: 'list',
+      items: [
+        'Glatter, grundierter Gipskarton oder Altanstrich: 350–400 sq ft pro Gallone.',
+        'Unbehandelter Gipskarton oder leichte Struktur: 250–300 sq ft pro Gallone.',
+        'Rauer Putz, Ziegel oder Betonstein: 200–275 sq ft pro Gallone.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'how-to-calculate-gallons', text: 'Formel zur Farbbedarfsberechnung' },
+    { type: 'formula', expression: 'Gallonen = (Netto-Wandfläche × Anstriche) ÷ Reichweite pro Gallone' },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Farbbedarf direkt im 3D-Raumrechner bestimmen',
+      body: 'Geben Sie Raummaße, Türen, Fenster und Anstriche ein, um Liter/Gallonen und Gebinde genau zu berechnen.',
+    },
+    { type: 'heading', level: 2, id: 'worked-gallon-examples', text: 'Rechenbeispiele: Gallonen für Wände, Decken und Leisten' },
+    {
+      type: 'paragraph',
+      text: 'Ein Schlafzimmer von 12 × 10 Fuß mit 8 Fuß Deckenhöhe hat 44 Fuß Umfang, also 352 sq ft vor Abzügen. Ziehen Sie eine Tür mit 21 sq ft und ein Fenster mit 15 sq ft ab: 316 sq ft. Für zwei Anstriche bei 375 sq ft pro Gallone: 316 × 2 ÷ 375 = 1,69 Gallonen, kaufen Sie 2 Gallonen. Immer auf die nächste ganze Gallone aufrunden, damit kein zweiter Farbtopf mit leicht abweichendem Ton nötig wird.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Decke: 120 sq ft; zwei Anstriche brauchen 240 ÷ 375 = 0,64 Gallonen, 1 Gallone reicht mit Reserve für Ausbesserungen.',
+        'Leisten und Sockel: etwa 1 Quart reicht für 40 bis 50 sq ft Leistenfläche in zwei Anstrichen.',
+        'Türen: eine Standardtür beidseitig mit Rahmen braucht etwa 1 Quart für zwei Anstriche.',
+        'Grundierung: auf neuem Gipskarton 300 sq ft pro Gallone, ein Raum mit 333 sq ft braucht etwa 1,1 Gallonen.',
+        'Dunkle oder kräftige Farben: Rot, Gelb und Dunkelblau brauchen oft getönte Grundierung plus 3 Anstriche.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Alle Farben aus derselben Charge kaufen',
+      body: 'Farbe wird in Chargen gemischt; leichte Tonunterschiede zeigen sich auf großen Wänden. Mischcode notieren und 10 % mehr kaufen.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Reste gut verschlossen an einem kühlen Ort ohne Frost lagern und Deckel mit Raum, Farbcode und Datum beschriften. Dispersionsfarbe hält bei 50 bis 80 °F mehrere Jahre; riecht sie sauer oder bleiben Klumpen, ersetzen. Ausbesserungen zuerst an einer verdeckten Stelle testen, da Farbe beim Trocknen leicht nachdunkelt.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Wie viel wiegt eine Gallone Farbe?',
+          answer: 'Eine Gallone Dispersions-/Latexfarbe wiegt etwa 10,5 bis 12 Pfund (4,8–5,4 kg); ein 5-Gallonen-Eimer wiegt 52–60 lb.',
+        },
+        {
+          question: 'Wie weit reicht ein 5-Gallonen-Eimer Farbe?',
+          answer: 'Ein 5-Gallonen-Eimer deckt rund 1750–2000 sq ft bei einem Anstrich bzw. 875–1000 sq ft bei zwei Anstrichen.',
+        },
+        {
+          question: 'Wie viel Fläche decken 2 Gallonen Farbe?',
+          answer: 'Zwei Gallonen decken 700 bis 800 sq ft in einem Anstrich oder 350 bis 400 sq ft in zwei Anstrichen auf glattem, bereits gestrichenem Gipskarton.',
+        },
+        {
+          question: 'Braucht die Decke zwei Anstriche?',
+          answer: 'Ja für ein gleichmäßiges Ergebnis. Matte Deckenfarbe wird in einem Anstrich auf Grundierung plus einem Deckanstrich aufgetragen, bei 350 bis 400 sq ft pro Gallone.',
+        },
+      ],
+    },
+  ],
+};
+
+const paintGallonCoverageArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'paint-gallon-coverage-can-sizes',
+  slug: 'how-much-does-a-gallon-of-paint-cover',
+  category: 'paint',
+  title: 'How Much Does a Gallon of Paint Cover? (Can Sizes & Chart)',
+  description:
+    'One gallon of paint covers 350–400 sq ft per coat. Compare quart, 1-gallon, and 5-gallon paint can sizes, surface textures, and gallon weight.',
+  excerpt:
+    'Exact square-foot coverage for pint, quart, 1-gallon, and 5-gallon paint cans across drywall, stucco, and brick—plus how much a gallon of paint weighs.',
+  publishedAt: '2026-12-16',
+  readingTimeMinutes: 2,
+  image: PAINT_COVERAGE_HERO_IMAGE,
+  ogImage: PAINT_COVERAGE_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['paint-calculator'],
+  relatedArticleSlugs: ['how-much-paint-do-i-need-for-a-room', 'how-much-does-it-cost-to-paint-a-room', 'how-much-primer-and-door-paint-do-i-need'],
+  localized: { es: paintGallonEs, pt: paintGallonPt, fr: paintGallonFr, de: paintGallonDe },
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Quick answer: how much 1 gallon of paint covers' },
+    {
+      type: 'paragraph',
+      text: 'One standard gallon of interior latex paint covers 350 to 400 square feet in a single coat on smooth, previously painted drywall. When applying two coats (recommended for uniform color and durability), plan on roughly 175 to 200 square feet of wall area per gallon.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Quick paint can coverage guide',
+      body: '1 Quart (32 oz) covers 85–100 sq ft · 1 Gallon (128 oz) covers 350–400 sq ft · 5-Gallon Pail covers 1,750–2,000 sq ft per coat.',
+    },
+    { type: 'heading', level: 2, id: 'paint-can-sizes-chart', text: 'Paint can sizes & square-foot coverage chart' },
+    {
+      type: 'table',
+      headers: ['Paint can size', 'Volume', '1-coat coverage', '2-coat coverage', 'Best uses'],
+      rows: [
+        ['1 Pint', '16 oz (0.47 L)', '40–50 sq ft', '20–25 sq ft', 'Color samples & small touch-ups'],
+        ['1 Quart', '32 oz (0.95 L)', '85–100 sq ft', '42–50 sq ft', 'Doors, baseboards & half baths'],
+        ['1 Gallon', '128 oz (3.79 L)', '350–400 sq ft', '175–200 sq ft', 'Single bedroom or accent walls'],
+        ['5-Gallon Bucket', '640 oz (18.9 L)', '1,750–2,000 sq ft', '875–1,000 sq ft', 'Whole-home interiors & exteriors'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'surface-texture-coverage', text: 'How wall texture affects paint coverage per gallon' },
+    {
+      type: 'list',
+      items: [
+        'Smooth primed drywall or previously painted walls: 350–400 sq ft per gallon.',
+        'Unprimed drywall, popcorn ceilings, or orange-peel texture: 250–300 sq ft per gallon.',
+        'Rough stucco, raw wood siding, brick, or concrete block (CMU): 200–275 sq ft per gallon.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'how-to-calculate-gallons', text: 'How to calculate gallons needed for your wall area' },
+    { type: 'formula', expression: 'Gallons Needed = (Net Wall Sq Ft × Number of Coats) ÷ Coverage Rate (sq ft/gal)' },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calculate exact gallons & 5-gallon pails in our 3D Paint Calculator',
+      body: 'Enter your room dimensions, doors, windows, and coat count to get exact gallon and bucket recommendations.',
+    },
+    { type: 'heading', level: 2, id: 'worked-gallon-examples', text: 'Worked examples: gallons for walls, ceilings and trim' },
+    {
+      type: 'paragraph',
+      text: 'A standard 12 × 10 ft bedroom with 8 ft ceilings has a wall perimeter of 44 ft, or 352 sq ft before deductions. Subtract a 21 sq ft door and a 15 sq ft window to get 316 sq ft. For two coats at 375 sq ft per gallon: 316 × 2 ÷ 375 = 1.69 gallons, so buy 2 gallons. Always round up to the next whole gallon so you avoid a second batch that may differ slightly in color.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Ceiling: a 12 × 10 ft ceiling is 120 sq ft. Two coats need 240 ÷ 375 = 0.64 gallons, so 1 gallon covers it with some left for touch-ups.',
+        'Trim and baseboards: about 1 quart covers 40 to 50 sq ft of trim with two coats, which is typical for one bedroom.',
+        'Doors: one standard door, both faces and frame, takes about 1 quart for two coats.',
+        'Primer: on bare drywall, use 300 sq ft per gallon, so a 333 sq ft room needs about 1.1 gallons of primer.',
+        'Dark or vivid colors: red, yellow, and deep navy often need a tinted primer plus 3 coats instead of 2.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Order all paint from the same batch',
+      body: 'Paint is mixed in batches, and slight color differences show between batches on a large wall. Write down the tint code and buy 10% extra so you have touch-up paint from the same batch.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Store leftover paint tightly sealed in a cool place away from freezing. Label the lid with the room, color code, and date. Latex paint kept between 50°F and 80°F usually lasts several years; if it smells sour or has lumps that do not stir out, replace it. For touch-ups, test on a small hidden spot first because paint darkens slightly as it cures.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'How much does a gallon of paint weigh?',
+          answer: 'One gallon of standard latex paint weighs between 10.5 and 12 pounds (about 11 lbs on average), while a 5-gallon bucket weighs 52 to 60 pounds.',
+        },
+        {
+          question: 'How many square feet does a 5-gallon bucket of paint cover?',
+          answer: 'A 5-gallon pail covers roughly 1,750 to 2,000 square feet with one coat, or 875 to 1,000 square feet with two coats on smooth drywall.',
+        },
+        {
+          question: 'Does primer count as a coat of paint?',
+          answer: 'No. Primer seals the surface and blocks stains, but it still needs one or two finish coats on top. Estimate primer separately at about 300 sq ft per gallon on bare drywall.',
+        },
+        {
+          question: 'How much wall area does 2 gallons of paint cover?',
+          answer: 'Two gallons cover 700 to 800 sq ft with one coat, or 350 to 400 sq ft with two coats on smooth, previously painted drywall.',
+        },
+        {
+          question: 'Do I need two coats on a ceiling?',
+          answer: 'Yes for a uniform finish. A flat ceiling paint is usually applied in one coat over primer and one finish coat, and coverage is similar to walls, about 350 to 400 sq ft per gallon.',
+        },
+      ],
+    },
+  ],
+};
+
+const exteriorPaintEs: ArticleTranslation = {
+  imageAlt: 'Elevación de casa con área de fachada, triángulo de hastial y cálculo de pintura exterior',
+  ogImageAlt: 'Elevación de casa con área de fachada, triángulo de hastial y cálculo de pintura exterior',
+  title: 'Calculadora de pintura exterior: cuántos galones y cuánto cuesta pintar una casa',
+  description:
+    'Calcula cuántos galones de pintura necesita el exterior de una casa (12–16 galones para 2000 sq ft a 2 manos), fórmula con hastiales y costo estimado.',
+  excerpt:
+    'Cómo medir el perímetro exterior, sumar hastiales triangulares, descontar ventanas/puertas y presupuestar el costo profesional o DIY.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Respuesta rápida: cuánta pintura necesita una casa exterior' },
+    {
+      type: 'paragraph',
+      text: 'Para pintar a dos manos el exterior de una casa promedio de 2000 pies cuadrados de planta, necesitarás entre 12 y 16 galones de pintura exterior para el revestimiento, más 2 a 4 galones adicionales para molduras, aleros y puertas.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Referencia rápida por tamaño de vivienda',
+      body: 'Casa de 1500 sq ft (1 piso): 9–11 galones · Casa de 2000 sq ft (2 pisos): 12–16 galones · Casa de 2500 sq ft: 16–20 galones (2 manos).',
+    },
+    { type: 'heading', level: 2, id: 'exterior-paint-formula', text: 'Fórmula de pintura exterior (incluyendo hastiales)' },
+    { type: 'formula', expression: 'Área exterior neta = (Perímetro × Alto) + Σ (0,5 × Base × Alto del hastial) − Puertas y ventanas' },
+    { type: 'formula', expression: 'Galones = (Área exterior neta × 2 manos) ÷ Rendimiento (250–350 sq ft/gal)' },
+    { type: 'heading', level: 2, id: 'gallons-by-home-size', text: 'Tabla de galones por tamaño y tipo de fachada' },
+    {
+      type: 'table',
+      headers: ['Tamaño de casa', 'Área aprox. fachada', 'Fibrocemento / vinilo (2 manos)', 'Estuco / madera rugosa (2 manos)', 'Costo pro estimado'],
+      rows: [
+        ['1200 sq ft (1 piso)', '1300 sq ft', '8–9 galones', '10–11 galones', '$1800–$3200'],
+        ['1500 sq ft (1 piso)', '1600 sq ft', '9–11 galones', '12–14 galones', '$2200–$4200'],
+        ['2000 sq ft (2 pisos)', '2200 sq ft', '12–14 galones', '16–18 galones', '$3000–$5800'],
+        ['2500 sq ft (2 pisos)', '2700 sq ft', '15–17 galones', '20–22 galones', '$3800–$7200'],
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calcula tu fachada con el preajuste Exterior en 3D',
+      body: 'Usa el preajuste Exterior (40×30 ft) en la calculadora de pintura para ajustar perímetro, altura y aberturas.',
+    },
+    { type: 'heading', level: 2, id: 'exterior-painting-cost', text: 'Costo estimado para pintar el exterior de una casa' },
+    {
+      type: 'paragraph',
+      text: 'En EE. UU., contratar pintura exterior profesional cuesta en promedio $1,50 a $4,00 USD por pie cuadrado de superficie de fachada ($3000 a $5800 para una casa típica de 2000 sq ft), mientras que hacerlo tú mismo ronda $600 a $1100 en pintura y suministros.',
+    },
+    { type: 'heading', level: 2, id: 'prep-primer-surface-checklist', text: 'Preparación, imprimador y lista de superficies antes de pintar afuera' },
+    {
+      type: 'paragraph',
+      text: 'La preparación de la superficie decide cuánto dura la pintura exterior. Lava el revestimiento con hidrolavadora a 1,500 a 2,000 psi y deja secar al menos 24 horas. Raspa la pintura suelta, lija zonas brillantes, sella juntas alrededor de molduras y ventanas y repara madera blanda o podrida antes de pintar. La madera desnuda y las zonas parcheadas necesitan imprimador local; calcula aproximadamente 1 galón por cada 1,500 a 2,000 pies cuadrados de revestimiento desnudo.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Prueba si hay pintura con plomo antes de raspar si la casa se construyó antes de 1978; usa un contratista certificado en seguridad con plomo cuando exista.',
+        'Pinta con superficies secas y temperatura del aire entre 50°F y 90°F durante todo el secado.',
+        'Trabaja a la sombra para que la pintura no seque demasiado rápido y deje marcas de traslape.',
+        'Cubre ventanas, puertas, luces y plantas, y evita que la pintura entre a canaletas y bajantes.',
+        'Aplica una capa final y revisa zonas delgadas antes de la segunda; dos capas delgadas duran más que una gruesa.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Pintura con plomo en casas anteriores a 1978',
+      body: 'Raspar o lijar pintura con plomo genera polvo peligroso. Haz una prueba primero y contrata a un renovador certificado en seguridad con plomo si hay plomo, sobre todo donde juegan niños.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Elige pintura 100% acrílica de látex para madera y vinilo, y recubrimiento acrílico para mampostería o elastomérico para estuco y concreto. Las superficies rugosas bajan el rendimiento a 200–275 pies cuadrados por galón, así que estima por tipo de superficie y no con un solo número para toda la casa. Mantén el mismo lote por color y anota la fórmula para retoques futuros.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuántos galones se necesitan para pintar una casa de 2000 pies cuadrados?',
+          answer: 'Unas 12 a 16 galones para dos manos en las paredes exteriores más 2–4 galones para molduras y puertas.',
+        },
+        {
+          question: '¿Cuánto rinde un galón en estuco o ladrillo exterior?',
+          answer: 'En superficies rugosas o porosas como estuco y ladrillo, el rendimiento baja a 200–275 sq ft por galón.',
+        },
+        {
+          question: '¿Cuánto dura la pintura exterior?',
+          answer: 'Una pintura 100% acrílica de calidad con buena preparación y dos capas dura de 7 a 10 años, y a veces más en muros protegidos. La mala preparación, la humedad y una sola capa reducen la vida a 3–5 años.',
+        },
+        {
+          question: '¿Cuánta pintura para molduras necesita una casa de 2,000 pies cuadrados?',
+          answer: 'Calcula de 2 a 4 galones para fascia, sofito, marcos de ventanas, esquineros y puertas exteriores, según la cantidad de moldura de la casa.',
+        },
+        {
+          question: '¿Conviene aplicar con rociador o con rodillo?',
+          answer: 'El rociador es más rápido en superficies planas grandes, pero el rodillo o la brocha meten la pintura en el material y dan mejor adherencia, sobre todo en estuco rugoso, ladrillo y madera. Muchas cuadrillas rocían el cuerpo y repasan con rodillo para cubrir parejo.',
+        },
+      ],
+    },
+  ],
+};
+
+const exteriorPaintPt: ArticleTranslation = {
+  imageAlt: 'Elevação de casa mostrando área de fachada, oitão triangular e cálculo de tinta externa',
+  ogImageAlt: 'Elevação de casa mostrando área de fachada, oitão triangular e cálculo de tinta externa',
+  title: 'Calculadora de pintura externa: quantos galões e quanto custa pintar uma casa',
+  description:
+    'Calcule quantos galões de tinta externa uma casa precisa (12–16 galões para 2000 sq ft em 2 demãos), fórmula com oitões e estimativa de custo.',
+  excerpt:
+    'Como medir perímetro externo, incluir oitões triangulares, abater janelas/portas e comparar orçamento DIY vs. profissional.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Resposta rápida: quanta tinta uma casa precisa por fora' },
+    {
+      type: 'paragraph',
+      text: 'Para pintar em duas demãos a fachada de uma casa média de 2000 sq ft, você precisará de 12 a 16 galões de tinta externa para as paredes, mais 2 a 4 galões para molduras, beirais e portas.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Resumo por porte da casa',
+      body: '1500 sq ft (térrea): 9–11 galões · 2000 sq ft (2 pisos): 12–16 galões · 2500 sq ft: 16–20 galões (2 demãos).',
+    },
+    { type: 'heading', level: 2, id: 'exterior-paint-formula', text: 'Fórmula para pintura externa (incluindo oitões)' },
+    { type: 'formula', expression: 'Área externa líquida = (Perímetro × Altura) + Σ (0,5 × Base × Altura do oitão) − Portas e janelas' },
+    { type: 'formula', expression: 'Galões = (Área externa líquida × 2 demãos) ÷ Rendimento (250–350 sq ft/gal)' },
+    { type: 'heading', level: 2, id: 'gallons-by-home-size', text: 'Tabela de galões por tamanho e revestimento' },
+    {
+      type: 'table',
+      headers: ['Tamanho da casa', 'Área aprox. fachada', 'Fibrocimento / vinil (2 demãos)', 'Estuque / madeira (2 demãos)', 'Custo pro estimado'],
+      rows: [
+        ['1200 sq ft (1 piso)', '1300 sq ft', '8–9 galões', '10–11 galões', '$1800–$3200'],
+        ['1500 sq ft (1 piso)', '1600 sq ft', '9–11 galões', '12–14 galões', '$2200–$4200'],
+        ['2000 sq ft (2 pisos)', '2200 sq ft', '12–14 galões', '16–18 galões', '$3000–$5800'],
+        ['2500 sq ft (2 pisos)', '2700 sq ft', '15–17 galões', '20–22 galões', '$3800–$7200'],
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calcule sua fachada com a predefinição Fachada em 3D',
+      body: 'Use a predefinição Fachada (40×30 ft) na calculadora de tinta para ajustar altura, janelas e portas.',
+    },
+    { type: 'heading', level: 2, id: 'exterior-painting-cost', text: 'Quanto custa pintar o exterior de uma casa' },
+    {
+      type: 'paragraph',
+      text: 'Nos EUA, o serviço profissional externo custa em média US$ 1,50 a US$ 4,00 por sq ft de fachada (US$ 3000 a US$ 5800 em uma casa de 2000 sq ft), enquanto fazer por conta própria fica em US$ 600 a US$ 1100 de material.',
+    },
+    { type: 'heading', level: 2, id: 'prep-primer-surface-checklist', text: 'Preparo, selador e lista de superfícies antes de pintar externo' },
+    {
+      type: 'paragraph',
+      text: 'O preparo decide quanto tempo a pintura externa dura. Lave o revestimento com lavadora de alta pressão a 1 500–2 000 psi e deixe secar por 24 horas. Raspe a tinta solta, lixe áreas brilhantes, vedação juntas e repare madeira podre antes de pintar. Madeira nua e áreas corrigidas precisam de selador pontual, cerca de 1 galão para cada 1 500 a 2 000 sq ft de revestimento nu.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Teste chumbo antes de raspar se a casa foi construída antes de 1978; contrate profissional certificado se houver chumbo.',
+        'Pinte com superfície seca e temperatura entre 10°C e 32°C durante toda a secagem.',
+        'Trabalhe à sombra para evitar marcas de emenda.',
+        'Proteja janelas, portas, luminárias e plantas, longe de calhas e condutores.',
+        'Aplique uma demão final e verifique falhas antes da segunda; duas demãos finas duram mais que uma grossa.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Tinta com chumbo em casas anteriores a 1978',
+      body: 'Raspar ou lixar gera poeira perigosa. Faça teste prévio e contrate renovador certificado se houver chumbo, principalmente onde há crianças.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Use látex 100% acrílico para madeira e vinil e pintura acrílica para alvenaria ou elastomérica para stucco e concreto. Superfícies rugosas reduzem o rendimento para 200–275 sq ft por galão; estime por tipo de superfície. Mantenha o mesmo lote por cor e anote a fórmula para retoques.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quantos galões preciso para uma casa de 2000 sq ft?',
+          answer: 'Em média 12 a 16 galões para duas demãos nas paredes externas mais 2–4 galões para detalhes e portas.',
+        },
+        {
+          question: 'Qual o rendimento em estuque ou tijolo externo?',
+          answer: 'Superfícies porosas consomem mais tinta: cerca de 200 a 275 sq ft por galão.',
+        },
+        {
+          question: 'Quanto dura a pintura externa?',
+          answer: 'Tinta 100% acrílica de qualidade com bom preparo e duas demãos dura de 7 a 10 anos, às vezes mais em paredes protegidas. Preparo ruim, umidade e uma única demão reduzem para 3 a 5 anos.',
+        },
+        {
+          question: 'Quanta tinta para molduras em casa de 2 000 sq ft?',
+          answer: 'Reserve de 2 a 4 galões para testeiros, beirais, batentes, cantos e portas externas, conforme a quantidade de molduras.',
+        },
+      ],
+    },
+  ],
+};
+
+const exteriorPaintFr: ArticleTranslation = {
+  imageAlt: 'Élévation de maison montrant surface de façade, pignon triangulaire et calcul de peinture extérieure',
+  ogImageAlt: 'Élévation de maison montrant surface de façade, pignon triangulaire et calcul de peinture extérieure',
+  title: 'Calculateur de peinture extérieure : gallons et coût pour une maison',
+  description:
+    'Calculez combien de gallons de peinture extérieure prévoir (12–16 gallons pour 2000 pi² en 2 couches), formule avec pignons et coût estimé.',
+  excerpt:
+    'Mesurer le périmètre extérieur, ajouter les pignons triangulaires, déduire les ouvertures et estimer le budget peinture extérieure.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Réponse rapide : quantité de peinture pour une maison' },
+    {
+      type: 'paragraph',
+      text: 'Pour deux couches sur la façade d’une maison de 2000 pi², prévoyez 12 à 16 gallons de peinture extérieure pour le bardage, plus 2 à 4 gallons pour les boiseries, bandeaux et portes.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Repères selon la taille de la maison',
+      body: '1500 pi² (plain-pied) : 9–11 gallons · 2000 pi² (2 étages) : 12–16 gallons · 2500 pi² : 16–20 gallons (2 couches).',
+    },
+    { type: 'heading', level: 2, id: 'exterior-paint-formula', text: 'Formule de peinture extérieure (pignons inclus)' },
+    { type: 'formula', expression: 'Surface extérieure nette = (Périmètre × Hauteur) + Σ (0,5 × Base × Hauteur pignon) − Ouvertures' },
+    { type: 'formula', expression: 'Gallons = (Surface nette × 2 couches) ÷ Rendement (250–350 pi²/gal)' },
+    { type: 'heading', level: 2, id: 'gallons-by-home-size', text: 'Tableau des gallons selon la surface et le support' },
+    {
+      type: 'table',
+      headers: ['Surface maison', 'Façade env.', 'Fibrociment / vinyle (2 couches)', 'Crépi / bois brut (2 couches)', 'Budget pro estimé'],
+      rows: [
+        ['1200 pi² (1 niveau)', '1300 pi²', '8–9 gallons', '10–11 gallons', '$1800–$3200'],
+        ['1500 pi² (1 niveau)', '1600 pi²', '9–11 gallons', '12–14 gallons', '$2200–$4200'],
+        ['2000 pi² (2 niveaux)', '2200 pi²', '12–14 gallons', '16–18 gallons', '$3000–$5800'],
+        ['2500 pi² (2 niveaux)', '2700 pi²', '15–17 gallons', '20–22 gallons', '$3800–$7200'],
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Estimez votre façade avec le préréglage Façade en 3D',
+      body: 'Utilisez le préréglage Façade (40×30 pi) dans le calculateur de peinture pour ajuster dimensions et fenêtres.',
+    },
+    { type: 'heading', level: 2, id: 'exterior-painting-cost', text: 'Coût moyen pour peindre l’extérieur d’une maison' },
+    {
+      type: 'paragraph',
+      text: 'En Amérique du Nord, faire appel à un peintre coûte généralement 1,50 à 4,00 $ US par pi² de façade (3000 à 5800 $ pour 2000 pi²), contre 600 à 1100 $ en fournitures DIY.',
+    },
+    { type: 'heading', level: 2, id: 'prep-primer-surface-checklist', text: 'Préparation, primaire et liste des surfaces avant peinture extérieure' },
+    {
+      type: 'paragraph',
+      text: 'La préparation décide de la durée de la peinture extérieure. Lavez le bardage au nettoyeur haute pression à 1 500–2 000 psi puis laissez sécher au moins 24 heures. Grattez la peinture cloquée, poncez les zones brillantes, rebouchez les joints et remplacez le bois pourri avant de peindre. Le bois nu et les zones réparées demandent un primaire local, environ 1 gallon pour 1 500 à 2 000 pi² de bardage nu.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Testez le plomb avant de gratter si la maison date d’avant 1978 ; faites appel à un professionnel certifié si du plomb est présent.',
+        'Peignez sur surface sèche avec une température entre 50 °F et 90 °F pendant tout le séchage.',
+        'Travaillez à l’ombre pour éviter les raccords visibles.',
+        'Masquez fenêtres, portes, luminaires et plantes, loin des gouttières.',
+        'Appliquez une couche et vérifiez les manques avant la seconde ; deux couches fines durent plus qu’une épaisse.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Peinture au plomb dans les maisons d’avant 1978',
+      body: 'Gratter ou poncer une peinture au plomb crée une poussière dangereuse. Testez d’abord et engagez un rénovateur certifié plomb si nécessaire, surtout près des aires de jeux.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Choisissez un latex 100 % acrylique pour bois et vinyle, et un revêtement acrylique maçonnerie ou élastomère pour enduit et béton. Les surfaces rugueuses réduisent le rendement à 200–275 pi² par gallon : estimez par type de support. Gardez le même lot par couleur et notez la formule pour les retouches.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Combien de gallons pour peindre une maison de 2000 pi² ?',
+          answer: 'Environ 12 à 16 gallons pour deux couches sur les murs extérieurs, plus 2–4 gallons pour les boiseries.',
+        },
+        {
+          question: 'Quel rendement sur du crépi ou de la brique ?',
+          answer: 'Comptez 200 à 275 pi² par gallon sur les surfaces poreuses ou texturées.',
+        },
+        {
+          question: 'Combien de temps dure une peinture extérieure ?',
+          answer: 'Une peinture 100 % acrylique de qualité, bien préparée en deux couches, tient 7 à 10 ans, parfois plus sur murs abrités. Une mauvaise préparation, l’humidité ou une seule couche réduisent la durée à 3–5 ans.',
+        },
+        {
+          question: 'Quelle quantité de peinture pour les boiseries d’une maison de 2 000 pi² ?',
+          answer: 'Prévoyez 2 à 4 gallons pour rives, corniches, cadres de fenêtres, angles et portes extérieures, selon la quantité de boiseries.',
+        },
+      ],
+    },
+  ],
+};
+
+const exteriorPaintDe: ArticleTranslation = {
+  imageAlt: 'Hausansicht mit Fassadenfläche, Giebeldreieck und Berechnung der Außenfarbe',
+  ogImageAlt: 'Hausansicht mit Fassadenfläche, Giebeldreieck und Berechnung der Außenfarbe',
+  title: 'Außenfassaden-Farbrechner: Farbmenge & Kosten fürs Hausstreichen',
+  description:
+    'Berechnen Sie Gallonen Außenfarbe fürs Haus (12–16 Gallonen für 2000 sq ft, 2 Anstriche) inklusive Giebelflächen und Kostenrichtwerten.',
+  excerpt:
+    'Fassadenumfang richtig messen, Giebeldreiecke einrechnen, Fenster abziehen und Eigenleistung mit Profikosten vergleichen.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Kurzantwort: Wie viel Außenfarbe braucht ein Haus?' },
+    {
+      type: 'paragraph',
+      text: 'Für zwei Anstriche eines durchschnittlichen 2000-sq-ft-Hauses benötigen Sie 12 bis 16 Gallonen Fassadenfarbe sowie weitere 2 bis 4 Gallonen für Gesimse, Blenden und Türen.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Richtwerte nach Hausgröße',
+      body: '1500 sq ft (1 Etage): 9–11 Gallonen · 2000 sq ft (2 Etagen): 12–16 Gallonen · 2500 sq ft: 16–20 Gallonen (2 Anstriche).',
+    },
+    { type: 'heading', level: 2, id: 'exterior-paint-formula', text: 'Formel für Außenfarbe inklusive Giebelflächen' },
+    { type: 'formula', expression: 'Netto-Fassade = (Umfang × Wandhöhe) + Σ (0,5 × Giebelbreite × Giebelhöhe) − Öffnungen' },
+    { type: 'formula', expression: 'Gallonen = (Netto-Fassade × 2 Anstriche) ÷ Reichweite (250–350 sq ft/gal)' },
+    { type: 'heading', level: 2, id: 'gallons-by-home-size', text: 'Farbtabelle nach Hausgröße und Fassadenmaterial' },
+    {
+      type: 'table',
+      headers: ['Hausgröße', 'Fassade ca.', 'Glatt / Faserzement (2×)', 'Rauputz / Holz (2×)', 'Maler-Richtpreis'],
+      rows: [
+        ['1200 sq ft (1 Etage)', '1300 sq ft', '8–9 Gallonen', '10–11 Gallonen', '$1800–$3200'],
+        ['1500 sq ft (1 Etage)', '1600 sq ft', '9–11 Gallonen', '12–14 Gallonen', '$2200–$4200'],
+        ['2000 sq ft (2 Etagen)', '2200 sq ft', '12–14 Gallonen', '16–18 Gallonen', '$3000–$5800'],
+        ['2500 sq ft (2 Etagen)', '2700 sq ft', '15–17 Gallonen', '20–22 Gallonen', '$3800–$7200'],
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Fassadenbedarf mit der Vorlage Außenfassade in 3D berechnen',
+      body: 'Nutzen Sie die Vorlage Außenfassade (40×30 ft) im Farbrechner, um Höhe und Öffnungen anzupassen.',
+    },
+    { type: 'heading', level: 2, id: 'exterior-painting-cost', text: 'Was kostet es, ein Haus außen zu streichen?' },
+    {
+      type: 'paragraph',
+      text: 'Ein professioneller Außenanstrich liegt in den USA meist bei 1,50 bis 4,00 US-$ pro Quadratfuß Fassade (3000–5800 $ für 2000 sq ft), während reine Materialkosten in Eigenleistung bei 600–1100 $ liegen.',
+    },
+    { type: 'heading', level: 2, id: 'prep-primer-surface-checklist', text: 'Vorbereitung, Grundierung und Oberflächen-Checkliste außen' },
+    {
+      type: 'paragraph',
+      text: 'Die Vorbereitung bestimmt, wie lange der Außenanstrich hält. Waschen Sie die Fassade mit dem Hochdruckreiniger bei 1 500–2 000 psi und lassen Sie sie mindestens 24 Stunden trocknen. Lose Farbe abkratzen, glänzende Stellen anschleifen, Fugen abdichten und weiches Holz ersetzen. Nacktes Holz und ausgebesserte Stellen brauchen Punktgrundierung, etwa 1 Gallone je 1 500 bis 2 000 sq ft nackter Fassade.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Vor 1978 gebaute Häuser vor dem Abkratzen auf Blei testen; bei Blei zertifizierten Sanierer beauftragen.',
+        'Bei trockener Oberfläche und 10 bis 32 °C während der gesamten Trocknung streichen.',
+        'Im Schatten arbeiten, damit keine Ansatzstellen entstehen.',
+        'Fenster, Türen, Leuchten und Pflanzen abdecken, Abstand zu Dachrinnen halten.',
+        'Einen Deckanstrich prüfen und dünne Stellen vor dem zweiten ausbessern; zwei dünne Anstriche halten länger als einer.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Bleifarbe in Häusern vor 1978',
+      body: 'Abkratzen oder Schleifen erzeugt gefährlichen Staub. Zuerst testen und bei Blei einen zertifizierten Sanierer beauftragen, besonders in Spielbereichen.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Für Holz und Vinyl 100 % Acryllatex verwenden, für Putz und Beton Acryl-Mauerfarbe oder Elastomerbeschichtung. Raue Flächen senken die Ergiebigkeit auf 200–275 sq ft pro Gallone; nach Untergrundart schätzen. Gleiche Charge pro Farbe beibehalten und Rezeptur für Ausbesserungen notieren.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Wie viel Farbe braucht ein 2000-sq-ft-Haus außen?',
+          answer: 'Planen Sie 12 bis 16 Gallonen für zwei Anstriche der Fassade plus 2–4 Gallonen für Zierleisten und Türen ein.',
+        },
+        {
+          question: 'Wie weit reicht eine Gallone auf Rauputz oder Ziegel?',
+          answer: 'Auf rauen oder saugfähigen Fassaden sinkt die Reichweite auf etwa 200–275 sq ft pro Gallone.',
+        },
+        {
+          question: 'Wie lange hält Außenfarbe?',
+          answer: 'Hochwertige 100-%-Acrylfarbe mit guter Vorbereitung und zwei Anstrichen hält 7 bis 10 Jahre, geschützt länger. Schlechte Vorbereitung, Feuchtigkeit und nur ein Anstrich verkürzen auf 3 bis 5 Jahre.',
+        },
+        {
+          question: 'Wie viel Farbe für Zierleisten bei 2 000 sq ft?',
+          answer: '2 bis 4 Gallonen für Ortgang, Untersichten, Fensterrahmen, Eckbretter und Außentüren einplanen, je nach Umfang der Zierleisten.',
+        },
+      ],
+    },
+  ],
+};
+
+const exteriorPaintArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'exterior-house-paint-calculator',
+  slug: 'exterior-house-paint-calculator-guide',
+  category: 'paint',
+  title: 'Exterior House Paint Calculator Guide: Gallons & Cost',
+  description:
+    'Calculate how much paint for a house exterior (12–16 gallons for a 2,000 sq ft home, 2 coats), gable triangle math, and exterior painting cost.',
+  excerpt:
+    'Measure exterior siding perimeter, add triangular gable peaks, deduct doors and windows, and compare DIY vs. pro exterior house painting costs.',
+  publishedAt: '2026-12-16',
+  readingTimeMinutes: 2,
+  image: EXTERIOR_PAINT_HERO_IMAGE,
+  ogImage: EXTERIOR_PAINT_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['paint-calculator'],
+  relatedArticleSlugs: ['how-much-does-a-gallon-of-paint-cover', 'how-much-does-it-cost-to-paint-a-room'],
+  localized: { es: exteriorPaintEs, pt: exteriorPaintPt, fr: exteriorPaintFr, de: exteriorPaintDe },
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Quick answer: how much paint for a house exterior' },
+    {
+      type: 'paragraph',
+      text: 'For two full coats on an average 2,000 sq ft two-story home, expect 12 to 16 gallons of exterior body paint for the siding, plus an extra 2 to 4 gallons of accent or trim paint for fascia, soffits, window frames, and exterior doors.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Quick exterior paint guide by home footprint',
+      body: '1,500 sq ft (1-story): 9–11 gallons · 2,000 sq ft (2-story): 12–16 gallons · 2,500 sq ft (2-story): 16–20 gallons (for 2 coats).',
+    },
+    { type: 'heading', level: 2, id: 'exterior-paint-formula', text: 'Exterior paint calculator formula (including gables)' },
+    { type: 'formula', expression: 'Net Siding Area = (Perimeter × Wall Height) + Σ (0.5 × Gable Base × Gable Height) − Openings' },
+    { type: 'formula', expression: 'Exterior Gallons = (Net Siding Area × 2 Coats) ÷ Coverage Rate (250–350 sq ft/gal)' },
+    { type: 'heading', level: 2, id: 'gallons-by-home-size', text: 'Exterior paint gallon & cost chart by home size' },
+    {
+      type: 'table',
+      headers: ['Home floor area', 'Approx. siding area', 'Smooth siding (2 coats)', 'Stucco / rough wood (2 coats)', 'Pro cost estimate'],
+      rows: [
+        ['1,200 sq ft (1-story)', '1,300 sq ft', '8–9 gallons', '10–11 gallons', '$1,800–$3,200'],
+        ['1,500 sq ft (1-story)', '1,600 sq ft', '9–11 gallons', '12–14 gallons', '$2,200–$4,200'],
+        ['2,000 sq ft (2-story)', '2,200 sq ft', '12–14 gallons', '16–18 gallons', '$3,000–$5,800'],
+        ['2,500 sq ft (2-story)', '2,700 sq ft', '15–17 gallons', '20–22 gallons', '$3,800–$7,200'],
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Estimate exterior gallons with our Exterior preset in 3D',
+      body: 'Select the Exterior (40×30 ft) preset inside our Paint Calculator to adjust height, doors, windows, and cost per gallon.',
+    },
+    { type: 'heading', level: 2, id: 'exterior-painting-cost', text: 'How to estimate exterior house painting cost' },
+    {
+      type: 'paragraph',
+      text: 'Professional exterior house painting in the US averages $1.50 to $4.00 per square foot of siding area ($3,000 to $5,800 for a typical 2,000 sq ft home), including power washing, scraping, caulking, primer, and two finish coats. DIY homeowners typically spend $600 to $1,100 on high-grade exterior paint and prep supplies.',
+    },
+    { type: 'heading', level: 2, id: 'prep-primer-surface-checklist', text: 'Prep, primer & surface checklist before exterior painting' },
+    {
+      type: 'paragraph',
+      text: 'Surface preparation decides how long an exterior paint job lasts. Wash the siding with a pressure washer at 1,500 to 2,000 psi, then let it dry for at least 24 hours. Scrape loose paint, sand glossy spots, caulk gaps around trim and windows, and repair any soft or rotten wood before painting. Bare wood and patched areas need a spot primer, which adds roughly 1 gallon for every 1,500 to 2,000 sq ft of bare siding.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Test for lead paint before scraping if your house was built before 1978; use a lead-safe certified contractor when lead is present.',
+        'Paint when surfaces are dry and the air temperature stays between 50°F and 90°F for the full drying time.',
+        'Work in shade so wet paint does not dry too fast and leave lap marks.',
+        'Mask windows, doors, lights, and plants, and keep paint away from gutters and downspouts.',
+        'Apply one finish coat and check for thin spots before the second coat; two thin coats last longer than one thick coat.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Lead paint in homes built before 1978',
+      body: 'Scraping or sanding lead paint creates dangerous dust. Test painted surfaces first, and hire a lead-safe certified renovator if lead is found, especially where children play.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Choose 100% acrylic latex paint for wood and vinyl siding, and an acrylic masonry or elastomeric coating for stucco and concrete. Rough surfaces cut coverage to 200 to 275 sq ft per gallon, so estimate by surface type rather than using one number for the whole house. Keep the same paint batch for each color and write down the formula for future touch-ups.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'How much paint do I need to paint a 2,000 sq ft house exterior?',
+          answer: 'Plan on 12 to 16 gallons for two coats on the main siding, plus 2 to 4 gallons for trim, shutters, fascia, and exterior doors.',
+        },
+        {
+          question: 'How many square feet does exterior paint cover on stucco or brick?',
+          answer: 'Porous or heavily textured siding such as stucco, rough cedar, or unpainted brick drops coverage to 200–275 sq ft per gallon.',
+        },
+        {
+          question: 'Should I spray or roll exterior house paint?',
+          answer: 'Spraying is faster on large flat siding, but rolling or back-brushing works paint into the surface and gives better adhesion, especially on rough stucco, brick, and wood. Many crews spray the body and back-roll it for even coverage.',
+        },
+        {
+          question: 'How long does exterior paint last?',
+          answer: 'A quality 100% acrylic latex paint with proper prep and two coats lasts 7 to 10 years, and sometimes longer on protected walls. Poor prep, moisture, and one-coat applications shorten the life to 3 to 5 years.',
+        },
+        {
+          question: 'How much trim paint does a 2,000 sq ft house need?',
+          answer: 'Plan on 2 to 4 gallons for fascia, soffits, window frames, corner boards, and exterior doors, depending on how much trim the house has.',
+        },
+      ],
+    },
+  ],
+};
+
+const paintCostEs: ArticleTranslation = {
+  imageAlt: 'Comparación de costo DIY vs pintor profesional para pintar una habitación',
+  ogImageAlt: 'Comparación de costo DIY vs pintor profesional para pintar una habitación',
+  title: '¿Cuánto cuesta pintar una habitación? Guía y calculadora de costos',
+  description:
+    'Pintar un cuarto de 12×12 ft cuesta $100–$200 USD en materiales DIY o $400–$900 con pintor profesional. Tabla de precios por tamaño y consejos.',
+  excerpt:
+    'Desglose real de costos para pintar habitaciones, techos y molduras: DIY vs profesional, precio por pie cuadrado y ahorro.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Respuesta rápida: costo de pintar una habitación' },
+    {
+      type: 'paragraph',
+      text: 'En Estados Unidos, pintar una habitación estándar de 12 × 12 pies (solo paredes, 2 manos) cuesta entre $100 y $200 USD si lo haces tú mismo, o entre $400 y $900 USD contratando a un pintor profesional.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Costo por pie cuadrado',
+      body: 'DIY (pintura + rodillos/cinta): $0,30–$0,60 por sq ft de pared · Profesional (paredes): $2–$4 por sq ft de piso (o $3–$6 incluyendo techo y molduras).',
+    },
+    { type: 'heading', level: 2, id: 'diy-vs-pro-cost', text: 'Presupuesto DIY vs. pintor profesional' },
+    {
+      type: 'list',
+      items: [
+        'Pintura de calidad ($40–$75/galón): 2 galones = $80–$150 USD.',
+        'Herramientas DIY (rodillo, charola, brocha, cinta, plástico): $30–$50 USD.',
+        'Mano de obra profesional: representa el 70 %–80 % del presupuesto total e incluye resane, lijado y limpieza.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'cost-by-room-size', text: 'Tabla de costos estimados por tamaño de habitación' },
+    {
+      type: 'table',
+      headers: ['Habitación', 'Área de piso', 'Galones (2 manos)', 'Costo DIY (material)', 'Costo profesional'],
+      rows: [
+        ['Baño pequeño (8×6 ft)', '48 sq ft', '1–2 galones', '$60–$110', '$250–$500'],
+        ['Dormitorio (12×12 ft)', '144 sq ft', '2 galones', '$100–$200', '$400–$900'],
+        ['Recámara principal (16×14 ft)', '224 sq ft', '2–3 galones', '$140–$260', '$550–$1200'],
+        ['Sala abierta (20×16 ft)', '320 sq ft', '3–4 galones', '$180–$340', '$750–$1600'],
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calcula el costo de pintura de tu cuarto en 3D',
+      body: 'Activa la estimación de costo en la calculadora para multiplicar galones por el precio de tu pintura.',
+    },
+    { type: 'heading', level: 2, id: 'factors-and-savings', text: 'Factores que suben el precio y cómo ahorrar' },
+    {
+      type: 'list',
+      items: [
+        'Incluir techo, molduras y puertas suele sumar 35 %–50 % al costo del pintor.',
+        'Pasar de un color muy oscuro a blanco exige imprimante previo más 2 manos completas.',
+        'Comprar cubetas de 5 galones para pintar varias habitaciones ahorra 15 %–25 % por galón.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'timeline-and-choosing-painter', text: 'Cuánto tarda pintar y cómo elegir pintor' },
+    {
+      type: 'paragraph',
+      text: 'Un dormitorio estándar de 12 × 12 pies toma un día largo o un fin de semana para un pintor DIY cuidadoso: de 2 a 3 horas de preparación, 1 hora de recortes y de 2 a 3 horas por capa con secado entre capas. Un equipo profesional suele terminar un dormitorio en un día y un interior completo en 3 a 5 días, según el número de habitaciones y cuánto trabajo de molduras y techo incluya.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Pide tres presupuestos escritos que indiquen qué incluyen: preparación y parches, imprimador, número de capas finales, marca de pintura, techo y molduras, y limpieza.',
+        'Pregunta si el pintor tiene licencia y seguro, y si el trabajo lo hará su equipo o subcontratistas.',
+        'Revisa reseñas locales recientes y pide ver habitaciones similares que haya pintado.',
+        'Mantén el anticipo bajo (a menudo 10% a 30% para materiales) y paga el saldo solo después de una revisión final.',
+        'Evita pagos grandes en efectivo por adelantado y deja por escrito fecha de inicio, forma de pago y garantía.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Ahorra sin bajar la calidad',
+      body: 'Agenda en temporada baja, combina varias habitaciones del mismo color y encárgate tú de mover muebles y enmascarar. Estos pasos pueden bajar el presupuesto sin reducir capas ni preparación.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Si pintas tú mismo, compra pintura y brochas de calidad, porque tu tiempo es la mano de obra y la pintura barata pide más capas. Trabaja una pared a la vez, mantén el borde húmedo y lija ligeramente entre capas en molduras. Para paredes altas, escaleras o techos, compara el costo de rentar equipo adecuado con contratar a un profesional solo para esas zonas.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuánto cuesta pintar el interior de una casa de 2000 sq ft?',
+          answer: 'En EE. UU., pintar todo el interior de una casa de 2000 sq ft con un profesional suele costar entre $3500 y $7500 USD según altura de techos y molduras.',
+        },
+        {
+          question: '¿Cuántos galones necesito para un cuarto de 12×12?',
+          answer: 'Un cuarto de 12×12 con techos de 8 ft tiene unos 333 sq ft netos de pared, por lo que requiere 2 galones para dos manos.',
+        },
+        {
+          question: '¿Cuánto cobran los pintores por hora?',
+          answer: 'Muchos pintores cotizan por habitación o por pie cuadrado, no por hora. Cuando cobran por hora, la mano de obra en EE. UU. suele ser de $25 a $50 por pintor por hora, según la región y el tipo de trabajo.',
+        },
+        {
+          question: '¿Cuántos galones presupuesto para un interior de 2,000 pies cuadrados?',
+          answer: 'Solo paredes y dos capas: calcula de 10 a 15 galones según la altura del techo y cuántos espacios abiertos comparten muros largos. Compra del mismo lote por color.',
+        },
+        {
+          question: '¿Conviene pintar una habitación o toda la casa a la vez?',
+          answer: 'Pintar varias habitaciones juntas suele costar menos por habitación, porque el pintor se instala una sola vez y compra pintura en lotes mayores. El precio por habitación puede ser 10% a 20% menor que en un trabajo de una sola habitación.',
+        },
+        {
+          question: '¿Debo vaciar la habitación antes de que lleguen los pintores?',
+          answer: 'Sí. Retira objetos pequeños, cuadros y muebles hacia el centro o fuera de la habitación. La mayoría de los equipos cubre pisos y muebles grandes, pero una habitación despejada acelera el trabajo y reduce el riesgo de daños.',
+        },
+      ],
+    },
+  ],
+};
+
+const paintCostPt: ArticleTranslation = {
+  imageAlt: 'Comparativo de orçamento DIY vs pintor profissional para pintar um quarto',
+  ogImageAlt: 'Comparativo de orçamento DIY vs pintor profissional para pintar um quarto',
+  title: 'Quanto custa pintar um quarto? Guia e calculadora de custos',
+  description:
+    'Pintar um quarto 12×12 ft custa US$ 100–200 em materiais DIY ou US$ 400–900 com pintor profissional. Tabela por tamanho e dicas de economia.',
+  excerpt:
+    'Comparação de custos para pintura interna: materiais por conta própria vs mão de obra profissional, preço por sq ft e extras de teto.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Resposta rápida: quanto custa pintar um cômodo' },
+    {
+      type: 'paragraph',
+      text: 'Nos EUA, pintar um quarto padrão de 12 × 12 ft (paredes, 2 demãos) custa de US$ 100 a US$ 200 fazendo por conta própria, ou de US$ 400 a US$ 900 com pintor profissional.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Custo por pé quadrado',
+      body: 'DIY (tinta + acessórios): US$ 0,30–0,60 por sq ft de parede · Profissional (paredes): US$ 2–4 por sq ft de piso (ou US$ 3–6 com teto e rodapés).',
+    },
+    { type: 'heading', level: 2, id: 'diy-vs-pro-cost', text: 'Orçamento DIY vs. pintor profissional' },
+    {
+      type: 'list',
+      items: [
+        'Tinta de boa qualidade (US$ 40–75/galão): 2 galões = US$ 80–150.',
+        'Materiais de apoio (rolo, bandeja, fita, lona): US$ 30–50.',
+        'Mão de obra profissional: representa 70%–80% do valor total e inclui preparo e lixamento.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'cost-by-room-size', text: 'Tabela de custos por tamanho do ambiente' },
+    {
+      type: 'table',
+      headers: ['Ambiente', 'Área de piso', 'Galões (2 demãos)', 'Custo DIY (material)', 'Custo profissional'],
+      rows: [
+        ['Banheiro (8×6 ft)', '48 sq ft', '1–2 galões', '$60–$110', '$250–$500'],
+        ['Quarto (12×12 ft)', '144 sq ft', '2 galões', '$100–$200', '$400–$900'],
+        ['Suíte (16×14 ft)', '224 sq ft', '2–3 galões', '$140–$260', '$550–$1200'],
+        ['Sala ampla (20×16 ft)', '320 sq ft', '3–4 galões', '$180–$340', '$750–$1600'],
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calcule o custo da tinta do seu quarto em 3D',
+      body: 'Ative a estimativa de custo na calculadora para multiplicar o volume de tinta pelo preço por galão.',
+    },
+    { type: 'heading', level: 2, id: 'factors-and-savings', text: 'O que encarece a pintura e como economizar' },
+    {
+      type: 'list',
+      items: [
+        'Pintar teto, portas e rodapés acrescenta de 35% a 50% ao orçamento profissional.',
+        'Mudar de cor escura para clara pede 1 demão de selador/primer antes das 2 demãos finais.',
+        'Comprar baldes de 5 galões para toda a casa reduz o custo por galão em 15%–25%.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'timeline-and-choosing-painter', text: 'Quanto tempo leva e como escolher um pintor' },
+    {
+      type: 'paragraph',
+      text: 'Um quarto de 12 × 12 pés leva um dia longo ou um fim de semana para quem pinta com cuidado: 2 a 3 horas de preparo, 1 hora de recortes e 2 a 3 horas por demão. Uma equipe profissional termina um quarto em um dia e o interior completo em 3 a 5 dias, conforme o número de ambientes e o trabalho de teto e molduras.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Peça três orçamentos escritos informando preparo, massa, selador, número de demãos, marca da tinta, teto, molduras e limpeza.',
+        'Confirme licença, seguro e se o serviço será feito pela própria equipe ou por terceiros.',
+        'Leia avaliações locais recentes e peça fotos ou visitas a trabalhos semelhantes.',
+        'Mantenha o sinal baixo (10% a 30% para materiais) e pague o restante após a vistoria final.',
+        'Evite pagamentos altos em dinheiro antecipados e registre por escrito prazo, pagamentos e garantia.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Economize sem perder qualidade',
+      body: 'Pinte na baixa temporada, agrupe vários ambientes na mesma cor e faça você mesmo a remoção de móveis e a fita de proteção. Isso reduz o orçamento sem cortar demãos ou preparo.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Se for pintar, compre tinta e pincéis de qualidade: seu tempo é a mão de obra e tinta barata exige mais demãos. Trabalhe um trecho por vez, mantenha o canto molhado e lixe levemente entre demãos nas molduras. Para pé-direito alto, escadas ou tetos, compare alugar equipamento adequado com contratar profissional apenas para essas áreas.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quanto custa pintar o interior de uma casa de 2000 sq ft?',
+          answer: 'Pintar toda a parte interna de uma casa de 2000 sq ft custa em média US$ 3500 a US$ 7500 com mão de obra.',
+        },
+        {
+          question: 'Quantos galões vai em um quarto de 12×12?',
+          answer: 'Com paredes de 8 ft, a área líquida fica em torno de 333 sq ft, exigindo 2 galões para duas demãos.',
+        },
+        {
+          question: 'Quanto os pintores cobram por hora?',
+          answer: 'Muitos cobram por ambiente ou por área, não por hora. Quando cobram por hora, a mão de obra nos EUA fica em torno de $25 a $50 por pintor/hora, conforme a região e o serviço.',
+        },
+        {
+          question: 'Quantos galões para 2 000 sq ft de interior?',
+          answer: 'Só paredes, duas demãos: reserve de 10 a 15 galões, conforme o pé-direito e a quantidade de ambientes integrados. Compre tudo do mesmo lote por cor.',
+        },
+      ],
+    },
+  ],
+};
+
+const paintCostFr: ArticleTranslation = {
+  imageAlt: 'Comparatif coût bricolage DIY vs peintre professionnel pour une pièce',
+  ogImageAlt: 'Comparatif coût bricolage DIY vs peintre professionnel pour une pièce',
+  title: 'Combien coûte la peinture d’une pièce ? Guide et calculateur de coût',
+  description:
+    'Peindre une chambre 12×12 pi coûte 100–200 $ en matériel DIY ou 400–900 $ avec un peintre pro. Tableau des prix par pièce et astuces.',
+  excerpt:
+    'Détail des coûts pour peindre murs, plafonds et boiseries : matériel DIY vs artisan peintre, tarif au pied carré et conseils.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Réponse rapide : coût pour peindre une pièce' },
+    {
+      type: 'paragraph',
+      text: 'En Amérique du Nord, peindre une chambre de 12 × 12 pi (murs seuls, 2 couches) coûte 100 à 200 $ US en matériaux DIY, ou 400 à 900 $ US par un peintre professionnel.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Repère au pied carré',
+      body: 'DIY (peinture + matériel) : 0,30–0,60 $ / pi² mural · Pro (murs) : 2–4 $ / pi² au sol (3–6 $ avec plafond et plinthes).',
+    },
+    { type: 'heading', level: 2, id: 'diy-vs-pro-cost', text: 'Budget DIY vs. peintre professionnel' },
+    {
+      type: 'list',
+      items: [
+        'Peinture de qualité (40–75 $/gallon) : 2 gallons = 80–150 $.',
+        'Fournitures (rouleaux, bac, ruban, bâche) : 30–50 $.',
+        'Main-d’œuvre pro : représente 70 %–80 % du devis et inclut rebouchage et ponçage.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'cost-by-room-size', text: 'Tableau des coûts selon la taille de la pièce' },
+    {
+      type: 'table',
+      headers: ['Pièce', 'Surface au sol', 'Gallons (2 couches)', 'Coût DIY (matériel)', 'Coût pro'],
+      rows: [
+        ['Salle d’eau (8×6 pi)', '48 pi²', '1–2 gallons', '$60–$110', '$250–$500'],
+        ['Chambre (12×12 pi)', '144 pi²', '2 gallons', '$100–$200', '$400–$900'],
+        ['Suite (16×14 pi)', '224 pi²', '2–3 gallons', '$140–$260', '$550–$1200'],
+        ['Grand salon (20×16 pi)', '320 pi²', '3–4 gallons', '$180–$340', '$750–$1600'],
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Estimez le coût de peinture de votre pièce en 3D',
+      body: 'Activez l’estimation de coût dans le calculateur pour multiplier les gallons par votre prix unitaire.',
+    },
+    { type: 'heading', level: 2, id: 'factors-and-savings', text: 'Facteurs de coût et astuces pour économiser' },
+    {
+      type: 'list',
+      items: [
+        'Ajouter plafond, portes et plinthes augmente souvent le devis pro de 35 %–50 %.',
+        'Recouvrir une teinte foncée par du blanc nécessite un apprêt avant deux couches de finition.',
+        'Acheter des seaux de 5 gallons pour plusieurs pièces réduit le prix au gallon de 15 %–25 %.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'timeline-and-choosing-painter', text: 'Durée des travaux et comment choisir un peintre' },
+    {
+      type: 'paragraph',
+      text: 'Une chambre de 12 × 12 pieds demande une longue journée ou un week-end à un bricoleur soigneux : 2 à 3 heures de préparation, 1 heure de découpes et 2 à 3 heures par couche. Une équipe professionnelle termine une chambre en une journée et l’intérieur complet en 3 à 5 jours, selon le nombre de pièces et l’étendue des plafonds et boiseries.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Demandez trois devis écrits détaillant préparation et rebouchage, primaire, nombre de couches, marque, plafond, boiseries et nettoyage.',
+        'Vérifiez licence, assurance et si l’équipe ou des sous-traitants réalisent les travaux.',
+        'Consultez des avis locaux récents et demandez à voir des pièces similaires.',
+        'Gardez un acompte limité (souvent 10 à 30 % pour les matériaux) et réglez le solde après réception.',
+        'Évitez les gros paiements en espèces à l’avance et faites écrire dates, échéancier et garantie.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Économiser sans réduire la qualité',
+      body: 'Peignez hors saison, regroupez plusieurs pièces dans la même teinte et faites vous-même les déplacements et masquages. Sans réduire le nombre de couches ni la préparation.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Si vous peignez vous-même, achetez peinture et pinceaux de qualité : votre temps est la main-d’œuvre et une peinture bon marché exige plus de couches. Travaillez mur par mur, gardez un bord humide et poncez légèrement entre couches sur les boiseries. Pour les murs hauts, cages d’escalier ou plafonds, comparez location de matériel et intervention ponctuelle d’un pro.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Combien coûte la peinture intérieure d’une maison de 2000 pi² ?',
+          answer: 'Un chantier complet de 2000 pi² par un peintre coûte généralement 3500 à 7500 $ US selon les plafonds et boiseries.',
+        },
+        {
+          question: 'Combien de gallons faut-il pour une pièce de 12×12 pi ?',
+          answer: 'Avec des murs de 8 pi, il reste environ 333 pi² nets, soit 2 gallons pour deux couches.',
+        },
+        {
+          question: 'Combien facturent les peintres de l’heure ?',
+          answer: 'Beaucoup chiffrent à la pièce ou au pied carré. À l’heure, la main-d’œuvre aux États-Unis tourne autour de 25 à 50 $ par peintre et par heure selon la région.',
+        },
+        {
+          question: 'Quelle quantité de peinture pour 2 000 pi² intérieurs ?',
+          answer: 'Murs seuls, deux couches : comptez environ 10 à 15 gallons selon la hauteur et le nombre de pièces ouvertes. Achetez le même lot par couleur.',
+        },
+      ],
+    },
+  ],
+};
+
+const paintCostDe: ArticleTranslation = {
+  imageAlt: 'Kostenvergleich Heimwerker vs. Malerbetrieb beim Zimmerstreichen',
+  ogImageAlt: 'Kostenvergleich Heimwerker vs. Malerbetrieb beim Zimmerstreichen',
+  title: 'Was kostet es, ein Zimmer zu streichen? Kostenübersicht & Rechner',
+  description:
+    'Ein 12×12-ft-Zimmer kostet 100–200 $ Material in Eigenleistung oder 400–900 $ vom Maler. Preistabelle nach Raumgröße und Spartipps.',
+  excerpt:
+    'DIY-Budget vs. Malerbetrieb für Wände, Decken und Türen: Kosten pro Quadratfuß, benötigte Gallonen und Spartipps.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Kurzantwort: Kosten fürs Zimmerstreichen' },
+    {
+      type: 'paragraph',
+      text: 'Ein 12 × 12 ft Schlafzimmer (nur Wände, 2 Anstriche) kostet in den USA etwa 100 bis 200 US-$ in Eigenleistung oder 400 bis 900 US-$ durch einen Malerbetrieb.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Kosten pro Quadratfuß',
+      body: 'DIY (Farbe + Zubehör): 0,30–0,60 $ pro sq ft Wandfläche · Malerbetrieb (Wände): 2–4 $ pro sq ft Bodenfläche (3–6 $ inkl. Decke & Leisten).',
+    },
+    { type: 'heading', level: 2, id: 'diy-vs-pro-cost', text: 'Eigenleistung (DIY) vs. Malerbetrieb' },
+    {
+      type: 'list',
+      items: [
+        'Qualitätsfarbe (40–75 $/Gallone): 2 Gallonen = 80–150 $.',
+        'Werkzeug & Abdeckmaterial (Rollen, Wanne, Klebeband, Folie): 30–50 $.',
+        'Arbeitslohn: macht 70 %–80 % eines Angebots aus und enthält Spachteln und Schleifen.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'cost-by-room-size', text: 'Kostentabelle nach Raumgröße' },
+    {
+      type: 'table',
+      headers: ['Raum', 'Grundfläche', 'Gallonen (2×)', 'DIY-Material', 'Malerbetrieb'],
+      rows: [
+        ['Gäste-WC (8×6 ft)', '48 sq ft', '1–2 Gallonen', '$60–$110', '$250–$500'],
+        ['Schlafzimmer (12×12 ft)', '144 sq ft', '2 Gallonen', '$100–$200', '$400–$900'],
+        ['Hauptschlafzimmer (16×14 ft)', '224 sq ft', '2–3 Gallonen', '$140–$260', '$550–$1200'],
+        ['Wohnzimmer (20×16 ft)', '320 sq ft', '3–4 Gallonen', '$180–$340', '$750–$1600'],
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Zimmer-Farbkosten direkt im 3D-Rechner ermitteln',
+      body: 'Aktivieren Sie die Kostenschätzung, um Gallonen und Liter mit Ihrem Farbpreis zu multiplizieren.',
+    },
+    { type: 'heading', level: 2, id: 'factors-and-savings', text: 'Kostentreiber und einfache Spartipps' },
+    {
+      type: 'list',
+      items: [
+        'Decken, Türen und Fußleisten erhöhen ein Malerangebot typischerweise um 35 %–50 %.',
+        'Beim Überstreichen dunkler Töne spart ein Voranstrich mit Grundierung einen dritten Deckanstrich.',
+        '5-Gallonen-Eimer senken den Preis pro Gallone bei mehreren Räumen um 15 %–25 %.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'timeline-and-choosing-painter', text: 'Dauer und woran man einen guten Maler erkennt' },
+    {
+      type: 'paragraph',
+      text: 'Ein Schlafzimmer von 12 × 12 Fuß kostet einen langen Tag oder ein Wochenende sorgfältiger Eigenarbeit: 2 bis 3 Stunden Vorbereitung, 1 Stunde Kantenziehen und 2 bis 3 Stunden pro Anstrich. Ein Profiteam schafft ein Zimmer meist an einem Tag und eine ganze Wohnung in 3 bis 5 Tagen, je nach Räumen sowie Decken- und Leistenumfang.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Drei schriftliche Angebote verlangen mit Angabe zu Vorbereitung und Ausbesserung, Grundierung, Anzahl der Deckanstriche, Farbmarke, Decke, Leisten und Reinigung.',
+        'Nach Lizenz und Versicherung fragen sowie ob das eigene Team oder Subunternehmer arbeiten.',
+        'Aktuelle lokale Bewertungen prüfen und Referenzräume besichtigen.',
+        'Anzahlung klein halten (oft 10 bis 30 % für Material) und Rest nach Abnahme zahlen.',
+        'Keine großen Barvorauszahlungen leisten; Termin, Zahlungsplan und Gewährleistung schriftlich festhalten.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Sparen ohne Qualitätsverlust',
+      body: 'In der Nebensaison streichen, mehrere Räume in einer Farbe bündeln und Möbelrücken sowie Abkleben selbst erledigen. Das senkt das Angebot, ohne Anstriche oder Vorbereitung zu kürzen.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Wer selbst streicht, sollte hochwertige Farbe und Pinsel kaufen: Zeit ist die Arbeitsleistung und billige Farbe braucht mehr Anstriche. Wandweise arbeiten, nasse Kante halten und Leisten zwischen Anstrichen leicht anschleifen. Für hohe Wände, Treppenhäuser oder Decken lohnt ein Vergleich zwischen Gerätemiete und Profi für diese Flächen.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Was kostet es, ein 2000-sq-ft-Haus innen zu streichen?',
+          answer: 'Ein kompletter Innenanstrich durch einen Fachbetrieb liegt in den USA meist bei 3500 bis 7500 US-$.',
+        },
+        {
+          question: 'Wie viele Gallonen braucht ein 12×12-Zimmer?',
+          answer: 'Bei 8 ft Deckenhöhe bleiben rund 333 sq ft Netto-Wandfläche — dafür reichen 2 Gallonen für zwei Anstriche.',
+        },
+        {
+          question: 'Was kostet ein Maler pro Stunde?',
+          answer: 'Viele rechnen pro Raum oder Quadratfuß. Bei Stundenabrechnung liegen die Lohnkosten in den USA meist bei etwa 25 bis 50 $ pro Maler und Stunde, je nach Region.',
+        },
+        {
+          question: 'Wie viel Farbe für 2 000 sq ft Innenfläche?',
+          answer: 'Nur Wände, zwei Anstriche: etwa 10 bis 15 Gallonen je nach Deckenhöhe und offenen Räumen. Pro Farbe dieselbe Charge kaufen.',
+        },
+      ],
+    },
+  ],
+};
+
+const roomPaintCostArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'interior-room-painting-cost',
+  slug: 'how-much-does-it-cost-to-paint-a-room',
+  category: 'paint',
+  title: 'How Much Does It Cost to Paint a Room? (DIY vs. Pro Guide)',
+  description:
+    'Painting a 12×12 room costs $100–$200 DIY for paint and supplies, or $400–$900 for a pro painter. See cost per sq ft, room-size chart, and savings tips.',
+  excerpt:
+    'Compare DIY material budgets vs. professional interior painting estimates ($2–$6/sq ft) across bedrooms, bathrooms, living rooms, and full 2,000 sq ft homes.',
+  publishedAt: '2026-12-16',
+  readingTimeMinutes: 2,
+  image: PAINT_COST_HERO_IMAGE,
+  ogImage: PAINT_COST_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['paint-calculator'],
+  relatedArticleSlugs: ['how-much-paint-do-i-need-for-a-room', 'how-much-does-a-gallon-of-paint-cover', 'exterior-house-paint-calculator-guide'],
+  localized: { es: paintCostEs, pt: paintCostPt, fr: paintCostFr, de: paintCostDe },
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Quick answer: how much it costs to paint a room' },
+    {
+      type: 'paragraph',
+      text: 'In the US, painting a standard 12 × 12 ft bedroom (walls only, 2 coats) costs $100 to $200 DIY for paint and supplies, or $400 to $900 when hiring a professional interior painter.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Interior painting cost per square foot',
+      body: 'DIY materials only: $0.30–$0.60 per wall sq ft · Pro painter (walls): $2–$4 per floor sq ft (or $3–$6 including ceiling, trim, and doors).',
+    },
+    { type: 'heading', level: 2, id: 'diy-vs-pro-cost', text: 'DIY paint cost vs. professional painting estimate' },
+    {
+      type: 'list',
+      items: [
+        'Quality interior paint ($40–$75/gal): 2 gallons for a standard bedroom = $80–$150.',
+        'DIY painting supplies (rollers, tray, angled brush, painter’s tape, drop cloth): $30–$50.',
+        'Professional labor: accounts for 70%–80% of a pro quote, covering drywall patching, sanding, caulking, cutting-in, and cleanup.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'cost-by-room-size', text: 'Room painting cost chart by room size' },
+    {
+      type: 'table',
+      headers: ['Room type', 'Floor area', 'Gallons (2 coats)', 'DIY material cost', 'Pro painter cost'],
+      rows: [
+        ['Half / small bath (8×6 ft)', '48 sq ft', '1–2 gallons', '$60–$110', '$250–$500'],
+        ['Standard bedroom (12×12 ft)', '144 sq ft', '2 gallons', '$100–$200', '$400–$900'],
+        ['Primary bedroom (16×14 ft)', '224 sq ft', '2–3 gallons', '$140–$260', '$550–$1,200'],
+        ['Open living room (20×16 ft)', '320 sq ft', '3–4 gallons', '$180–$340', '$750–$1,600'],
+      ],
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calculate your exact room paint cost in 3D',
+      body: 'Enter your room size and enable "Estimate Material Cost" in our Paint Calculator to multiply gallons by your chosen paint price.',
+    },
+    { type: 'heading', level: 2, id: 'factors-and-savings', text: 'What increases painting cost and how to save' },
+    {
+      type: 'list',
+      items: [
+        'Adding ceilings, baseboards, and interior doors typically raises a contractor quote by 35%–50%.',
+        'Painting over dark colors or glossy finishes requires a coat of primer before two finish coats.',
+        'Buying 5-gallon pails when painting multiple rooms in the same neutral shade saves 15%–25% per gallon.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'timeline-and-choosing-painter', text: 'How long painting takes and how to choose a painter' },
+    {
+      type: 'paragraph',
+      text: 'A standard 12 × 12 ft bedroom takes one long day or a weekend for a careful DIY painter: about 2 to 3 hours of prep, 1 hour to cut in, and 2 to 3 hours per coat with drying time between. A professional crew usually finishes a single bedroom in one day and a whole interior in 3 to 5 days, depending on how many rooms and how much trim and ceiling work is included.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Get three written quotes that state what is included: prep and patching, primer, number of finish coats, paint brand, ceiling and trim, and cleanup.',
+        'Ask whether the painter is licensed and insured, and whether the crew or subcontractors will do the work.',
+        'Check recent local reviews and ask to see similar rooms they have painted.',
+        'Keep deposits small (often 10% to 30% for materials) and pay the balance only after a walkthrough.',
+        'Avoid large cash payments up front and get the start date, payment schedule, and warranty in writing.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Save money without cutting quality',
+      body: 'Book painting in the slower season, bundle several rooms in the same color, and do your own furniture moving and masking. These steps can lower a quote without reducing coats or prep.',
+    },
+    {
+      type: 'paragraph',
+      text: 'If you paint yourself, buy quality paint and brushes, because labor is your time and cheap paint needs extra coats. Work on one wall at a time, keep a wet edge, and sand lightly between coats on trim. For high walls, stairwells, or ceilings, compare the cost of renting proper equipment with hiring a pro for just those areas.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'How much does it cost to paint the interior of a 2,000 sq ft house?',
+          answer: 'Professional whole-home interior painting for a 2,000 sq ft house typically runs $3,500 to $7,500 depending on ceiling height, wall condition, and whether trim and ceilings are included.',
+        },
+        {
+          question: 'How many gallons of paint do I need for a 12×12 room?',
+          answer: 'With 8-foot ceilings and standard window/door deductions (about 333 net wall sq ft), a 12×12 room needs 2 gallons for two full coats.',
+        },
+        {
+          question: 'Is it cheaper to paint one room or the whole house at once?',
+          answer: 'Painting several rooms together usually costs less per room because the painter sets up once and buys paint in larger batches. Expect whole-house pricing per room to be 10% to 20% lower than a single-room job.',
+        },
+        {
+          question: 'Do I need to empty the room before painters arrive?',
+          answer: 'Yes. Clear small items, remove wall art, and move furniture to the center or out of the room. Most crews cover floors and large furniture, but a clear room lets them finish faster and lowers the chance of damage.',
+        },
+        {
+          question: 'How much do painters charge per hour?',
+          answer: 'Many painters quote per room or per square foot rather than hourly. When billed hourly, labor in the US commonly runs about $25 to $50 per painter per hour, depending on the region and the type of work.',
+        },
+        {
+          question: 'How many gallons should I budget for a 2,000 sq ft interior?',
+          answer: 'For walls only, two coats, plan on about 10 to 15 gallons depending on ceiling height and how many open rooms share long walls. Buy from the same batch for each color.',
+        },
+      ],
+    },
+  ],
+};
+
+const primerDoorEs: ArticleTranslation = {
+  imageAlt: 'Diagrama de cobertura de imprimante y pintura necesaria para puertas y marcos',
+  ogImageAlt: 'Diagrama de cobertura de imprimante y pintura necesaria para puertas y marcos',
+  title: '¿Cuánto imprimante necesito? Guía para paredes, puertas y molduras',
+  description:
+    'Un galón de imprimante cubre 200–300 sq ft en tablaroca nueva o 300–400 en paredes pintadas. Además: cuánta pintura lleva una puerta (1 cuarto).',
+  excerpt:
+    'Rendimiento real del imprimante en tablaroca nueva vs. pared pintada y cuánta pintura comprar para puertas interiores y marcos.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'primer-coverage-answer', text: 'Respuesta rápida: cuánto imprimante necesitas' },
+    {
+      type: 'paragraph',
+      text: 'El imprimante rinde algo menos que la pintura de acabado en superficies porosas: calcula 200 a 300 sq ft por galón en tablaroca nueva o resanada, y 300 a 400 sq ft por galón sobre paredes ya pintadas (1 a 1,5 galones para una habitación de 12×12 ft).',
+    },
+    { type: 'heading', level: 2, id: 'primer-by-surface', text: 'Rendimiento del imprimante según el tipo de superficie' },
+    {
+      type: 'table',
+      headers: ['Superficie', 'Rendimiento (1 mano)', 'Cuarto 12×12 (333 sq ft)', 'Notas clave'],
+      rows: [
+        ['Tablaroca nueva / masilla', '200–300 sq ft/gal', '1,2–1,7 galones', 'Usa imprimante PVA para tablaroca'],
+        ['Pared pintada (cambio de color)', '300–400 sq ft/gal', '1 galón', 'Imprimante bloqueador o entintado'],
+        ['Madera cruda / manchas', '250–350 sq ft/gal', '1–1,3 galones', 'Imprimante bloqueador de taninos'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'door-and-trim-paint', text: 'Cuánta pintura se necesita para una puerta' },
+    {
+      type: 'paragraph',
+      text: 'Una puerta estándar de 36 × 80 pulgadas mide 20 pies cuadrados por cara (40 sq ft por ambos lados). A dos manos son 80 sq ft totales: un solo cuarto de galón (quart, 85–100 sq ft) alcanza cómodamente para pintar 1 puerta completa por ambos lados más su marco, y 1 galón rinde para 3 a 4 puertas con sus molduras (unos 300–380 sq ft); para 6 a 8 puertas, compra 2 galones.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calcula el área neta de tu habitación antes de comprar imprimante',
+      body: 'Usa 1 mano en la calculadora para estimar el imprimante de paredes.',
+    },
+    { type: 'heading', level: 2, id: 'when-to-prime', text: 'Cuándo es obligatorio aplicar imprimante' },
+    {
+      type: 'list',
+      items: [
+        'Sobre tablaroca nueva o zonas resanadas con pasta (para igualar la absorción).',
+        'Al pasar de un color oscuro o intenso a tonos claros o blancos.',
+        'Sobre pintura brillante anterior, madera con nudos o manchas de humedad.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'priming-and-door-workflow', text: 'Flujo de imprimador y puertas, tiempos de secado y consejos' },
+    {
+      type: 'paragraph',
+      text: 'Un buen trabajo de pintura sigue siempre el mismo orden: limpiar la superficie, lijar zonas brillantes, aplicar imprimador, lijar ligeramente el imprimador y aplicar dos capas finales delgadas. El imprimador de látex suele permitir una nueva capa en 1 a 4 horas y la pintura de látex en 2 a 4 horas, pero sigue siempre la etiqueta porque la humedad y la temperatura cambian el secado. Espera 24 horas antes de poner cinta o mover muebles contra la pintura fresca, y evita lavar la superficie durante 7 a 14 días mientras cura por completo.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Quita manijas, bisagras y herrajes, o cúbrelos con cinta con cuidado, antes de pintar una puerta.',
+        'Pinta la puerta en capas delgadas, con la brocha en la dirección de la veta o de los paneles y terminando con trazos suaves.',
+        'Sella los bordes superior e inferior de la puerta; esos bordes absorben humedad y se hinchan si quedan desnudos.',
+        'Deja secar cada capa antes de la siguiente; pintar demasiado pronto deja vetas y pintura blanda.',
+        'Pinta las molduras después de las paredes para cortar líneas limpias y cubrir marcas de rodillo.',
+        'Guarda un frasco pequeño etiquetado de cada color para retoques futuros.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Látex sobre pintura de aceite brillante vieja',
+      body: 'La pintura de látex puede desprenderse de molduras de aceite envejecido. Lija ligeramente, limpia y aplica imprimador de adherencia antes de la capa final; prueba primero en una zona oculta.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Cuando pidas imprimador y pintura juntos, usa imprimador pigmentado cercano al color final para tonos medios u oscuros. Cuesta poco más pero puede ahorrar una capa final y ayuda a cubrir de manera uniforme. Para una habitación típica de 12 × 12 pies, compra 1 a 1,5 galones de imprimador y 2 galones de pintura final; para 3 a 4 puertas con moldura, agrega de 1 cuarto a 1 galón de esmalte satinado o semi-brillante.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Alcanza 1 cuarto de pintura para pintar una puerta?',
+          answer: 'Sí. Un cuarto (32 oz) cubre 85–100 sq ft, suficiente para 2 manos por ambos lados de una puerta estándar (80 sq ft).',
+        },
+        {
+          question: '¿Necesito imprimante si la pintura dice "pintura + primer en uno"?',
+          answer: 'En paredes ya pintadas del mismo tono suele bastar, pero en tablaroca nueva, manchas o cambios fuertes de color sigue haciendo falta imprimante dedicado.',
+        },
+        {
+          question: '¿Cuánto tiempo después del imprimador puedo pintar?',
+          answer: 'El imprimador base agua suele estar listo para lijar y recibir pintura en 1 a 4 horas. El imprimador base aceite puede necesitar de 4 a 24 horas. Sigue la etiqueta y verifica que la superficie esté seca al tacto y sin zonas frías.',
+        },
+        {
+          question: '¿Cuánta pintura necesitan zócalos y molduras de una habitación?',
+          answer: 'Aproximadamente 1 cuarto de galón para un dormitorio estándar con 40 a 50 pies cuadrados de zócalo, marcos de puerta y molduras de ventana a dos capas. Agrega otro cuarto por cada puerta y marco adicional.',
+        },
+        {
+          question: '¿Puedo usar el mismo imprimador en paredes y molduras?',
+          answer: 'Sí, si es del mismo tipo. Un imprimador base agua de uso general sirve para tablaroca, madera y molduras ya pintadas. Para manchas, nudos y humo de incendios conviene usar un imprimador bloqueador a base de goma laca o aceite.',
+        },
+        {
+          question: '¿Debo lijar el imprimador antes de pintar?',
+          answer: 'Lija ligeramente el imprimador con grano 180 a 220 si se siente áspero o tiene marcas de brocha, y retira el polvo. Una capa lisa da mejor acabado, pero no hace falta lijar si la superficie ya quedó pareja.',
+        },
+      ],
+    },
+  ],
+};
+
+const primerDoorPt: ArticleTranslation = {
+  imageAlt: 'Diagrama de rendimento de selador e tinta necessária para portas e batentes',
+  ogImageAlt: 'Diagrama de rendimento de selador e tinta necessária para portas e batentes',
+  title: 'Quanto selador/primer preciso? Guia para paredes, portas e guarnições',
+  description:
+    'Um galão de primer rende 200–300 sq ft em drywall novo ou 300–400 em paredes pintadas. Veja também quanta tinta vai em uma porta (1 quarto).',
+  excerpt:
+    'Rendimento real de primer por tipo de superfície e quantidade exata de tinta para portas internas e externas.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'primer-coverage-answer', text: 'Resposta rápida: quanto primer você precisa' },
+    {
+      type: 'paragraph',
+      text: 'Um galão de primer rende cerca de 200 a 300 sq ft em drywall novo ou com massa corrida, e 300 a 400 sq ft em paredes já pintadas (1 a 1,5 galão para um quarto de 12×12 ft).',
+    },
+    { type: 'heading', level: 2, id: 'primer-by-surface', text: 'Rendimento do primer por tipo de superfície' },
+    {
+      type: 'table',
+      headers: ['Superfície', 'Rendimento (1 demão)', 'Quarto 12×12 (333 sq ft)', 'Observação'],
+      rows: [
+        ['Drywall novo / massa', '200–300 sq ft/gal', '1,2–1,7 galões', 'Use primer PVA específico'],
+        ['Parede pintada (troca de cor)', '300–400 sq ft/gal', '1 galão', 'Primer tingido ajuda na cobertura'],
+        ['Madeira crua / manchas', '250–350 sq ft/gal', '1–1,3 galões', 'Primer bloqueador de manchas'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'door-and-trim-paint', text: 'Quanta tinta precisa para pintar uma porta' },
+    {
+      type: 'paragraph',
+      text: 'Uma porta padrão (36 × 80 pol) tem 20 sq ft por lado (40 sq ft nos dois lados). Em duas demãos são 80 sq ft: 1 quarto de galão (quart, 85–100 sq ft) pinta 1 porta inteira dos dois lados com folga, e 1 galão completo rende para 3 a 4 portas com as molduras (cerca de 300–380 sq ft); para 6 a 8 portas, compre 2 galões.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calcule a área líquida da parede antes de comprar primer',
+      body: 'Selecione 1 demão na calculadora para estimar o consumo de selador/primer.',
+    },
+    { type: 'heading', level: 2, id: 'when-to-prime', text: 'Quando o primer é indispensável' },
+    {
+      type: 'list',
+      items: [
+        'Em drywall novo ou reparos com massa corrida para evitar diferenças de brilho.',
+        'Ao cobrir cores escuras com tons claros.',
+        'Sobre tinta brilhante antiga, madeira com nós ou manchas de água.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'priming-and-door-workflow', text: 'Fluxo de selador e portas, tempos de secagem e dicas' },
+    {
+      type: 'paragraph',
+      text: 'Um bom trabalho de pintura segue a mesma ordem: limpar, lixar áreas brilhantes, aplicar selador, lixar levemente o selador e aplicar duas demãos finas de tinta. Selador látex costuma aceitar nova demão em 1 a 4 horas e tinta látex em 2 a 4 horas, mas siga sempre o rótulo, pois umidade e temperatura alteram a secagem. Espere 24 horas antes de fita ou encostar móveis e evite lavar a superfície por 7 a 14 dias de cura completa.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Retire maçanetas, dobradiças e ferragens ou proteja com fita antes de pintar a porta.',
+        'Pinte a porta em demãos finas, seguindo o veio da madeira ou os painéis e finalizando com pinceladas leves.',
+        'Sele as bordas superior e inferior da porta; elas absorvem umidade e incham se ficarem nuas.',
+        'Deixe cada demão secar antes da próxima; repintar cedo causa marcas e tinta mole.',
+        'Pinte as molduras depois das paredes para recortar linhas limpas e cobrir marcas de rolo.',
+        'Guarde um pote etiquetado de cada cor para retoques.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Látex sobre verniz ou óleo brilhante antigo',
+      body: 'Látex pode descascar de molduras de óleo envelhecidas. Lixe levemente, limpe e aplique selador de aderência antes da demão final; teste antes em área escondida.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Pedindo selador e tinta juntos, use selador pigmentado próximo da cor final para tons médios ou escuros. Custa pouco mais, mas economiza uma demão e ajuda na cobertura uniforme. Para um quarto de 12 × 12 pés, compre 1 a 1,5 galão de selador e 2 galões de tinta; para 3 a 4 portas com batente, acrescente 1 quarto a 1 galão de esmalte acetinado ou semibrilho.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '1 quarto de tinta dá para pintar uma porta?',
+          answer: 'Sim. Um quarto (32 oz) cobre 85–100 sq ft, suficiente para 2 demãos dos dois lados de uma porta padrão (80 sq ft).',
+        },
+        {
+          question: 'Tinta "2 em 1 com primer" dispensa selador?',
+          answer: 'Apenas em repintura de cor semelhante; em drywall novo ou troca drástica de cor, o primer separado continua necessário.',
+        },
+        {
+          question: 'Quanto tempo após o selador posso pintar?',
+          answer: 'Selador à base de água fica pronto para lixar e receber tinta em 1 a 4 horas. Selador à base de óleo pode exigir 4 a 24 horas. Siga o rótulo e confirme que a superfície está seca ao toque, sem pontos frios.',
+        },
+        {
+          question: 'Quanta tinta para rodapés e molduras de um quarto?',
+          answer: 'Cerca de 1 quarto de galão para um dormitório padrão com 40 a 50 sq ft de rodapé, batentes e molduras de janela em duas demãos. Some outro quarto para cada porta e batente adicional.',
+        },
+      ],
+    },
+  ],
+};
+
+const primerDoorFr: ArticleTranslation = {
+  imageAlt: 'Schéma du rendement d’apprêt et de la quantité de peinture pour une porte',
+  ogImageAlt: 'Schéma du rendement d’apprêt et de la quantité de peinture pour une porte',
+  title: 'Quelle quantité d’apprêt prévoir ? Murs, portes et boiseries',
+  description:
+    'Un gallon d’apprêt couvre 200–300 pi² sur placo neuf ou 300–400 sur mur peint. Et combien de peinture pour une porte (1 quart).',
+  excerpt:
+    'Rendement réel d’un apprêt selon le support et quantité exacte de peinture pour peindre 1 ou plusieurs portes.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'primer-coverage-answer', text: 'Réponse rapide : quantité d’apprêt nécessaire' },
+    {
+      type: 'paragraph',
+      text: 'Un gallon d’apprêt couvre environ 200 à 300 pi² sur placo neuf ou enduit, et 300 à 400 pi² sur mur déjà peint (soit 1 à 1,5 gallon pour une pièce de 12×12 pi).',
+    },
+    { type: 'heading', level: 2, id: 'primer-by-surface', text: 'Rendement de l’apprêt selon le support' },
+    {
+      type: 'table',
+      headers: ['Support', 'Rendement (1 couche)', 'Pièce 12×12 (333 pi²)', 'Remarque'],
+      rows: [
+        ['Placo neuf / enduit', '200–300 pi²/gal', '1,2–1,7 gallon', 'Apprêt PVA spécial placo'],
+        ['Mur peint (changement teinte)', '300–400 pi²/gal', '1 gallon', 'Apprêt teinté recommandé'],
+        ['Bois brut / taches', '250–350 pi²/gal', '1–1,3 gallon', 'Apprêt bloqueur de taches'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'door-and-trim-paint', text: 'Combien de peinture pour peindre une porte' },
+    {
+      type: 'paragraph',
+      text: 'Une porte standard (36 × 80 po) mesure 20 pi² par face (40 pi² pour les deux faces). Pour deux couches (80 pi²), 1 quart (32 oz, 85–100 pi²) suffit largement pour une porte complète, et 1 gallon couvre 3 à 4 portes avec leurs cadres (environ 300–380 pi²) ; pour 6 à 8 portes, prenez 2 gallons.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Calculez votre surface murale nette avant d’acheter l’apprêt',
+      body: 'Réglez le calculateur sur 1 couche pour obtenir la quantité d’apprêt.',
+    },
+    { type: 'heading', level: 2, id: 'when-to-prime', text: 'Quand faut-il absolument appliquer un apprêt ?' },
+    {
+      type: 'list',
+      items: [
+        'Sur placo neuf ou reprises d’enduit pour uniformiser l’absorption.',
+        'Pour recouvrir une teinte foncée par une couleur claire.',
+        'Sur peinture brillante, bois brut ou auréoles d’humidité.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'priming-and-door-workflow', text: 'Méthode primaire et portes, temps de séchage et conseils' },
+    {
+      type: 'paragraph',
+      text: 'Un bon travail de peinture suit toujours le même ordre : nettoyer, poncer les zones brillantes, appliquer le primaire, poncer légèrement, puis passer deux fines couches de finition. Un primaire acrylique se recouvre en général en 1 à 4 heures et la peinture acrylique en 2 à 4 heures, mais suivez l’étiquette car humidité et température modifient le séchage. Attendez 24 heures avant de masquer ou de recoller des meubles, et évitez de laver la surface pendant 7 à 14 jours de cure complète.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Retirez poignées, charnières et ferrures ou masquez-les soigneusement avant de peindre une porte.',
+        'Peignez la porte en couches fines, dans le sens du veinage ou des panneaux, en terminant par des passes légères.',
+        'Scellez les chants haut et bas de la porte : ils absorbent l’humidité et gonflent s’ils restent nus.',
+        'Laissez sécher chaque couche avant la suivante ; peindre trop tôt laisse des traces et une peinture molle.',
+        'Peignez les boiseries après les murs pour faire des découpes nettes et couvrir les traces de rouleau.',
+        'Gardez un petit pot étiqueté de chaque couleur pour les retouches.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Acrylique sur vieux vernis gras brillant',
+      body: 'La peinture acrylique peut s’écailler sur une boiserie glycéro ancienne. Poncez légèrement, nettoyez et appliquez un primaire d’accrochage avant la finition ; testez d’abord une zone cachée.',
+    },
+    {
+      type: 'paragraph',
+      text: 'En commandant primaire et peinture ensemble, prenez un primaire teinté proche de la teinte finale pour les tons moyens ou foncés. Il coûte un peu plus mais peut économiser une couche et uniformiser la couverture. Pour une pièce type de 12 × 12 pieds, achetez 1 à 1,5 gallon de primaire et 2 gallons de peinture ; pour 3 à 4 portes avec boiseries, ajoutez 1 quart à 1 gallon d’émail satiné ou semi-brillant.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '1 quart de peinture suffit-il pour une porte ?',
+          answer: 'Oui : 1 quart couvre 85–100 pi², ce qui suffit pour 2 couches sur les deux faces d’une porte standard (80 pi²).',
+        },
+        {
+          question: 'Une peinture « 2-en-1 avec apprêt » remplace-t-elle un vrai apprêt ?',
+          answer: 'Sur mur déjà peint de couleur proche oui, mais sur placo neuf ou taches tenaces un véritable apprêt reste indispensable.',
+        },
+        {
+          question: 'Combien de temps attendre après le primaire ?',
+          answer: 'Un primaire à l’eau se ponce et se recouvre en général en 1 à 4 heures. Un primaire glycéro peut demander 4 à 24 heures. Suivez l’étiquette et vérifiez que la surface est sèche au toucher, sans zones froides.',
+        },
+        {
+          question: 'Quelle quantité de peinture pour plinthes et boiseries d’une pièce ?',
+          answer: 'Environ 1 quart pour une chambre standard avec 40 à 50 pi² de plinthes, chambranles et boiseries de fenêtre en deux couches. Ajoutez un quart par porte et cadre supplémentaires.',
+        },
+      ],
+    },
+  ],
+};
+
+const primerDoorDe: ArticleTranslation = {
+  imageAlt: 'Diagramm zur Reichweite von Grundierung und Farbbedarf für Türen und Zargen',
+  ogImageAlt: 'Diagramm zur Reichweite von Grundierung und Farbbedarf für Türen und Zargen',
+  title: 'Wie viel Grundierung braucht man? Ratgeber für Wände & Türen',
+  description:
+    'Eine Gallone Grundierung deckt 200–300 sq ft auf neuem Gipskarton oder 300–400 auf Altanstrich. Plus: Farbbedarf für Türen (1 Quart).',
+  excerpt:
+    'Deckkraft von Tiefengrund/Primer nach Untergrund sowie exakter Farbbedarf für Innentüren, Türzargen und Leisten.',
+  readingTimeMinutes: 2,
+  blocks: [
+    { type: 'heading', level: 2, id: 'primer-coverage-answer', text: 'Kurzantwort: Wie viel Grundierung man braucht' },
+    {
+      type: 'paragraph',
+      text: 'Eine Gallone Grundierung reicht auf rohem Gipskarton oder Spachtelstellen für etwa 200 bis 300 sq ft, auf bereits gestrichenen Wänden für 300 bis 400 sq ft (1 bis 1,5 Gallonen für ein 12×12-ft-Zimmer).',
+    },
+    { type: 'heading', level: 2, id: 'primer-by-surface', text: 'Reichweite der Grundierung nach Untergrund' },
+    {
+      type: 'table',
+      headers: ['Untergrund', 'Reichweite (1×)', '12×12-Zimmer (333 sq ft)', 'Hinweis'],
+      rows: [
+        ['Neuer Gipskarton / Spachtel', '200–300 sq ft/gal', '1,2–1,7 Gallonen', 'PVA-Gipskartongrundierung nutzen'],
+        ['Altanstrich (Farbwechsel)', '300–400 sq ft/gal', '1 Gallone', 'Abgetönte Grundierung spart Deckanstrich'],
+        ['Rohes Holz / Flecken', '250–350 sq ft/gal', '1–1,3 Gallonen', 'Absperrgrund gegen Durchschlagen'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'door-and-trim-paint', text: 'Wie viel Farbe braucht man für eine Tür?' },
+    {
+      type: 'paragraph',
+      text: 'Eine Standardtür (36 × 80 in) hat 20 sq ft pro Seite (40 sq ft beidseitig). Bei zwei Anstrichen (80 sq ft) reicht 1 Quart (32 oz, 85–100 sq ft) bequem für eine komplette Tür samt Zarge; 1 volle Gallone reicht für 3 bis 4 Türen samt Zargen (rund 300–380 sq ft); für 6 bis 8 Türen nehmen Sie 2 Gallonen.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Netto-Wandfläche vor dem Grundieren im 3D-Rechner ermitteln',
+      body: 'Stellen Sie 1 Anstrich im Farbrechner ein, um Ihren Grundierungsbedarf genau zu berechnen.',
+    },
+    { type: 'heading', level: 2, id: 'when-to-prime', text: 'Wann ist eine Grundierung unverzichtbar?' },
+    {
+      type: 'list',
+      items: [
+        'Auf neuem Gipskarton oder frisch verspachtelten Flächen für gleichmäßige Saugfähigkeit.',
+        'Beim Überstreichen dunkler Wandfarben mit hellen Farbtönen.',
+        'Auf glänzenden Lackflächen, rohem Holz oder bei Wasserflecken.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'priming-and-door-workflow', text: 'Ablauf für Grundierung und Türen, Trockenzeiten und Tipps' },
+    {
+      type: 'paragraph',
+      text: 'Ein sauberer Anstrich folgt immer derselben Reihenfolge: reinigen, glänzende Stellen anschleifen, grundieren, Grundierung leicht anschleifen und zwei dünne Deckanstriche aufbringen. Dispersionsgrundierung kann meist nach 1 bis 4 Stunden überstrichen werden, Dispersionsfarbe nach 2 bis 4 Stunden; richten Sie sich immer nach dem Etikett, da Luftfeuchte und Temperatur die Trocknung verändern. 24 Stunden warten, bevor abgeklebt oder Möbel angelehnt werden, und 7 bis 14 Tage bis zur vollen Härtung nicht waschen.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Griffe, Bänder und Beschläge vor dem Türenstreichen entfernen oder sorgfältig abkleben.',
+        'Türen in dünnen Schichten streichen, in Richtung der Maserung oder Füllungen, mit leichten Schlussstrichen.',
+        'Ober- und Unterkante der Tür versiegeln; diese Kanten saugen Feuchtigkeit und quellen ungestrichen auf.',
+        'Jede Schicht vor der nächsten trocknen lassen; zu frühes Überstreichen hinterlässt Streifen und weiche Farbe.',
+        'Leisten nach den Wänden streichen, damit saubere Kanten entstehen und Rollerspuren verschwinden.',
+        'Von jeder Farbe ein kleines beschriftetes Glas für Ausbesserungen behalten.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Dispersion auf altem glänzendem Öllack',
+      body: 'Dispersionsfarbe kann von gealtertem Öllack abplatzen. Leicht anschleifen, reinigen und Haftgrund vor dem Deckanstrich auftragen; zuerst an verdeckter Stelle testen.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Bestellen Sie Grundierung und Farbe zusammen, nehmen Sie für mittlere und dunkle Töne eine getönte Grundierung nahe am Endton. Sie kostet wenig mehr, spart aber oft einen Deckanstrich und hilft beim gleichmäßigen Decken. Für ein typisches Zimmer von 12 × 12 Fuß 1 bis 1,5 Gallonen Grundierung und 2 Gallonen Farbe kaufen; für 3 bis 4 Türen mit Leisten 1 Quart bis 1 Gallone seidenglänzenden Lack ergänzen.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Reicht 1 Quart Farbe für eine Zimmertür?',
+          answer: 'Ja. Ein Quart deckt 85–100 sq ft — genug für 2 Anstriche auf beiden Seiten einer Standardtür (80 sq ft).',
+        },
+        {
+          question: 'Reicht „Farbe + Primer in einem“ immer aus?',
+          answer: 'Auf unproblematischen Altanstrichen oft ja; bei rohem Gipskarton, Flecken oder starken Farbwechseln braucht man echte Grundierung.',
+        },
+        {
+          question: 'Wie lange nach der Grundierung kann gestrichen werden?',
+          answer: 'Wasserbasierte Grundierung ist meist nach 1 bis 4 Stunden schleif- und überstreichbar. Ölbasierte Grundierung braucht 4 bis 24 Stunden. Etikett beachten und prüfen, dass die Oberfläche trocken und nicht kühl ist.',
+        },
+        {
+          question: 'Wie viel Farbe für Sockelleisten und Leisten eines Zimmers?',
+          answer: 'Etwa 1 Quart für ein Standardzimmer mit 40 bis 50 sq ft Sockelleisten, Türzargen und Fensterleisten in zwei Anstrichen. Pro weiterer Tür samt Rahmen ein weiteres Quart einplanen.',
+        },
+      ],
+    },
+  ],
+};
+
+const primerDoorPaintArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'primer-and-door-paint-guide',
+  slug: 'how-much-primer-and-door-paint-do-i-need',
+  category: 'paint',
+  title: 'How Much Primer Do I Need? (+ Paint for Doors & Trim)',
+  description:
+    'One gallon of primer covers 200–300 sq ft on bare drywall or 300–400 on painted walls. Plus how much paint to paint a door (1 quart for 2 coats).',
+  excerpt:
+    'Primer coverage rates across bare drywall, patched spots, and dark-to-light repaints—plus exact paint quantities for interior and exterior doors.',
+  publishedAt: '2026-12-16',
+  readingTimeMinutes: 2,
+  image: PRIMER_DOOR_HERO_IMAGE,
+  ogImage: PRIMER_DOOR_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['paint-calculator'],
+  relatedArticleSlugs: ['how-much-does-a-gallon-of-paint-cover', 'how-much-paint-do-i-need-for-a-room'],
+  localized: { es: primerDoorEs, pt: primerDoorPt, fr: primerDoorFr, de: primerDoorDe },
+  blocks: [
+    { type: 'heading', level: 2, id: 'primer-coverage-answer', text: 'Quick answer: how much primer you need' },
+    {
+      type: 'paragraph',
+      text: 'Primer covers slightly less square footage than finish paint on porous surfaces: plan on 200 to 300 sq ft per gallon on bare drywall or heavy patching, and 300 to 400 sq ft per gallon over previously painted walls (about 1 to 1.5 gallons for a 12×12 bedroom).',
+    },
+    { type: 'heading', level: 2, id: 'primer-by-surface', text: 'Primer coverage rates by surface type' },
+    {
+      type: 'table',
+      headers: ['Surface condition', 'Coverage (1 coat)', '12×12 room (333 sq ft)', 'Recommended primer'],
+      rows: [
+        ['New bare drywall / mud', '200–300 sq ft/gal', '1.2–1.7 gallons', 'PVA drywall primer-sealer'],
+        ['Painted wall (color change)', '300–400 sq ft/gal', '1 gallon', 'Tinted bonding / multi-purpose primer'],
+        ['Bare wood / stains / smoke', '250–350 sq ft/gal', '1–1.3 gallons', 'Shellac or oil-based stain-blocker'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'door-and-trim-paint', text: 'How much paint do I need to paint a door?' },
+    {
+      type: 'paragraph',
+      text: 'A standard 36 × 80-inch interior or exterior door has about 20 sq ft per face, or 40 sq ft for both sides. Two coats require 80 sq ft of coverage—meaning a single quart (85–100 sq ft coverage) easily covers one complete door on both sides plus its frame. If you are painting 3 to 4 interior doors plus their trim (about 300–380 sq ft), buy 1 full gallon of satin or semi-gloss enamel; for 6 to 8 doors, buy 2 gallons.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'paint-calculator',
+      title: 'Compute your net wall area before ordering primer',
+      body: 'Set Coats to 1 inside our 3D Paint Calculator to estimate exact primer gallons after subtracting doors and windows.',
+    },
+    { type: 'heading', level: 2, id: 'when-to-prime', text: 'When you should never skip primer' },
+    {
+      type: 'list',
+      items: [
+        'Over new drywall, skim coats, or joint-compound patches (prevents dull "flashing" spots).',
+        'When switching from a deep red, navy, or black wall to white or light neutral shades.',
+        'Over glossy oil-based trim, knotty bare wood, water stains, or chalky exterior siding.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'priming-and-door-workflow', text: 'Primer and door painting workflow, drying times & tips' },
+    {
+      type: 'paragraph',
+      text: 'A good paint job follows the same order every time: clean the surface, sand glossy spots, apply primer, sand the primer lightly, then apply two thin finish coats. Latex primer can usually be recoated in 1 to 4 hours, and latex paint in 2 to 4 hours, but always follow the label because humidity and temperature change drying times. Wait 24 hours before masking or moving furniture against fresh paint, and avoid washing the surface for 7 to 14 days while it fully cures.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Remove door handles, hinges, and hardware, or tape them carefully, before you start painting a door.',
+        'Paint a door in thin coats, brushing in the direction of the grain or panel lines and finishing with light strokes.',
+        'Seal the top and bottom edges of the door; these edges absorb moisture and swell if left bare.',
+        'Let each coat dry fully before the next; recoating too early causes streaks and soft paint.',
+        'Paint trim after the walls so you can cut clean lines and cover any roller marks.',
+        'Keep a small labeled jar of each paint color for future touch-ups.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'warning',
+      title: 'Latex over old glossy oil paint',
+      body: 'Latex paint may peel from aged oil-based trim. Sand the surface lightly, clean it, and use a bonding primer before the finish coat; test a small hidden area first.',
+    },
+    {
+      type: 'paragraph',
+      text: 'When ordering primer and paint together, use a tinted primer close to the finish color for medium or dark shades. Tinted primer costs little more but can save one finish coat and helps color cover evenly. For a typical 12 × 12 room, buy 1 to 1.5 gallons of primer and 2 gallons of finish paint; for 3 to 4 doors with trim, add 1 quart to 1 gallon of satin or semi-gloss enamel.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Is 1 quart of paint enough to paint a door?',
+          answer: 'Yes. One quart (32 oz) covers 85 to 100 sq ft, which is enough for two full coats on both sides of a standard 36×80-inch door (80 sq ft total).',
+        },
+        {
+          question: 'Do I still need primer if I buy "paint and primer in one"?',
+          answer: 'On clean, previously painted walls of a similar shade, paint-and-primer-in-one works well. On bare drywall, bare wood, stains, or drastic dark-to-light color changes, a dedicated primer saves money and coats.',
+        },
+        {
+          question: 'Can I use the same primer on walls and trim?',
+          answer: 'Yes, if it is the same type. A general-purpose water-based primer works on drywall, wood, and previously painted trim. Keep stain-blocking shellac or oil primer for stains, knots, and smoke damage instead.',
+        },
+        {
+          question: 'Should I sand primer before painting over it?',
+          answer: 'Sand primer lightly with 180 to 220 grit if it feels rough or has brush marks, then wipe away the dust. Smooth primer gives a better finish, but you do not need to sand if the surface is already even.',
+        },
+        {
+          question: 'How long after primer can I paint?',
+          answer: 'Water-based primer is usually ready to sand and topcoat in 1 to 4 hours. Oil-based primer can need 4 to 24 hours. Follow the product label and check that the surface is dry to the touch with no cool spots before painting.',
+        },
+        {
+          question: 'How much paint do baseboards and trim in one room need?',
+          answer: 'About 1 quart for a standard bedroom of 40 to 50 sq ft of baseboard, door casing, and window trim with two coats. Add another quart for each additional door and frame.',
         },
       ],
     },
@@ -7444,6 +12176,14 @@ export const ARTICLE_REGISTRY: readonly ArticleDefinition[] = Object.freeze([
   yardsConcreteArticle,
   fencePostConcreteArticle,
   concreteMixRatioArticle,
+  cmuBlockArticle,
+  slabCostArticle,
+  sonotubeFootingArticle,
+  concreteStepsArticle,
+  paintGallonCoverageArticle,
+  exteriorPaintArticle,
+  roomPaintCostArticle,
+  primerDoorPaintArticle,
 ]);
 
 /** Base paths of every article, e.g. `/blog/how-to-calculate-...`. */

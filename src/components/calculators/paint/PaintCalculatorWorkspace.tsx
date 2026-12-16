@@ -9,6 +9,7 @@ import { calculatePaint, METRIC_PACKS } from '../../../lib/calculators/paint/cal
 import type { UnitSystem } from '../../../types/layout';
 import { formatNumber } from '../../../lib/calculators/common/math';
 import { useViewToPath } from '../../../lib/routes';
+import { localizePath } from '../../../lib/i18n/routing';
 import { AdSlot } from '../../common/AdSlot';
 import { TechnicalDiagram } from '../../common/TechnicalDiagram';
 import { useLocale } from '../../../lib/i18n/context';
@@ -58,6 +59,30 @@ export const PaintCalculatorWorkspace: React.FC<PaintCalculatorWorkspaceProps> =
   const [doorsCount, setDoorsCount] = useState<number>(1);
   const [windowsCount, setWindowsCount] = useState<number>(2);
   const [coats, setCoats] = useState<number>(2);
+  const [activePreset, setActivePreset] = useState<'bedroom' | 'living' | 'exterior' | 'custom'>('custom');
+
+  const applyPreset = (preset: 'bedroom' | 'living' | 'exterior') => {
+    setActivePreset(preset);
+    if (preset === 'bedroom') {
+      setRoomLength(isMetric ? 3.6 : 12);
+      setRoomWidth(isMetric ? 3.6 : 12);
+      setWallHeight(isMetric ? 2.4 : 8);
+      setDoorsCount(1);
+      setWindowsCount(2);
+    } else if (preset === 'living') {
+      setRoomLength(isMetric ? 6 : 20);
+      setRoomWidth(isMetric ? 4.2 : 14);
+      setWallHeight(isMetric ? 2.7 : 9);
+      setDoorsCount(2);
+      setWindowsCount(3);
+    } else if (preset === 'exterior') {
+      setRoomLength(isMetric ? 12 : 40);
+      setRoomWidth(isMetric ? 9 : 30);
+      setWallHeight(isMetric ? 5.5 : 18);
+      setDoorsCount(2);
+      setWindowsCount(10);
+    }
+  };
 
   // Optional Cost State
   const [enableCost, setEnableCost] = useState<boolean>(false);
@@ -264,6 +289,48 @@ export const PaintCalculatorWorkspace: React.FC<PaintCalculatorWorkspaceProps> =
                 {t('paint.paramsTitle')}
               </span>
               <span className="text-micro font-mono text-accent">{t('paint.realtimeTakeoff')}</span>
+            </div>
+
+            {/* Project Presets (Bedroom, Living Room, House Exterior) */}
+            <div>
+              <span className="text-micro text-slate-500 font-mono uppercase block mb-2">
+                {t('paint.presetsLabel')}
+              </span>
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onClick={() => applyPreset('bedroom')}
+                  className={`px-2 py-2 rounded-tech text-micro font-medium border transition-colors text-center ${
+                    activePreset === 'bedroom'
+                      ? 'bg-accent text-white border-accent font-semibold shadow-tech-subtle'
+                      : 'bg-paper-100 dark:bg-charcoal-900 text-slate-700 dark:text-slate-300 border-paper-300 dark:border-charcoal-750 hover:bg-paper-200 dark:hover:bg-charcoal-800'
+                  }`}
+                >
+                  {isMetric ? t('paint.presetBedroomMetric') : t('paint.presetBedroom')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => applyPreset('living')}
+                  className={`px-2 py-2 rounded-tech text-micro font-medium border transition-colors text-center ${
+                    activePreset === 'living'
+                      ? 'bg-accent text-white border-accent font-semibold shadow-tech-subtle'
+                      : 'bg-paper-100 dark:bg-charcoal-900 text-slate-700 dark:text-slate-300 border-paper-300 dark:border-charcoal-750 hover:bg-paper-200 dark:hover:bg-charcoal-800'
+                  }`}
+                >
+                  {isMetric ? t('paint.presetLivingMetric') : t('paint.presetLiving')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => applyPreset('exterior')}
+                  className={`px-2 py-2 rounded-tech text-micro font-medium border transition-colors text-center ${
+                    activePreset === 'exterior'
+                      ? 'bg-accent text-white border-accent font-semibold shadow-tech-subtle'
+                      : 'bg-paper-100 dark:bg-charcoal-900 text-slate-700 dark:text-slate-300 border-paper-300 dark:border-charcoal-750 hover:bg-paper-200 dark:hover:bg-charcoal-800'
+                  }`}
+                >
+                  {isMetric ? t('paint.presetExteriorMetric') : t('paint.presetExterior')}
+                </button>
+              </div>
             </div>
 
             {/* 1. Room Length */}
@@ -751,6 +818,45 @@ export const PaintCalculatorWorkspace: React.FC<PaintCalculatorWorkspaceProps> =
               {t('paint.guide.deductionTitle')}
             </h3>
             <p>{t('paint.guide.deductionBody')}</p>
+          </div>
+        </div>
+
+        {/* Related Paint Guides */}
+        <div className="p-5 rounded-tech-lg bg-paper-100/70 dark:bg-charcoal-900/70 border border-paper-300 dark:border-charcoal-750 space-y-2.5">
+          <h2 className="text-micro font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            {t('paint.relatedGuidesTitle')}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-caption">
+            <Link
+              to={localizePath(locale, '/blog/how-much-does-a-gallon-of-paint-cover')}
+              className="text-accent hover:underline font-medium"
+            >
+              → {t('paint.guideCoverageTitle')}
+            </Link>
+            <Link
+              to={localizePath(locale, '/blog/exterior-house-paint-calculator-guide')}
+              className="text-accent hover:underline font-medium"
+            >
+              → {t('paint.guideExteriorTitle')}
+            </Link>
+            <Link
+              to={localizePath(locale, '/blog/how-much-does-it-cost-to-paint-a-room')}
+              className="text-accent hover:underline font-medium"
+            >
+              → {t('paint.guideCostTitle')}
+            </Link>
+            <Link
+              to={localizePath(locale, '/blog/how-much-primer-and-door-paint-do-i-need')}
+              className="text-accent hover:underline font-medium"
+            >
+              → {t('paint.guidePrimerTitle')}
+            </Link>
+            <Link
+              to={localizePath(locale, '/blog/how-much-paint-do-i-need-for-a-room')}
+              className="text-accent hover:underline font-medium"
+            >
+              → {t('paint.guideRoomTitle')}
+            </Link>
           </div>
         </div>
 

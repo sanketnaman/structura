@@ -291,7 +291,15 @@ describe('buildStructuredDataSchemas', () => {
   it('emits no dynamic schema on legal routes (historic behavior)', () => {
     expect(buildStructuredDataSchemas('/pt/privacy')).toEqual([]);
     expect(buildStructuredDataSchemas('/terms')).toEqual([]);
-    expect(buildStructuredDataSchemas('/guides')).toEqual([]);
+  });
+
+  it('emits a localized FAQPage schema on the guides page', () => {
+    const enSchemas = buildStructuredDataSchemas('/guides');
+    expect(enSchemas.map((schema) => schema['@type'])).toEqual(['FAQPage']);
+    expect((enSchemas[0].mainEntity as unknown[]).length).toBe(7);
+    const esSchemas = buildStructuredDataSchemas('/es/guides');
+    expect(esSchemas.map((schema) => schema['@type'])).toEqual(['FAQPage']);
+    expect(JSON.stringify(esSchemas[0])).not.toBe(JSON.stringify(enSchemas[0]));
   });
 
   it('emits a localized breadcrumb for the blog listing', () => {

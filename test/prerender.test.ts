@@ -198,15 +198,15 @@ afterAll(() => {
 });
 
 describe('route enumeration and output paths', () => {
-  it('enumerates all 106 prerender routes with unique output paths', () => {
+  it('enumerates all 146 prerender routes with unique output paths', () => {
     // Prerender builds every route; only the indexable subset reaches the sitemap.
-    expect(allRouteEntries()).toHaveLength(106);
-    expect(sitemapEntries()).toHaveLength(36);
-    expect(urlPaths).toHaveLength(106);
-    expect(new Set(urlPaths).size).toBe(106);
-    expect(new Set(expectations.map((e) => e.outputPath)).size).toBe(106);
-    expect(resultA.count).toBe(106);
-    expect(expectations.filter((e) => e.isArticle)).toHaveLength(36);
+    expect(allRouteEntries()).toHaveLength(146);
+    expect(sitemapEntries()).toHaveLength(52);
+    expect(urlPaths).toHaveLength(146);
+    expect(new Set(urlPaths).size).toBe(146);
+    expect(new Set(expectations.map((e) => e.outputPath)).size).toBe(146);
+    expect(resultA.count).toBe(146);
+    expect(expectations.filter((e) => e.isArticle)).toHaveLength(76);
     expect(expectations.filter((e) => e.isListing)).toHaveLength(5);
   });
 
@@ -485,7 +485,7 @@ describe('JSON-LD content for all 86 documents', () => {
 describe('representative routes (all five locales)', () => {
   it('/ — English home', () => {
     const html = docFor('/');
-    expect(extractTitle(html)).toBe('MixTally — Construction Calculators & 3D Estimation Tools');
+    expect(extractTitle(html)).toBe('MixTally — Concrete, Paint & Brick Calculators');
     expect(extract(html, /<html lang="([^"]*)">/)).toBe('en');
     expect(extractRootContent(html)).toContain(translate('en', 'hero.titleLine1'));
     expect(extractRootContent(html)).toContain('href="/privacy"');
@@ -562,7 +562,7 @@ describe('representative routes (all five locales)', () => {
 
   it('/calculators/brick-mortar-calculator — English 3D calculator', () => {
     const html = docFor('/calculators/brick-mortar-calculator');
-    expect(extractTitle(html)).toBe('Brick Calculator — Bricks & Mortar Estimate | MixTally');
+    expect(extractTitle(html)).toBe('Brick & Concrete Block Calculator — Mortar & Cost | MixTally');
     expect(extract(html, /<html lang="([^"]*)">/)).toBe('en');
     const root = extractRootContent(html);
     expect(root).toContain(translate('en', 'brick.h1'));
@@ -780,7 +780,7 @@ describe('genuine 404 document (404.html)', () => {
 describe('deterministic generation', () => {
   it('produces byte-identical files across repeated generation', () => {
     const second = prerender({ templateHtml: fixtureTemplate, outDir: outDirB, render });
-    expect(second.count).toBe(106);
+    expect(second.count).toBe(146);
     expect(second.notFoundFile).toBe('404.html');
 
     const failures: string[] = [];

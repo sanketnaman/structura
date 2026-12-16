@@ -6,18 +6,40 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon.ico" />
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      window.addEventListener('load', function () {
-        setTimeout(function () {
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3DQRL2QQSF';
-          document.head.appendChild(s);
-          gtag('js', new Date());
-          gtag('config', 'G-3DQRL2QQSF');
-        }, 1500);
-      });
+      // Google Analytics loads only when the visitor has allowed analytics
+      // cookies ("Accept all" or the Analytics toggle in consent preferences).
+      (function () {
+        var consentKey = 'mixtally_cookie_consent';
+        var loaded = false;
+        function readConsent() {
+          try {
+            return JSON.parse(window.localStorage.getItem(consentKey) || 'null');
+          } catch (err) {
+            return null;
+          }
+        }
+        function startAnalytics() {
+          if (loaded) return;
+          loaded = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', 'G-3DQRL2QQSF');
+          setTimeout(function () {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3DQRL2QQSF';
+            document.head.appendChild(s);
+          }, 1500);
+        }
+        function applyConsent(consent) {
+          if (consent && consent.analytics === true) startAnalytics();
+        }
+        applyConsent(readConsent());
+        window.addEventListener('mixtally:consent', function (event) {
+          applyConsent(event.detail);
+        });
+      })();
     </script>
     <script>
       (function () {

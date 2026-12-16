@@ -27,11 +27,24 @@ import { isArticleBasePath } from './blog/registry';
  *
  * Blog routes delegate to `blog/structuredData.ts`: the listing emits a
  * `BreadcrumbList`, and each article emits `Article` + `BreadcrumbList`.
- * Routes outside the special cases (home, calculators directory, the three
- * calculators) intentionally emit no dynamic schema — matching the existing
- * behavior where legal/guides pages only carry the site-level
- * application/ld+json from index.html.
+ * The guides hub emits a localized `FAQPage` built from the same dictionary
+ * keys its visible FAQ section renders. Routes outside the special cases
+ * (home, calculators directory, the three calculators) intentionally emit no
+ * dynamic schema — legal pages only carry the site-level application/ld+json
+ * from index.html.
  */
+
+/** Question/answer dictionary key pairs rendered in the guides page FAQ. */
+const GUIDE_FAQ_KEYS: ReadonlyArray<readonly [TranslationKey, TranslationKey]> = [
+  ['guides.faq1Question', 'guides.faq1Answer'],
+  ['guides.faq2Question', 'guides.faq2Answer'],
+  ['guides.faq3Question', 'guides.faq3Answer'],
+  ['guides.faq4Question', 'guides.faq4Answer'],
+  ['guides.faq5Question', 'guides.faq5Answer'],
+  ['guides.faq6Question', 'guides.faq6Answer'],
+  ['guides.faq7Question', 'guides.faq7Answer'],
+];
+
 export function buildStructuredDataSchemas(pathname: string): Record<string, unknown>[] {
   const { locale, basePath } = parseLocalePath(pathname);
   const siteUrl = (target: string) => absoluteSiteUrl(localizePath(locale, target));
@@ -56,6 +69,19 @@ export function buildStructuredDataSchemas(pathname: string): Record<string, unk
     schemas.push(...buildBlogListingSchemas(locale));
   } else if (isArticleBasePath(basePath)) {
     schemas.push(...buildArticleSchemas(basePath, locale));
+  } else if (basePath === '/guides') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: GUIDE_FAQ_KEYS.map(([questionKey, answerKey]) => ({
+        '@type': 'Question',
+        name: t(questionKey),
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: t(answerKey),
+        },
+      })),
+    });
   } else if (basePath === '/calculators') {
     schemas.push({
       '@context': 'https://schema.org',

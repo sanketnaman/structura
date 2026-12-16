@@ -140,6 +140,12 @@ describe('Blog article registry integrity', () => {
     expect(article.readingTimeMinutes).toBeGreaterThanOrEqual(5);
   });
 
+  it('keeps every English article above the thin-content floor', () => {
+    for (const entry of ARTICLE_REGISTRY.filter((item) => item.lang === 'en')) {
+      expect(countWords(entry), entry.slug).toBeGreaterThanOrEqual(800);
+    }
+  });
+
   it('points only at implemented calculators and resolvable related articles', () => {
     expect(article.relatedCalculatorViews).toContain('concrete-slab-calculator');
     for (const view of article.relatedCalculatorViews) {

@@ -13,6 +13,7 @@ import {
 import { formatNumber } from '../../../lib/calculators/common/math';
 import type { UnitSystem } from '../../../types/layout';
 import { useViewToPath } from '../../../lib/routes';
+import { localizePath } from '../../../lib/i18n/routing';
 import { AdSlot } from '../../common/AdSlot';
 import { TechnicalDiagram } from '../../common/TechnicalDiagram';
 import { useLocale } from '../../../lib/i18n/context';
@@ -40,7 +41,7 @@ interface ConcreteCalculatorWorkspaceProps {
   onUnitSystemChange: (system: UnitSystem) => void;
 }
 
-type PresetType = 'walkway' | 'standard' | 'garage' | 'custom';
+type PresetType = 'walkway' | 'pad' | 'standard' | 'garage' | 'custom';
 
 export const ConcreteCalculatorWorkspace: React.FC<ConcreteCalculatorWorkspaceProps> = ({
   unitSystem,
@@ -127,6 +128,10 @@ export const ConcreteCalculatorWorkspace: React.FC<ConcreteCalculatorWorkspacePr
     setActivePreset(preset);
     if (preset === 'walkway') {
       setLength(isMetric ? 4 : 12);
+      setWidth(isMetric ? 3 : 10);
+      setThickness(isMetric ? 10 : 4);
+    } else if (preset === 'pad') {
+      setLength(isMetric ? 3 : 10);
       setWidth(isMetric ? 3 : 10);
       setThickness(isMetric ? 10 : 4);
     } else if (preset === 'standard') {
@@ -340,7 +345,18 @@ export const ConcreteCalculatorWorkspace: React.FC<ConcreteCalculatorWorkspacePr
                   </span>
                 )}
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button
+                  type="button"
+                  onClick={() => applyPreset('pad')}
+                  className={`px-2.5 py-2 rounded-tech text-micro font-medium border transition-colors text-center ${
+                    activePreset === 'pad'
+                      ? 'bg-accent text-white border-accent font-semibold shadow-tech-subtle'
+                      : 'bg-paper-100 dark:bg-charcoal-900 text-slate-700 dark:text-slate-300 border-paper-300 dark:border-charcoal-750 hover:bg-paper-200 dark:hover:bg-charcoal-800'
+                  }`}
+                >
+                  {isMetric ? t('concrete.presetPadMetric') : t('concrete.presetPadImperial')}
+                </button>
                 <button
                   type="button"
                   onClick={() => applyPreset('walkway')}
@@ -1135,6 +1151,47 @@ export const ConcreteCalculatorWorkspace: React.FC<ConcreteCalculatorWorkspacePr
               <p className="text-caption text-slate-600 dark:text-slate-400 leading-relaxed">
                 {t(metricNative ? 'concrete.faqA3Metric' : 'concrete.faqA3')}
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 6.5: Concrete Pad & Cost Planning + Related Guides */}
+        <section className="space-y-4 p-5 rounded-tech-lg bg-paper-100/70 dark:bg-charcoal-900/70 border border-paper-300 dark:border-charcoal-750">
+          <h2 className="text-heading-md font-bold text-slate-900 dark:text-white">
+            {t('concrete.costGuideTitle')}
+          </h2>
+          <p className="text-caption text-slate-600 dark:text-slate-400 leading-relaxed">
+            {t('concrete.costGuideBody')}
+          </p>
+          <div className="pt-2 space-y-2">
+            <h3 className="text-micro font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              {t('concrete.relatedGuidesTitle')}
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-caption">
+              <Link
+                to={localizePath(locale, '/blog/how-to-calculate-yards-of-concrete')}
+                className="text-accent hover:underline font-medium"
+              >
+                → {t('concrete.guideYardsTitle')}
+              </Link>
+              <Link
+                to={localizePath(locale, '/blog/how-many-bags-of-concrete-for-a-fence-post')}
+                className="text-accent hover:underline font-medium"
+              >
+                → {t('concrete.guidePostsTitle')}
+              </Link>
+              <Link
+                to={localizePath(locale, '/blog/concrete-mix-ratio-calculator-guide')}
+                className="text-accent hover:underline font-medium"
+              >
+                → {t('concrete.guideMixTitle')}
+              </Link>
+              <Link
+                to={localizePath(locale, '/blog/how-much-concrete-do-i-need-for-a-10x10-slab')}
+                className="text-accent hover:underline font-medium"
+              >
+                → {t('concrete.guide10x10Title')}
+              </Link>
             </div>
           </div>
         </section>

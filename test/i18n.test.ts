@@ -112,7 +112,7 @@ describe('Dictionary coverage', () => {
 
   it('covers every English key except the two decorative separators', () => {
     const enKeys = Object.keys(en);
-    expect(enKeys).toHaveLength(805);
+    expect(enKeys).toHaveLength(814);
 
     for (const code of ['es', 'pt', 'fr', 'de'] as const) {
       const dict = dictionaries[code];
@@ -122,7 +122,7 @@ describe('Dictionary coverage', () => {
 
       expect(extra).toEqual([]);
       expect(missing.filter((key) => !ALLOWED_MISSING.has(key))).toEqual([]);
-      expect(keys).toHaveLength(code === 'pt' ? 788 : 786);
+      expect(keys).toHaveLength(code === 'pt' ? 797 : 795);
     }
   });
 

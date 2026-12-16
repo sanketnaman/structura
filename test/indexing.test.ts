@@ -93,8 +93,8 @@ describe('sitemap vs prerender route sets', () => {
     const entries = sitemapEntries();
     const all = allRouteEntries();
 
-    expect(all).toHaveLength(91);
-    expect(entries).toHaveLength(30);
+    expect(all).toHaveLength(106);
+    expect(entries).toHaveLength(36);
     expect(entries.every((entry) => isIndexableRoute(entry.locale, entry.basePath))).toBe(true);
     expect(new Set(entries.map((entry) => `${entry.locale}:${entry.basePath}`))).toEqual(
       new Set(

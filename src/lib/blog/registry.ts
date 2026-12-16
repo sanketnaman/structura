@@ -143,6 +143,27 @@ const FIRE_PIT_COURSING_FIGURE = {
   height: 800,
 } as const;
 
+const YARDS_CONCRETE_HERO_IMAGE = {
+  src: '/images/blog/how-to-calculate-yards-of-concrete.webp',
+  alt: 'Isometric architectural illustration of a ready-mix concrete pour into slab formwork with Length times Width times Thickness divided by 27 cubic yards formula',
+  width: 1200,
+  height: 800,
+} as const;
+
+const FENCE_POST_HERO_IMAGE = {
+  src: '/images/blog/fence-post-concrete-bags.webp',
+  alt: 'Cutaway cross-section of a 4x4 fence post in a 10-inch by 30-inch concrete post hole over a gravel drainage base with 80 lb concrete bags',
+  width: 1200,
+  height: 800,
+} as const;
+
+const MIX_RATIO_HERO_IMAGE = {
+  src: '/images/blog/concrete-mix-ratio-guide.webp',
+  alt: 'Isometric infographic showing the 1-2-3 concrete mix ratio of Portland cement, sand, and crushed gravel producing a 3000 to 4000 PSI concrete cylinder',
+  width: 1200,
+  height: 800,
+} as const;
+
 const concreteVolumeEs: ArticleTranslation = {
   imageAlt: 'Losa de concreto recién vaciada que se nivela en una obra de construcción preparada',
   ogImageAlt: 'Losa de concreto recién vaciada que se nivela en una obra de construcción preparada',
@@ -6244,12 +6265,1185 @@ const firePitBricksArticle: ArticleDefinition = {
 };
 
 /** Every published article, in listing order (featured first, then newest). */
+const yardsConcreteEs: ArticleTranslation = {
+  imageAlt: 'Ilustración isométrica de vaciado de concreto en losa con fórmula de yardas cúbicas y sacos',
+  ogImageAlt: 'Ilustración isométrica de vaciado de concreto en losa con fórmula de yardas cúbicas y sacos',
+  title: 'Cómo calcular yardas de concreto: fórmula, sacos y costo',
+  description:
+    'Aprende a calcular yardas cúbicas de concreto con la fórmula ÷ 27, convierte a sacos de 60 y 80 lb, estima el costo y consulta la tabla por medidas.',
+  excerpt:
+    'Calcula exactamente cuántas yardas de concreto necesitas para cualquier losa o base, convierte a sacos de 60/80 lb y estima el costo del concreto premezclado.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-formula', text: 'Fórmula rápida para calcular yardas de concreto' },
+    {
+      type: 'paragraph',
+      text: 'En Estados Unidos el concreto premezclado se pide por yarda cúbica (27 pies cúbicos). Para calcular cuántas yardas necesitas, convierte el espesor de pulgadas a pies, multiplica las tres medidas y divide entre 27:',
+    },
+    { type: 'formula', expression: 'Pies cúbicos = Largo (ft) × Ancho (ft) × (Espesor (in) ÷ 12)' },
+    { type: 'formula', expression: 'Yardas cúbicas = Pies cúbicos ÷ 27' },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Regla rápida para losas de 4 pulgadas',
+      body: 'Una losa de 4 pulgadas equivale a 0,333 pies de espesor. Divide el área en pies cuadrados entre 81 para obtener las yardas cúbicas base al instante (por ejemplo, 200 sq ft ÷ 81 = 2,47 yardas cúbicas). Añade siempre 10 % de margen.',
+    },
+    { type: 'heading', level: 2, id: 'step-by-step-slab-yards', text: 'Ejemplo paso a paso: losa de 20 × 10 pies' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Mide el largo y ancho: 20 ft × 10 ft = 200 pies cuadrados.',
+        'Convierte el espesor de 4 in a pies: 4 ÷ 12 = 0,3333 ft.',
+        'Calcula el volumen en pies cúbicos: 200 × 0,3333 = 66,67 ft³.',
+        'Divide entre 27 para obtener yardas cúbicas: 66,67 ÷ 27 = 2,47 yd³.',
+        'Suma 10 % por desperdicio y desniveles: 2,47 × 1,10 = 2,72 yd³ (pide 2,75 a 3 yardas).',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'yards-to-bags-and-cost', text: 'Conversión a sacos y costo estimado' },
+    {
+      type: 'paragraph',
+      text: 'Una yarda cúbica equivale aproximadamente a 45 sacos de 80 lb (0,60 ft³ cada uno) o 60 sacos de 60 lb (0,45 ft³). Para proyectos menores a 1,5 yardas suele convenir usar sacos; a partir de 2 yardas el camión de premezclado ahorra trabajo y dinero.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Como referencia de costo en EE. UU., el concreto premezclado suele rondar $140–$185 USD por yarda cúbica más cargos por pedido mínimo si pides menos de 3 a 5 yardas.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calcula yardas, sacos y costo en la calculadora 3D',
+      body: 'Ingresa largo, ancho, espesor y precio por yarda para obtener yardas cúbicas, sacos de 60/80 lb y costo total.',
+    },
+    { type: 'heading', level: 2, id: 'common-slab-yardage-table', text: 'Tabla de yardas y sacos para losas de 4 pulgadas' },
+    {
+      type: 'table',
+      headers: ['Medidas (4 in espesor)', 'Área (sq ft)', 'Yardas base', 'Con 10 % merma', 'Sacos 80 lb (+10 %)'],
+      rows: [
+        ['10 × 10 ft', '100', '1,23 yd³', '1,36 yd³', '62 sacos'],
+        ['12 × 10 ft', '120', '1,48 yd³', '1,63 yd³', '74 sacos'],
+        ['20 × 10 ft', '200', '2,47 yd³', '2,72 yd³', '123 sacos'],
+        ['20 × 20 ft', '400', '4,94 yd³', '5,43 yd³', 'Premezclado'],
+        ['24 × 20 ft', '480', '5,93 yd³', '6,52 yd³', 'Premezclado'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuántos pies cuadrados cubre 1 yarda de concreto a 4 pulgadas?',
+          answer: 'Una yarda cúbica (27 ft³) a 4 pulgadas de espesor cubre exactamente 81 pies cuadrados antes de aplicar margen de merma.',
+        },
+        {
+          question: '¿Cuánto concreto debo pedir de más?',
+          answer: 'Añade un 10 % en losas normales y hasta 12–15 % si la subbase tiene irregularidades o bordes engrosados.',
+        },
+        {
+          question: '¿Conviene pedir camión o mezclar sacos?',
+          answer: 'Para menos de 1 a 1,5 yardas (unos 45 a 68 sacos de 80 lb) los sacos son prácticos. Desde 2 yardas o más, el concreto premezclado es más rápido y uniforme.',
+        },
+      ],
+    },
+  ],
+};
+
+const yardsConcretePt: ArticleTranslation = {
+  imageAlt: 'Ilustração isométrica de concretagem de laje com fórmula de jardas cúbicas e sacos',
+  ogImageAlt: 'Ilustração isométrica de concretagem de laje com fórmula de jardas cúbicas e sacos',
+  title: 'Como calcular jardas de concreto: fórmula, sacos e custo',
+  description:
+    'Aprenda a calcular jardas cúbicas de concreto com a fórmula ÷ 27, converta em sacos de 60 e 80 lb e veja a tabela de consumo por medida.',
+  excerpt:
+    'Calcule exatamente quantas jardas ou metros cúbicos de concreto sua laje precisa, converta em sacos e planeje o orçamento sem desperdícios.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-formula', text: 'Fórmula rápida para calcular jardas de concreto' },
+    {
+      type: 'paragraph',
+      text: 'Nos Estados Unidos, o concreto usinado é vendido por jarda cúbica (27 pés cúbicos). Converta a espessura de polegadas para pés, multiplique as três dimensões e divida por 27:',
+    },
+    { type: 'formula', expression: 'Pés cúbicos = Comprimento (ft) × Largura (ft) × (Espessura (in) ÷ 12)' },
+    { type: 'formula', expression: 'Jardas cúbicas = Pés cúbicos ÷ 27' },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Atalho para lajes de 4 polegadas',
+      body: 'Uma espessura de 4 pol equivale a 0,333 pé. Basta dividir a área em pés quadrados por 81 para achar as jardas base (ex.: 200 sq ft ÷ 81 = 2,47 jardas cúbicas) e somar 10% de perda.',
+    },
+    { type: 'heading', level: 2, id: 'step-by-step-slab-yards', text: 'Exemplo passo a passo: laje de 20 × 10 pés' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Meça comprimento e largura: 20 ft × 10 ft = 200 sq ft.',
+        'Converta 4 pol em pés: 4 ÷ 12 = 0,3333 ft.',
+        'Multiplique para achar pés cúbicos: 200 × 0,3333 = 66,67 ft³.',
+        'Divida por 27 para obter jardas cúbicas: 66,67 ÷ 27 = 2,47 yd³.',
+        'Adicione 10% de margem: 2,47 × 1,10 = 2,72 yd³ (peça 2,75 a 3 jardas).',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'yards-to-bags-and-cost', text: 'Conversão em sacos e estimativa de custo' },
+    {
+      type: 'paragraph',
+      text: 'Uma jarda cúbica equivale a cerca de 45 sacos de 80 lb (0,60 ft³ cada) ou 60 sacos de 60 lb (0,45 ft³). Projetos abaixo de 1,5 jarda costumam usar sacos; a partir de 2 jardas o caminhão betoneira é mais vantajoso.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Como referência nos EUA, o concreto usinado custa em torno de US$ 140–185 por jarda cúbica, além de eventual taxa de pedido mínimo abaixo de 3–5 jardas.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calcule jardas, sacos e custo na calculadora 3D',
+      body: 'Digite comprimento, largura, espessura e preço por unidade para ver o volume em 3D e os sacos necessários.',
+    },
+    { type: 'heading', level: 2, id: 'common-slab-yardage-table', text: 'Tabela de jardas e sacos para lajes de 4 polegadas' },
+    {
+      type: 'table',
+      headers: ['Medidas (4 pol)', 'Área (sq ft)', 'Jardas base', 'Com 10% perda', 'Sacos 80 lb (+10%)'],
+      rows: [
+        ['10 × 10 ft', '100', '1,23 yd³', '1,36 yd³', '62 sacos'],
+        ['12 × 10 ft', '120', '1,48 yd³', '1,63 yd³', '74 sacos'],
+        ['20 × 10 ft', '200', '2,47 yd³', '2,72 yd³', '123 sacos'],
+        ['20 × 20 ft', '400', '4,94 yd³', '5,43 yd³', 'Usinado'],
+        ['24 × 20 ft', '480', '5,93 yd³', '6,52 yd³', 'Usinado'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quantos pés quadrados rende 1 jarda de concreto a 4 polegadas?',
+          answer: 'Uma jarda cúbica (27 ft³) a 4 polegadas de espessura cobre exatamente 81 pés quadrados antes da margem de perda.',
+        },
+        {
+          question: 'Quanto de margem devo acrescentar ao pedido?',
+          answer: 'Acrescente 10% em lajes comuns e 12–15% se o terreno for irregular ou houver vigas de borda.',
+        },
+        {
+          question: 'Quando vale a pena pedir caminhão betoneira?',
+          answer: 'Acima de 1,5 a 2 jardas cúbicas, o concreto usinado economiza tempo e garante mistura uniforme em toda a laje.',
+        },
+      ],
+    },
+  ],
+};
+
+const yardsConcreteFr: ArticleTranslation = {
+  imageAlt: 'Illustration isométrique d’un coulage de dalle en béton avec formule en verges cubes',
+  ogImageAlt: 'Illustration isométrique d’un coulage de dalle en béton avec formule en verges cubes',
+  title: 'Comment calculer le volume et les verges cubes de béton',
+  description:
+    'Calculez vos verges cubes de béton avec la formule ÷ 27, convertissez en sacs de 60 et 80 lb, estimez le coût et consultez le tableau par surface.',
+  excerpt:
+    'Méthode complète pour estimer le volume d’une dalle en verges cubes ou mètres cubes, convertir en sacs et prévoir le budget sans manque.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-formula', text: 'Formule rapide pour calculer les verges de béton' },
+    {
+      type: 'paragraph',
+      text: 'En Amérique du Nord, le béton prêt à l’emploi se commande en verges cubes (27 pieds cubes). Convertissez l’épaisseur en pieds, multipliez les trois dimensions puis divisez par 27 :',
+    },
+    { type: 'formula', expression: 'Pieds cubes = Longueur (pi) × Largeur (pi) × (Épaisseur (po) ÷ 12)' },
+    { type: 'formula', expression: 'Verges cubes = Pieds cubes ÷ 27' },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Raccourci pour une dalle de 4 pouces',
+      body: 'Une épaisseur de 4 po équivaut à 0,333 pied. Divisez simplement la surface en pieds carrés par 81 pour obtenir le volume de base (ex. : 200 pi² ÷ 81 = 2,47 verges cubes), puis ajoutez 10 % de perte.',
+    },
+    { type: 'heading', level: 2, id: 'step-by-step-slab-yards', text: 'Exemple détaillé : dalle de 20 × 10 pieds' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Calculez la surface : 20 pi × 10 pi = 200 pieds carrés.',
+        'Convertissez 4 pouces en pieds : 4 ÷ 12 = 0,3333 pi.',
+        'Multipliez pour obtenir les pieds cubes : 200 × 0,3333 = 66,67 pi³.',
+        'Divisez par 27 pour les verges cubes : 66,67 ÷ 27 = 2,47 vg³.',
+        'Ajoutez 10 % de marge : 2,47 × 1,10 = 2,72 vg³ (commandez 2,75 à 3 verges).',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'yards-to-bags-and-cost', text: 'Conversion en sacs et estimation du coût' },
+    {
+      type: 'paragraph',
+      text: 'Une verge cube correspond à environ 45 sacs de 80 lb (0,60 pi³ par sac) ou 60 sacs de 60 lb (0,45 pi³). Sous 1,5 verge, les sacs restent pratiques ; à partir de 2 verges, la toupie est préférable.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Côté budget en Amérique du Nord, comptez environ 140 à 185 $ US par verge cube livrée, hors frais de petit chargement sous 3 à 5 verges.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calculez volume, sacs et coût dans l’outil 3D',
+      body: 'Entrez longueur, largeur, épaisseur et tarif unitaire pour obtenir le volume exact et le nombre de sacs.',
+    },
+    { type: 'heading', level: 2, id: 'common-slab-yardage-table', text: 'Tableau des verges et sacs pour dalles de 4 pouces' },
+    {
+      type: 'table',
+      headers: ['Dimensions (4 po)', 'Surface (pi²)', 'Volume de base', 'Avec 10 % perte', 'Sacs 80 lb (+10 %)'],
+      rows: [
+        ['10 × 10 pi', '100', '1,23 vg³', '1,36 vg³', '62 sacs'],
+        ['12 × 10 pi', '120', '1,48 vg³', '1,63 vg³', '74 sacs'],
+        ['20 × 10 pi', '200', '2,47 vg³', '2,72 vg³', '123 sacs'],
+        ['20 × 20 pi', '400', '4,94 vg³', '5,43 vg³', 'Toupie'],
+        ['24 × 20 pi', '480', '5,93 vg³', '6,52 vg³', 'Toupie'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quelle surface couvre 1 verge cube à 4 pouces d’épaisseur ?',
+          answer: 'Une verge cube (27 pi³) à 4 pouces couvre exactement 81 pieds carrés avant la marge de perte.',
+        },
+        {
+          question: 'Quelle marge de perte faut-il ajouter ?',
+          answer: 'Prévoyez 10 % pour une dalle standard et 12 à 15 % si le fond de fouille est irrégulier.',
+        },
+        {
+          question: 'Faut-il commander une toupie ou mélanger des sacs ?',
+          answer: 'Au-delà de 1,5 à 2 verges cubes, la livraison par toupie fait gagner beaucoup de temps et assure une résistance homogène.',
+        },
+      ],
+    },
+  ],
+};
+
+const yardsConcreteDe: ArticleTranslation = {
+  imageAlt: 'Isometrische Darstellung eines Betonplattengusses mit Kubikyard-Formel',
+  ogImageAlt: 'Isometrische Darstellung eines Betonplattengusses mit Kubikyard-Formel',
+  title: 'Beton in Kubikyard & Kubikmeter berechnen: Formel, Säcke & Kosten',
+  description:
+    'Berechnen Sie Kubikyard Beton mit der ÷27-Formel, rechnen Sie in 60- und 80-lb-Säcke um und planen Sie Kosten mit unserer Größentabelle.',
+  excerpt:
+    'Schritt-für-Schritt-Anleitung für Betonplatten: Kubikyard und Kubikmeter genau ermitteln, Sackbedarf berechnen und Transportbeton-Kosten planen.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-formula', text: 'Schnellformel für Kubikyard Beton' },
+    {
+      type: 'paragraph',
+      text: 'In den USA wird Transportbeton in Kubikyard (27 Kubikfuß) bestellt. Rechnen Sie die Plattendicke von Zoll in Fuß um, multiplizieren Sie alle drei Maße und teilen Sie durch 27:',
+    },
+    { type: 'formula', expression: 'Kubikfuß = Länge (ft) × Breite (ft) × (Dicke (in) ÷ 12)' },
+    { type: 'formula', expression: 'Kubikyard = Kubikfuß ÷ 27' },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Kurzregel für 4-Zoll-Platten',
+      body: '4 Zoll entsprechen 0,333 Fuß. Teilen Sie die Fläche in Quadratfuß einfach durch 81 (z. B. 200 sq ft ÷ 81 = 2,47 Kubikyard) und addieren Sie 10 % Reserve.',
+    },
+    { type: 'heading', level: 2, id: 'step-by-step-slab-yards', text: 'Rechenbeispiel: 20 × 10 ft Betonplatte' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Fläche berechnen: 20 ft × 10 ft = 200 Quadratfuß.',
+        'Dicke von 4 in in Fuß umrechnen: 4 ÷ 12 = 0,3333 ft.',
+        'Volumen in Kubikfuß: 200 × 0,3333 = 66,67 ft³.',
+        'Durch 27 teilen: 66,67 ÷ 27 = 2,47 yd³.',
+        '10 % Zuschlag addieren: 2,47 × 1,10 = 2,72 yd³ (2,75–3 Kubikyard bestellen).',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'yards-to-bags-and-cost', text: 'Umrechnung in Säcke und geschätzte Kosten' },
+    {
+      type: 'paragraph',
+      text: 'Ein Kubikyard entspricht rund 45 Säcken à 80 lb (je 0,60 ft³) oder 60 Säcken à 60 lb (je 0,45 ft³). Unter 1,5 Kubikyard lohnen sich Säcke; ab 2 Kubikyard ist der Fahrmischer meist wirtschaftlicher.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Als US-Richtwert kostet Transportbeton etwa 140–185 US-$ pro Kubikyard (zuzüglich Mindermengenzuschlag unter 3–5 Kubikyard).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Kubikyard, Säcke & Kosten im 3D-Rechner prüfen',
+      body: 'Geben Sie Länge, Breite, Dicke und Kubikpreis ein, um Volumen, Sackzahl und Materialkosten direkt zu berechnen.',
+    },
+    { type: 'heading', level: 2, id: 'common-slab-yardage-table', text: 'Referenztabelle für 4-Zoll-Betonplatten' },
+    {
+      type: 'table',
+      headers: ['Maße (4 Zoll)', 'Fläche (sq ft)', 'Basisvolumen', 'Mit 10 % Reserve', '80-lb-Säcke (+10 %)'],
+      rows: [
+        ['10 × 10 ft', '100', '1,23 yd³', '1,36 yd³', '62 Säcke'],
+        ['12 × 10 ft', '120', '1,48 yd³', '1,63 yd³', '74 Säcke'],
+        ['20 × 10 ft', '200', '2,47 yd³', '2,72 yd³', '123 Säcke'],
+        ['20 × 20 ft', '400', '4,94 yd³', '5,43 yd³', 'Fahrmischer'],
+        ['24 × 20 ft', '480', '5,93 yd³', '6,52 yd³', 'Fahrmischer'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Wie viel Fläche deckt 1 Kubikyard Beton bei 4 Zoll Dicke?',
+          answer: 'Ein Kubikyard (27 ft³) reicht bei 4 Zoll Plattendicke für genau 81 Quadratfuß vor Verschnittzuschlag.',
+        },
+        {
+          question: 'Wie viel Reserve sollte man einplanen?',
+          answer: 'Planen Sie 10 % bei ebenem Unterbau ein und 12–15 % bei unebenem Schotterbett oder Randverstärkungen.',
+        },
+        {
+          question: 'Wann ist Transportbeton besser als Sackware?',
+          answer: 'Ab rund 1,5 bis 2 Kubikyard spart der Fahrmischer erhebliche Mischzeit und liefert gleichmäßige Festigkeit.',
+        },
+      ],
+    },
+  ],
+};
+
+const yardsConcreteArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'yards-of-concrete',
+  slug: 'how-to-calculate-yards-of-concrete',
+  category: 'concrete',
+  title: 'How to Calculate Yards of Concrete (Formula, Cost & Bag Chart)',
+  description:
+    'Learn how to calculate cubic yards of concrete with the ÷ 27 formula, convert yards to 60 lb and 80 lb bags, estimate slab cost, and check our chart.',
+  excerpt:
+    'Work out cubic yards for any slab, pad, or patio using the length × width × thickness ÷ 27 formula, with bag conversions, cost estimates, and a quick-lookup table.',
+  publishedAt: '2026-12-16',
+  readingTimeMinutes: 7,
+  image: YARDS_CONCRETE_HERO_IMAGE,
+  ogImage: YARDS_CONCRETE_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['concrete-slab-calculator'],
+  relatedArticleSlugs: ['how-much-concrete-do-i-need-for-a-10x10-slab', 'how-many-bags-of-concrete-for-a-fence-post', 'concrete-mix-ratio-calculator-guide'],
+  localized: { es: yardsConcreteEs, pt: yardsConcretePt, fr: yardsConcreteFr, de: yardsConcreteDe },
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-formula', text: 'The quick formula for cubic yards of concrete' },
+    {
+      type: 'paragraph',
+      text: 'Ready-mix concrete in the United States is sold by the cubic yard (27 cubic feet). Because slab thickness is measured in inches while length and width are measured in feet, convert thickness to feet first, multiply all three dimensions, and divide by 27:',
+    },
+    { type: 'formula', expression: 'Cubic Feet = Length (ft) × Width (ft) × (Thickness (in) ÷ 12)' },
+    { type: 'formula', expression: 'Cubic Yards = Cubic Feet ÷ 27' },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Fast mental shortcut for 4-inch slabs and pads',
+      body: 'A 4-inch slab is 0.333 feet thick. Divide your square footage by 81 to get base cubic yards immediately (for example, 200 sq ft ÷ 81 = 2.47 yd³). For a 6-inch driveway or garage slab, divide square footage by 54. Always add 10% for waste.',
+    },
+    { type: 'heading', level: 2, id: 'step-by-step-slab-yards', text: 'Step-by-step example: 20 × 10 ft concrete slab' },
+    {
+      type: 'list',
+      ordered: true,
+      items: [
+        'Measure length and width in feet: 20 ft × 10 ft = 200 sq ft.',
+        'Convert 4-inch thickness to feet: 4 ÷ 12 = 0.3333 ft.',
+        'Multiply to get cubic feet: 200 × 0.3333 = 66.67 ft³.',
+        'Divide by 27 to get cubic yards: 66.67 ÷ 27 = 2.47 yd³.',
+        'Add a 10% waste and subgrade allowance: 2.47 × 1.10 = 2.72 yd³ (order 2.75 to 3 yards).',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'yards-to-bags-and-cost', text: 'Converting cubic yards to bags and estimating cost' },
+    {
+      type: 'paragraph',
+      text: 'One cubic yard equals roughly 45 bags of 80 lb concrete (each yielding 0.60 ft³) or 60 bags of 60 lb concrete (0.45 ft³ per bag). If your project is under 1.5 cubic yards—such as a small 10×10 patio pad or walkway—premixed bags are practical. Above 2 cubic yards, ordering a ready-mix truck avoids mixing fatigue and cold joints.',
+    },
+    {
+      type: 'paragraph',
+      text: 'For concrete slab cost planning in the US, ready-mix typically runs $140 to $185 per cubic yard, plus short-load fees if you order under 3 to 5 yards. Bagged 80 lb concrete costs roughly $6 to $7 per bag ($270 to $315 per cubic yard equivalent).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calculate cubic yards, bags & slab cost in 3D',
+      body: 'Enter length, width, thickness, and your supplier price per yard to compute cubic yards, 60 lb and 80 lb bag counts, and estimated material cost.',
+    },
+    { type: 'heading', level: 2, id: 'common-slab-yardage-table', text: 'Yardage & bag chart for 4-inch concrete slabs' },
+    {
+      type: 'table',
+      headers: ['Slab size (4 in thick)', 'Area (sq ft)', 'Base cubic yards', 'With 10% waste', '80 lb bags (+10%)'],
+      rows: [
+        ['10 × 10 ft', '100', '1.23 yd³', '1.36 yd³', '62 bags'],
+        ['12 × 10 ft', '120', '1.48 yd³', '1.63 yd³', '74 bags'],
+        ['20 × 10 ft', '200', '2.47 yd³', '2.72 yd³', '123 bags'],
+        ['20 × 20 ft', '400', '4.94 yd³', '5.43 yd³', 'Ready-mix truck'],
+        ['24 × 20 ft', '480', '5.93 yd³', '6.52 yd³', 'Ready-mix truck'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'How many square feet does 1 yard of concrete cover at 4 inches thick?',
+          answer: 'One cubic yard (27 cubic feet) covers exactly 81 square feet at 4 inches thick before adding a waste allowance.',
+        },
+        {
+          question: 'How much extra concrete should I order for waste?',
+          answer: 'Add 10% for standard slabs on a compacted gravel base, and 12% to 15% if the subgrade is uneven or you have thickened edges.',
+        },
+        {
+          question: 'How many 60 lb or 80 lb bags are in a yard of concrete?',
+          answer: 'One cubic yard requires 45 bags of 80 lb concrete (0.60 ft³ each) or 60 bags of 60 lb concrete (0.45 ft³ each).',
+        },
+      ],
+    },
+  ],
+};
+
+const fencePostEs: ArticleTranslation = {
+  imageAlt: 'Corte de poste de cerca 4x4 en concreto dentro de hoyo de 10 por 30 pulgadas sobre base de grava',
+  ogImageAlt: 'Corte de poste de cerca 4x4 en concreto dentro de hoyo de 10 por 30 pulgadas sobre base de grava',
+  title: '¿Cuántos sacos de concreto necesito para un poste de cerca?',
+  description:
+    'Un poste 4×4 en un hoyo de 10 × 30 pulgadas necesita 2 sacos de 80 lb (o 3 de 60 lb). Fórmula cilíndrica, tabla por diámetro y consejos de drenaje.',
+  excerpt:
+    'Calcula exactamente cuántos sacos de 60 o 80 lb lleva cada poste de cerca según el diámetro del hoyo, profundidad y tamaño del poste.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Respuesta rápida por tamaño de poste' },
+    {
+      type: 'paragraph',
+      text: 'Para un poste estándar de 4×4 pulgadas en un hoyo típico de 10 pulgadas de diámetro y 30 pulgadas de concreto (más 4–6 in de grava en el fondo), necesitas 2 sacos de concreto de 80 lb o 3 sacos de 60 lb por poste.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Regla práctica para cercas en EE. UU.',
+      body: 'El diámetro del hoyo debe ser 3 veces el ancho del poste (10–12 in para postes 4×4) y la profundidad entre 1/3 y 1/2 de la altura sobre el suelo, llegando siempre por debajo de la línea de heladas.',
+    },
+    { type: 'heading', level: 2, id: 'post-hole-formula', text: 'Fórmula del volumen del hoyo descontando el poste' },
+    {
+      type: 'paragraph',
+      text: 'Calcula el volumen del cilindro del hoyo y resta el volumen que ocupa el poste enterrado:',
+    },
+    { type: 'formula', expression: 'Volumen del hoyo (ft³) = π × (Radio (in)²) × Profundidad (in) ÷ 1728' },
+    { type: 'formula', expression: 'Concreto neto (ft³) = Volumen del hoyo − Volumen del poste' },
+    {
+      type: 'paragraph',
+      text: 'En un hoyo de 10 in de diámetro (radio 5 in) y 30 in de concreto: π × 25 × 30 ÷ 1728 = 1,36 ft³. Restando un poste 4×4 real (3,5 × 3,5 × 30 ÷ 1728 = 0,21 ft³), quedan 1,15 ft³. Dividido entre 0,60 ft³ por saco de 80 lb da 1,92 → 2 sacos de 80 lb.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: '¿Vas a vaciar también una base o banqueta? Usa la calculadora 3D',
+      body: 'Calcula volumen exacto y sacos de 60/80 lb para losas, zapatas y aceras.',
+    },
+    { type: 'heading', level: 2, id: 'bags-by-post-and-hole-table', text: 'Tabla de sacos por diámetro y profundidad del hoyo' },
+    {
+      type: 'table',
+      headers: ['Poste', 'Diámetro del hoyo', 'Profundidad de concreto', 'Concreto neto', 'Sacos 80 lb', 'Sacos 60 lb'],
+      rows: [
+        ['4×4', '8 in', '24 in', '0,53 ft³', '1 saco', '2 sacos'],
+        ['4×4', '10 in', '30 in', '1,15 ft³', '2 sacos', '3 sacos'],
+        ['4×4', '12 in', '36 in', '2,10 ft³', '4 sacos', '5 sacos'],
+        ['6×6', '12 in', '36 in', '1,73 ft³', '3 sacos', '4 sacos'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'installation-tips', text: 'Consejos clave para que los postes no se pudran ni se inclinen' },
+    {
+      type: 'list',
+      items: [
+        'Coloca de 4 a 6 pulgadas de grava triturada en el fondo del hoyo para drenar el agua bajo la madera.',
+        'Da forma de pendiente ligera en la parte superior del concreto para alejar el agua de lluvia del poste.',
+        'En postes de esquina o portón, usa hoyos de 12 pulgadas de diámetro y mayor profundidad.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuántos sacos de 50 lb necesito para un poste de cerca?',
+          answer: 'Cada saco de 50 lb rinde alrededor de 0,375 ft³, por lo que un hoyo típico de 10 × 30 in (1,15 ft³) necesita 3 a 4 sacos de 50 lb.',
+        },
+        {
+          question: '¿Conviene usar mezcla de fraguado rápido o estándar?',
+          answer: 'El concreto de fraguado rápido (como Quikrete rojo) ahorra tiempo porque no requiere mezclar antes en carretilla para postes ligeros; para portones pesados es mejor mezclar concreto estándar en húmedo.',
+        },
+      ],
+    },
+  ],
+};
+
+const fencePostPt: ArticleTranslation = {
+  imageAlt: 'Corte de mourão 4x4 concretado em buraco de 10 por 30 polegadas sobre base de brita',
+  ogImageAlt: 'Corte de mourão 4x4 concretado em buraco de 10 por 30 polegadas sobre base de brita',
+  title: 'Quantos sacos de concreto preciso para um poste de cerca?',
+  description:
+    'Um poste 4×4 em buraco de 10 × 30 pol usa 2 sacos de 80 lb (ou 3 de 60 lb). Fórmula do cilindro, tabela por profundidade e dicas de drenagem.',
+  excerpt:
+    'Calcule exatamente quantos sacos de concreto usar por mourão ou poste conforme o diâmetro do buraco, profundidade e seção da madeira.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Resposta rápida por tamanho de poste' },
+    {
+      type: 'paragraph',
+      text: 'Para um poste padrão 4×4 em um buraco de 10 polegadas de diâmetro com 30 polegadas de concreto (sobre 4–6 pol de brita drenante), são necessários 2 sacos de 80 lb ou 3 sacos de 60 lb por poste.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Regra prática de instalação',
+      body: 'O diâmetro do buraco deve ter 3 vezes a largura do poste (10–12 pol para 4×4) e profundidade entre 1/3 e 1/2 da altura visível, abaixo da linha de geada.',
+    },
+    { type: 'heading', level: 2, id: 'post-hole-formula', text: 'Fórmula do volume descontando o poste' },
+    {
+      type: 'paragraph',
+      text: 'Calcule o cilindro do buraco e subtraia o volume ocupado pelo poste:',
+    },
+    { type: 'formula', expression: 'Volume do buraco (ft³) = π × (Raio (in)²) × Profundidade (in) ÷ 1728' },
+    { type: 'formula', expression: 'Concreto líquido (ft³) = Volume do buraco − Volume do poste' },
+    {
+      type: 'paragraph',
+      text: 'Para diâmetro de 10 pol (raio 5 pol) e 30 pol de altura: π × 25 × 30 ÷ 1728 = 1,36 ft³. Subtraindo o poste 4×4 real (0,21 ft³), restam 1,15 ft³ — ou 2 sacos de 80 lb (0,60 ft³ cada).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Precisa calcular também uma laje ou calçada? Use a calculadora 3D',
+      body: 'Veja o volume exato e sacos de 60/80 lb com visualização 3D.',
+    },
+    { type: 'heading', level: 2, id: 'bags-by-post-and-hole-table', text: 'Tabela de sacos por diâmetro e profundidade' },
+    {
+      type: 'table',
+      headers: ['Poste', 'Diâmetro', 'Profundidade', 'Concreto líquido', 'Sacos 80 lb', 'Sacos 60 lb'],
+      rows: [
+        ['4×4', '8 in', '24 in', '0,53 ft³', '1 saco', '2 sacos'],
+        ['4×4', '10 in', '30 in', '1,15 ft³', '2 sacos', '3 sacos'],
+        ['4×4', '12 in', '36 in', '2,10 ft³', '4 sacos', '5 sacos'],
+        ['6×6', '12 in', '36 in', '1,73 ft³', '3 sacos', '4 sacos'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'installation-tips', text: 'Dicas para evitar apodrecimento e inclinação' },
+    {
+      type: 'list',
+      items: [
+        'Coloque 10–15 cm (4–6 pol) de brita no fundo para drenar a umidade.',
+        'Faça um pequeno caimento no topo do concreto para afastar a água da madeira.',
+        'Em postes de canto e portão, adote diâmetro mínimo de 12 pol.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quantos sacos de 50 lb vão em um poste?',
+          answer: 'Um saco de 50 lb rende cerca de 0,375 ft³, portanto um buraco de 10 × 30 pol (1,15 ft³) leva de 3 a 4 sacos de 50 lb.',
+        },
+        {
+          question: 'Posso usar concreto de pega rápida?',
+          answer: 'Sim para postes comuns de cerca; para portões pesados recomenda-se mistura convencional bem homogeneizada.',
+        },
+      ],
+    },
+  ],
+};
+
+const fencePostFr: ArticleTranslation = {
+  imageAlt: 'Coupe d’un poteau 4x4 scellé dans le béton sur lit de gravier dans un trou de 10 sur 30 pouces',
+  ogImageAlt: 'Coupe d’un poteau 4x4 scellé dans le béton sur lit de gravier dans un trou de 10 sur 30 pouces',
+  title: 'Combien de sacs de béton faut-il pour un poteau de clôture ?',
+  description:
+    'Un poteau 4×4 dans un trou de 10 × 30 po demande 2 sacs de 80 lb (ou 3 de 60 lb). Formule cylindrique, tableau par diamètre et conseils de drainage.',
+  excerpt:
+    'Calculez le nombre exact de sacs de béton de 60 ou 80 lb par poteau selon le diamètre du trou, la profondeur et la taille du poteau.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Réponse rapide selon la taille du poteau' },
+    {
+      type: 'paragraph',
+      text: 'Pour un poteau standard 4×4 dans un trou de 10 pouces de diamètre et 30 pouces de béton (sur 4–6 po de gravier drainant), prévoyez 2 sacs de 80 lb ou 3 sacs de 60 lb par poteau.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Règle de dimensionnement',
+      body: 'Le diamètre du trou doit mesurer environ 3 fois la largeur du poteau (10–12 po pour du 4×4) avec une profondeur égale à 1/3–1/2 de la hauteur hors sol, sous la ligne de gel.',
+    },
+    { type: 'heading', level: 2, id: 'post-hole-formula', text: 'Formule du volume du trou moins le poteau' },
+    {
+      type: 'paragraph',
+      text: 'Calculez le volume du cylindre puis soustrayez le volume déplacé par le poteau enterré :',
+    },
+    { type: 'formula', expression: 'Volume du trou (pi³) = π × (Rayon (po)²) × Profondeur (po) ÷ 1728' },
+    { type: 'formula', expression: 'Béton net (pi³) = Volume du trou − Volume du poteau' },
+    {
+      type: 'paragraph',
+      text: 'Pour un trou de 10 po (rayon 5 po) sur 30 po de hauteur : π × 25 × 30 ÷ 1728 = 1,36 pi³. Moins un poteau 4×4 réel (0,21 pi³), il faut 1,15 pi³ de béton, soit 2 sacs de 80 lb (0,60 pi³ chacun).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Besoin d’estimer une dalle ou allée ? Utilisez l’outil 3D',
+      body: 'Calculez le volume exact et les sacs de 60/80 lb avec aperçu 3D.',
+    },
+    { type: 'heading', level: 2, id: 'bags-by-post-and-hole-table', text: 'Tableau des sacs par diamètre et profondeur' },
+    {
+      type: 'table',
+      headers: ['Poteau', 'Diamètre', 'Profondeur', 'Béton net', 'Sacs 80 lb', 'Sacs 60 lb'],
+      rows: [
+        ['4×4', '8 po', '24 po', '0,53 pi³', '1 sac', '2 sacs'],
+        ['4×4', '10 po', '30 po', '1,15 pi³', '2 sacs', '3 sacs'],
+        ['4×4', '12 po', '36 po', '2,10 pi³', '4 sacs', '5 sacs'],
+        ['6×6', '12 po', '36 po', '1,73 pi³', '3 sacs', '4 sacs'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'installation-tips', text: 'Conseils pour éviter le pourrissement et le basculement' },
+    {
+      type: 'list',
+      items: [
+        'Déposez 10 à 15 cm (4–6 po) de gravier au fond du trou pour assurer le drainage.',
+        'Formez un léger dôme en surface afin d’éloigner l’eau de pluie du bois.',
+        'Pour les poteaux d’angle et de portail, passez à un trou de 12 pouces.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Combien de sacs de 50 lb faut-il par poteau ?',
+          answer: 'Un sac de 50 lb produit environ 0,375 pi³, donc un trou de 10 × 30 po (1,15 pi³) demande 3 à 4 sacs de 50 lb.',
+        },
+        {
+          question: 'Béton à prise rapide ou béton standard ?',
+          answer: 'Le béton à prise rapide est pratique pour des poteaux courants ; pour un portail lourd, privilégiez un béton standard malaxé.',
+        },
+      ],
+    },
+  ],
+};
+
+const fencePostDe: ArticleTranslation = {
+  imageAlt: 'Querschnitt eines 4x4-Zaunpfostens im Betonfundament mit Drainageschotter im 10x30-Zoll-Loch',
+  ogImageAlt: 'Querschnitt eines 4x4-Zaunpfostens im Betonfundament mit Drainageschotter im 10x30-Zoll-Loch',
+  title: 'Wie viele Säcke Beton braucht man für einen Zaunpfosten?',
+  description:
+    'Ein 4×4-Pfosten im 10 × 30 Zoll Loch braucht 2 Säcke à 80 lb (oder 3 à 60 lb). Zylinderformel, Tabelle nach Tiefe und Drainage-Tipps.',
+  excerpt:
+    'Berechnen Sie die genaue Sackzahl (60 oder 80 lb) pro Zaunpfosten anhand von Lochdurchmesser, Tiefe und Pfostenstärke.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Kurzantwort nach Pfostengröße' },
+    {
+      type: 'paragraph',
+      text: 'Für einen Standard-4×4-Holzpfosten in einem 10-Zoll-Loch mit 30 Zoll Betontiefe (über 4–6 Zoll Drainageschotter) benötigen Sie 2 Säcke à 80 lb oder 3 Säcke à 60 lb pro Pfosten.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Faustregel für Zaunfundamente',
+      body: 'Der Lochdurchmesser sollte etwa das Dreifache der Pfostenbreite betragen (10–12 Zoll bei 4×4), die Tiefe 1/3 bis 1/2 der sichtbaren Zaunhöhe bis unter die Frostgrenze.',
+    },
+    { type: 'heading', level: 2, id: 'post-hole-formula', text: 'Formel für Lochvolumen abzüglich Pfosten' },
+    {
+      type: 'paragraph',
+      text: 'Berechnen Sie das Zylindervolumen des Lochs und ziehen Sie den eingegrabenen Pfosten ab:',
+    },
+    { type: 'formula', expression: 'Lochvolumen (ft³) = π × (Radius (in)²) × Tiefe (in) ÷ 1728' },
+    { type: 'formula', expression: 'Netto-Beton (ft³) = Lochvolumen − Pfostenvolumen' },
+    {
+      type: 'paragraph',
+      text: 'Bei 10 Zoll Durchmesser (Radius 5 in) und 30 Zoll Betontiefe: π × 25 × 30 ÷ 1728 = 1,36 ft³. Abzüglich des 4×4-Pfostens (0,21 ft³) bleiben 1,15 ft³ — das entspricht 2 Säcken à 80 lb (je 0,60 ft³).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Auch eine Platte oder einen Weg berechnen? 3D-Rechner öffnen',
+      body: 'Ermitteln Sie Volumen und 60-/80-lb-Säcke direkt in der 3D-Ansicht.',
+    },
+    { type: 'heading', level: 2, id: 'bags-by-post-and-hole-table', text: 'Sacktabelle nach Lochdurchmesser und Tiefe' },
+    {
+      type: 'table',
+      headers: ['Pfosten', 'Durchmesser', 'Tiefe', 'Netto-Beton', '80-lb-Säcke', '60-lb-Säcke'],
+      rows: [
+        ['4×4', '8 in', '24 in', '0,53 ft³', '1 Sack', '2 Säcke'],
+        ['4×4', '10 in', '30 in', '1,15 ft³', '2 Säcke', '3 Säcke'],
+        ['4×4', '12 in', '36 in', '2,10 ft³', '4 Säcke', '5 Säcke'],
+        ['6×6', '12 in', '36 in', '1,73 ft³', '3 Säcke', '4 Säcke'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'installation-tips', text: 'Tipps gegen Fäulnis und Frosthebung' },
+    {
+      type: 'list',
+      items: [
+        '10–15 cm (4–6 Zoll) Schotter unter das Pfostenende füllen, damit Wasser abfließt.',
+        'Die Betonoberfläche leicht kegelförmig vom Holz weg abziehen.',
+        'Für Eck- und Torpfosten mindestens 12 Zoll Durchmesser einplanen.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Wie viele 50-lb-Säcke braucht man pro Pfosten?',
+          answer: 'Ein 50-lb-Sack ergibt etwa 0,375 ft³, daher benötigt ein 10 × 30 Zoll Loch (1,15 ft³) etwa 3 bis 4 Säcke à 50 lb.',
+        },
+        {
+          question: 'Schnellbeton oder normalen Beton verwenden?',
+          answer: 'Schnellbeton spart Zeit bei Standardpfosten; für schwere Tore ist feucht angemischter Standardbeton stabiler.',
+        },
+      ],
+    },
+  ],
+};
+
+const fencePostConcreteArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'fence-post-concrete-bags',
+  slug: 'how-many-bags-of-concrete-for-a-fence-post',
+  category: 'concrete',
+  title: 'How Many Bags of Concrete Do I Need for a Fence Post?',
+  description:
+    'A standard 4×4 fence post in a 10×30-inch hole needs 2 bags of 80 lb concrete (or 3 bags of 60 lb). Includes cylinder formula, depth chart, and drainage tips.',
+  excerpt:
+    'Find the exact number of 60 lb or 80 lb concrete bags per fence post using post-hole diameter, depth, wood displacement, and a quick-reference table.',
+  publishedAt: '2026-12-16',
+  readingTimeMinutes: 7,
+  image: FENCE_POST_HERO_IMAGE,
+  ogImage: FENCE_POST_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['concrete-slab-calculator'],
+  relatedArticleSlugs: ['how-to-calculate-yards-of-concrete', 'concrete-mix-ratio-calculator-guide'],
+  localized: { es: fencePostEs, pt: fencePostPt, fr: fencePostFr, de: fencePostDe },
+  blocks: [
+    { type: 'heading', level: 2, id: 'quick-answer', text: 'Quick answer by fence post size' },
+    {
+      type: 'paragraph',
+      text: 'For a standard 4×4 wood fence post set in a 10-inch diameter hole with 30 inches of concrete (above a 4–6 inch gravel drainage bed), you need 2 bags of 80 lb concrete or 3 bags of 60 lb concrete per post.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'US fence post sizing rule of thumb',
+      body: 'Dig the post hole diameter roughly 3 times the post width (10–12 inches for a 4×4 post), and bury 1/3 to 1/2 of the post’s above-ground height—always extending below your local frost line.',
+    },
+    { type: 'heading', level: 2, id: 'post-hole-formula', text: 'Post-hole concrete formula (minus post displacement)' },
+    {
+      type: 'paragraph',
+      text: 'To avoid buying too much concrete, compute the cylindrical hole volume and subtract the buried volume of the post itself:',
+    },
+    { type: 'formula', expression: 'Hole Volume (ft³) = π × (Radius (in)²) × Concrete Depth (in) ÷ 1728' },
+    { type: 'formula', expression: 'Net Concrete (ft³) = Hole Volume − Post Volume' },
+    {
+      type: 'paragraph',
+      text: 'For a 10-inch hole (5-inch radius) filled 30 inches deep: π × 25 × 30 ÷ 1728 = 1.36 ft³. A nominal 4×4 post measures 3.5 × 3.5 inches, displacing 3.5 × 3.5 × 30 ÷ 1728 = 0.21 ft³. Net concrete = 1.36 − 0.21 = 1.15 ft³. Divided by 0.60 ft³ per 80 lb bag equals 1.92 → 2 bags of 80 lb concrete (or 1.15 ÷ 0.45 = 2.56 → 3 bags of 60 lb).',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Pouring a fence footing or patio pad too? Check our 3D Calculator',
+      body: 'Compute cubic yards and 60 lb / 80 lb bag counts for any concrete pad, curb, or walkway.',
+    },
+    { type: 'heading', level: 2, id: 'bags-by-post-and-hole-table', text: 'Bags per fence post by hole size & depth' },
+    {
+      type: 'table',
+      headers: ['Post size', 'Hole diameter', 'Concrete depth', 'Net concrete', '80 lb bags', '60 lb bags'],
+      rows: [
+        ['4×4', '8 in', '24 in', '0.53 ft³', '1 bag', '2 bags'],
+        ['4×4', '10 in', '30 in', '1.15 ft³', '2 bags', '3 bags'],
+        ['4×4', '12 in', '36 in', '2.10 ft³', '4 bags', '5 bags'],
+        ['6×6', '12 in', '36 in', '1.73 ft³', '3 bags', '4 bags'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'installation-tips', text: 'Tips to prevent post rot and leaning' },
+    {
+      type: 'list',
+      items: [
+        'Add 4 to 6 inches of crushed gravel at the bottom of the hole so groundwater drains away from the wood end-grain.',
+        'Trowel a slight upward slope on the concrete collar at ground level so rainwater sheds away from the post.',
+        'Upgrade corner, end, and gate posts to 12-inch holes (3–4 bags of 80 lb) to resist lateral gate torque.',
+      ],
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'How many 50 lb bags of concrete do I need for a fence post?',
+          answer: 'One 50 lb bag yields about 0.375 cubic feet, so a standard 10×30-inch 4×4 post hole (1.15 ft³) needs 3 to 4 bags of 50 lb concrete.',
+        },
+        {
+          question: 'Should I use fast-setting concrete or regular concrete for fence posts?',
+          answer: 'Fast-setting mix (dry-poured with water) saves time for standard line posts, while wet-mixed standard concrete gives higher strength and fewer voids on heavy gate and corner posts.',
+        },
+      ],
+    },
+  ],
+};
+
+const mixRatioEs: ArticleTranslation = {
+  imageAlt: 'Infografía isométrica de dosificación de concreto 1-2-3 con cemento, arena y grava',
+  ogImageAlt: 'Infografía isométrica de dosificación de concreto 1-2-3 con cemento, arena y grava',
+  title: 'Guía de dosificación de concreto: proporciones 1-2-3, 1-2-4 y PSI',
+  description:
+    'Aprende a usar las proporciones de mezcla de concreto 1-2-3 y 1-2-4 por volumen, cuánta agua agregar y calcula sacos de cemento, arena y grava.',
+  excerpt:
+    'Tabla completa de proporciones 1-2-3, 1-2-4 y 1-1,5-3 según resistencia PSI, factor de contracción 1,54 y relación agua-cemento.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'mix-ratios-explained', text: 'Qué significan las proporciones 1-2-3 y 1-2-4' },
+    {
+      type: 'paragraph',
+      text: 'Las dosificaciones tradicionales se expresan en partes por volumen en el orden Cemento : Arena : Grava. Por ejemplo, una mezcla 1-2-3 lleva 1 parte de cemento Portland, 2 partes de arena limpia y 3 partes de grava triturada, alcanzando unos 3000 a 3500 PSI.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'La regla rápida 1-2-3 para proyectos residenciales',
+      body: 'La proporción 1-2-3 (6 partes en total) es el estándar versátil para losas de patio, cocheras ligeras, aceras y zapatas residenciales.',
+    },
+    { type: 'heading', level: 2, id: 'ratio-and-psi-table', text: 'Tabla de proporciones y resistencia aproximada (PSI)' },
+    {
+      type: 'table',
+      headers: ['Proporción (C:A:G)', 'Resistencia aprox.', 'Uso típico', 'Cemento / yd³ (94 lb)', 'Arena / yd³', 'Grava / yd³'],
+      rows: [
+        ['1 : 2 : 4', '~2500 PSI', 'Andadores y pisos ligeros', '6 sacos', '12 ft³', '24 ft³'],
+        ['1 : 2 : 3', '~3000–3500 PSI', 'Losas, patios y zapatas', '7 sacos', '14 ft³', '21 ft³'],
+        ['1 : 1,5 : 3', '~4000 PSI', 'Cocheras y cargas pesadas', '7,5 sacos', '11,5 ft³', '22,5 ft³'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'how-to-calculate-ingredients', text: 'Cómo calcular cemento, arena y grava con el factor 1,54' },
+    {
+      type: 'paragraph',
+      text: 'Los materiales secos tienen huecos de aire que se llenan al mezclar con agua, por eso necesitas aproximadamente 1,54 veces el volumen húmedo final:',
+    },
+    { type: 'formula', expression: 'Volumen seco = Volumen húmedo × 1,54' },
+    { type: 'formula', expression: 'Cada ingrediente = Volumen seco × (Partes del ingrediente ÷ Suma total de partes)' },
+    {
+      type: 'paragraph',
+      text: 'Para 1 yarda cúbica (27 ft³) de mezcla 1-2-3 (6 partes): Volumen seco = 27 × 1,54 = 41,6 ft³. Cemento (1/6) = 6,9 ft³ (unos 7 sacos de 94 lb); Arena (2/6) = 13,9 ft³; Grava (3/6) = 20,8 ft³.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calcula primero el volumen exacto de tu losa en 3D',
+      body: 'Obtén el volumen base y con merma antes de dosificar cemento, arena y grava.',
+    },
+    { type: 'heading', level: 2, id: 'water-cement-ratio', text: 'Cuánta agua añadir (relación agua-cemento)' },
+    {
+      type: 'paragraph',
+      text: 'Mantén la relación agua-cemento entre 0,45 y 0,55 en peso — aproximadamente 5 a 6 galones (19 a 23 litros) de agua limpia por cada saco de cemento de 94 lb, ajustando si la arena ya está húmeda. Agregar agua en exceso vuelve la mezcla fácil de extender pero reduce drásticamente el PSI final y provoca grietas.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Preguntas frecuentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: '¿Cuál es la mejor proporción para una losa de concreto?',
+          answer: 'Para la mayoría de las losas residenciales, patios y aceras, la mezcla 1-2-3 ofrece un equilibrio ideal entre trabajabilidad y 3000–3500 PSI.',
+        },
+        {
+          question: '¿Por qué multiplicar el volumen húmedo por 1,54?',
+          answer: 'Porque el cemento y la arena rellenan los huecos entre las piedras de grava; sin el factor 1,54 te quedarías corto de volumen final.',
+        },
+      ],
+    },
+  ],
+};
+
+const mixRatioPt: ArticleTranslation = {
+  imageAlt: 'Infográfico isométrico de traço de concreto 1-2-3 com cimento, areia e brita',
+  ogImageAlt: 'Infográfico isométrico de traço de concreto 1-2-3 com cimento, areia e brita',
+  title: 'Guia de traço de concreto: proporções 1-2-3, 1-2-4 e PSI',
+  description:
+    'Entenda os traços de concreto 1-2-3 e 1-2-4 em volume, quanta água adicionar e como calcular sacos de cimento, areia e brita.',
+  excerpt:
+    'Tabela prática de traços 1-2-3, 1-2-4 e 1-1,5-3 por resistência PSI, fator de rendimento 1,54 e relação água-cimento.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'mix-ratios-explained', text: 'O que significam os traços 1-2-3 e 1-2-4' },
+    {
+      type: 'paragraph',
+      text: 'Os traços tradicionais indicam partes em volume na ordem Cimento : Areia : Brita. Uma mistura 1-2-3 usa 1 parte de cimento Portland, 2 partes de areia média lavada e 3 partes de brita, atingindo cerca de 3000 a 3500 PSI.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Regra prática 1-2-3 para obras residenciais',
+      body: 'O traço 1-2-3 (6 partes no total) é o padrão versátil para lajes de pátio, calçadas, garagens leves e sapatas residenciais.',
+    },
+    { type: 'heading', level: 2, id: 'ratio-and-psi-table', text: 'Tabela de traços e resistência aproximada (PSI)' },
+    {
+      type: 'table',
+      headers: ['Traço (C:A:B)', 'Resistência aprox.', 'Uso típico', 'Cimento / yd³ (94 lb)', 'Areia / yd³', 'Brita / yd³'],
+      rows: [
+        ['1 : 2 : 4', '~2500 PSI', 'Calçadas e contrapisos', '6 sacos', '12 ft³', '24 ft³'],
+        ['1 : 2 : 3', '~3000–3500 PSI', 'Lajes, pátios e sapatas', '7 sacos', '14 ft³', '21 ft³'],
+        ['1 : 1,5 : 3', '~4000 PSI', 'Garagens e cargas pesadas', '7,5 sacos', '11,5 ft³', '22,5 ft³'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'how-to-calculate-ingredients', text: 'Como calcular ingredientes com o fator 1,54' },
+    {
+      type: 'paragraph',
+      text: 'Os agregados secos têm vazios de ar que são preenchidos na mistura; por isso utiliza-se cerca de 1,54 vez o volume úmido desejado:',
+    },
+    { type: 'formula', expression: 'Volume seco = Volume úmido × 1,54' },
+    { type: 'formula', expression: 'Ingrediente = Volume seco × (Partes do ingrediente ÷ Soma das partes)' },
+    {
+      type: 'paragraph',
+      text: 'Para 1 jarda cúbica (27 ft³) no traço 1-2-3 (6 partes): Volume seco = 27 × 1,54 = 41,6 ft³ → 7 sacos de cimento (94 lb), 13,9 ft³ de areia e 20,8 ft³ de brita.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calcule primeiro o volume da sua laje em 3D',
+      body: 'Descubra o volume exato com margem antes de dosar cimento, areia e brita.',
+    },
+    { type: 'heading', level: 2, id: 'water-cement-ratio', text: 'Quanta água adicionar (fator água-cimento)' },
+    {
+      type: 'paragraph',
+      text: 'Mantenha a relação água-cimento entre 0,45 e 0,55 em peso (cerca de 19 a 23 litros por saco de 94 lb), descontando a umidade da areia. Água em excesso enfraquece a resistência final e causa fissuras.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Perguntas frequentes' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Qual o melhor traço para laje residencial?',
+          answer: 'O traço 1-2-3 atende a maioria das lajes residenciais, calçadas e pátios com boa trabalhabilidade e 3000–3500 PSI.',
+        },
+        {
+          question: 'Por que multiplicar o volume úmido por 1,54?',
+          answer: 'Porque cimento e areia preenchem os vazios entre as pedras da brita quando molhados e adensados.',
+        },
+      ],
+    },
+  ],
+};
+
+const mixRatioFr: ArticleTranslation = {
+  imageAlt: 'Infographie isométrique du dosage béton 1-2-3 avec ciment, sable et gravier',
+  ogImageAlt: 'Infographie isométrique du dosage béton 1-2-3 avec ciment, sable et gravier',
+  title: 'Guide de dosage du béton : proportions 1-2-3, 1-2-4 et PSI',
+  description:
+    'Apprenez les dosages béton 1-2-3 et 1-2-4 en volume, la quantité d’eau idéale et comment calculer ciment, sable et gravier.',
+  excerpt:
+    'Tableau des dosages 1-2-3, 1-2-4 et 1-1,5-3 selon la résistance PSI, coefficient de foisonnement 1,54 et rapport eau/ciment.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'mix-ratios-explained', text: 'Que signifient les dosages 1-2-3 et 1-2-4 ?' },
+    {
+      type: 'paragraph',
+      text: 'Les dosages traditionnels s’expriment en volumes dans l’ordre Ciment : Sable : Gravier. Un mélange 1-2-3 associe 1 part de ciment Portland, 2 parts de sable propre et 3 parts de gravier concassé pour environ 3000 à 3500 PSI.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'La règle polyvalente 1-2-3',
+      body: 'Le dosage 1-2-3 (6 parts au total) est la référence standard pour dalles de terrasse, allées, fondations légères et entrées résidentielles.',
+    },
+    { type: 'heading', level: 2, id: 'ratio-and-psi-table', text: 'Tableau des dosages et résistances (PSI)' },
+    {
+      type: 'table',
+      headers: ['Dosage (C:S:G)', 'Résistance env.', 'Usage courant', 'Ciment / vg³ (94 lb)', 'Sable / vg³', 'Gravier / vg³'],
+      rows: [
+        ['1 : 2 : 4', '~2500 PSI', 'Allées piétonnes et chapes', '6 sacs', '12 pi³', '24 pi³'],
+        ['1 : 2 : 3', '~3000–3500 PSI', 'Dalles, terrasses et semelles', '7 sacs', '14 pi³', '21 pi³'],
+        ['1 : 1,5 : 3', '~4000 PSI', 'Garages et fortes charges', '7,5 sacs', '11,5 pi³', '22,5 pi³'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'how-to-calculate-ingredients', text: 'Calculer les matériaux avec le facteur 1,54' },
+    {
+      type: 'paragraph',
+      text: 'Les granulats secs comportent des vides comblés lors du gâchage ; on multiplie donc le volume fini par 1,54 :',
+    },
+    { type: 'formula', expression: 'Volume sec = Volume humide × 1,54' },
+    { type: 'formula', expression: 'Ingrédient = Volume sec × (Parts de l’ingrédient ÷ Total des parts)' },
+    {
+      type: 'paragraph',
+      text: 'Pour 1 verge cube (27 pi³) en 1-2-3 (6 parts) : Volume sec = 27 × 1,54 = 41,6 pi³ → environ 7 sacs de ciment (94 lb), 13,9 pi³ de sable et 20,8 pi³ de gravier.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Estimez d’abord le volume de votre dalle en 3D',
+      body: 'Obtenez le volume exact avec perte avant de doser ciment, sable et gravier.',
+    },
+    { type: 'heading', level: 2, id: 'water-cement-ratio', text: 'Quelle quantité d’eau ajouter ?' },
+    {
+      type: 'paragraph',
+      text: 'Visez un rapport eau/ciment de 0,45 à 0,55 en masse (environ 19 à 23 litres par sac de 94 lb), en tenant compte de l’humidité du sable. Trop d’eau fragilise le béton et favorise le faïençage.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Foire aux questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Quel dosage choisir pour une dalle de jardin ?',
+          answer: 'Le dosage 1-2-3 offre un excellent compromis pour les dalles de terrasse, allées et petits socles autour de 3000–3500 PSI.',
+        },
+        {
+          question: 'Pourquoi multiplier le volume humide par 1,54 ?',
+          answer: 'Parce que les grains fins et la pâte de ciment remplissent les vides entre les graviers une fois mouillés.',
+        },
+      ],
+    },
+  ],
+};
+
+const mixRatioDe: ArticleTranslation = {
+  imageAlt: 'Isometrische Infografik zum 1-2-3 Betonmischungsverhältnis mit Zement, Sand und Kies',
+  ogImageAlt: 'Isometrische Infografik zum 1-2-3 Betonmischungsverhältnis mit Zement, Sand und Kies',
+  title: 'Betonmischungsverhältnis: 1-2-3, 1-2-4 & Druckfestigkeit (PSI)',
+  description:
+    'Erklärung der Betonmischungsverhältnisse 1-2-3 und 1-2-4 nach Volumen, richtige Wassermenge sowie Berechnung von Zement, Sand und Kies.',
+  excerpt:
+    'Übersichtstabelle für 1-2-3-, 1-2-4- und 1-1,5-3-Mischungen, Umrechnungsfaktor 1,54 für Trockenvolumen und Wasser-Zement-Wert.',
+  readingTimeMinutes: 7,
+  blocks: [
+    { type: 'heading', level: 2, id: 'mix-ratios-explained', text: 'Was bedeuten die Verhältnisse 1-2-3 und 1-2-4?' },
+    {
+      type: 'paragraph',
+      text: 'Klassische Betonrezepte werden als Raumteile in der Reihenfolge Zement : Sand : Kies angegeben. Eine 1-2-3-Mischung enthält 1 Teil Portlandzement, 2 Teile scharfen Sand und 3 Teile Kies und erreicht etwa 3000–3500 PSI.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'Die vielseitige 1-2-3-Standardmischung',
+      body: 'Das Verhältnis 1-2-3 (insgesamt 6 Teile) ist der bewährte Allrounder für Terrassenplatten, Gehwege, Gartenfundamente und leichte Einfahrten.',
+    },
+    { type: 'heading', level: 2, id: 'ratio-and-psi-table', text: 'Mischungstabelle und ungefähre Festigkeit (PSI)' },
+    {
+      type: 'table',
+      headers: ['Verhältnis (Z:S:K)', 'Festigkeit ca.', 'Typische Anwendung', 'Zement / yd³ (94 lb)', 'Sand / yd³', 'Kies / yd³'],
+      rows: [
+        ['1 : 2 : 4', '~2500 PSI', 'Gehwege und leichte Böden', '6 Säcke', '12 ft³', '24 ft³'],
+        ['1 : 2 : 3', '~3000–3500 PSI', 'Platten, Terrassen, Fundamente', '7 Säcke', '14 ft³', '21 ft³'],
+        ['1 : 1,5 : 3', '~4000 PSI', 'Garagen und hohe Lasten', '7,5 Säcke', '11,5 ft³', '22,5 ft³'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'how-to-calculate-ingredients', text: 'Einzelmengen mit Faktor 1,54 berechnen' },
+    {
+      type: 'paragraph',
+      text: 'Trockene Zuschläge enthalten Hohlräume, die beim Anmischen verdichtet werden. Rechnen Sie deshalb mit rund dem 1,54-fachen Nassvolumen:',
+    },
+    { type: 'formula', expression: 'Trockenvolumen = Nassvolumen × 1,54' },
+    { type: 'formula', expression: 'Zutat = Trockenvolumen × (Anteile der Zutat ÷ Summe aller Anteile)' },
+    {
+      type: 'paragraph',
+      text: 'Für 1 Kubikyard (27 ft³) im Verhältnis 1-2-3 (6 Teile): Trockenvolumen = 27 × 1,54 = 41,6 ft³ → ca. 7 Säcke Zement (94 lb), 13,9 ft³ Sand und 20,8 ft³ Kies.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Plattenvolumen vorab im 3D-Betonrechner bestimmen',
+      body: 'Ermitteln Sie Ihr genaues Nassvolumen inklusive Reserve, bevor Sie Zement und Zuschläge dosieren.',
+    },
+    { type: 'heading', level: 2, id: 'water-cement-ratio', text: 'Wie viel Wasser zugeben (W/Z-Wert)?' },
+    {
+      type: 'paragraph',
+      text: 'Halten Sie den Wasser-Zement-Wert zwischen 0,45 und 0,55 nach Gewicht (etwa 19 bis 23 Liter pro 94-lb-Zementsack, abzüglich Eigenfeuchte des Sands). Zu viel Wasser senkt die Endfestigkeit erheblich.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Häufig gestellte Fragen' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'Welches Mischungsverhältnis eignet sich für eine Betonplatte?',
+          answer: 'Für die meisten Terrassen-, Schuppen- und Gehwegplatten ist 1-2-3 mit rund 3000–3500 PSI optimal.',
+        },
+        {
+          question: 'Warum multipliziert man das Nassvolumen mit 1,54?',
+          answer: 'Weil Zementleim und Sand beim Verdichten die Lücken zwischen dem groben Kies ausfüllen.',
+        },
+      ],
+    },
+  ],
+};
+
+const concreteMixRatioArticle: ArticleDefinition = {
+  lang: 'en',
+  translationGroup: 'concrete-mix-ratios',
+  slug: 'concrete-mix-ratio-calculator-guide',
+  category: 'concrete',
+  title: 'Concrete Mix Ratio Guide: 1-2-3, 1-2-4 & PSI Strength',
+  description:
+    'Learn 1-2-3 and 1-2-4 concrete mix ratios by volume, water-to-cement ratio, and how to calculate Portland cement bags, sand, and gravel for any project.',
+  excerpt:
+    'Complete reference for 1-2-3, 1-2-4, and 1-1.5-3 concrete mix ratios, target PSI strength, the 1.54 dry-volume factor, and water-cement guidelines.',
+  publishedAt: '2026-12-16',
+  readingTimeMinutes: 7,
+  image: MIX_RATIO_HERO_IMAGE,
+  ogImage: MIX_RATIO_HERO_IMAGE,
+  featured: false,
+  includeFaqSchema: true,
+  relatedCalculatorViews: ['concrete-slab-calculator'],
+  relatedArticleSlugs: ['how-to-calculate-yards-of-concrete', 'how-many-bags-of-concrete-for-a-fence-post'],
+  localized: { es: mixRatioEs, pt: mixRatioPt, fr: mixRatioFr, de: mixRatioDe },
+  blocks: [
+    { type: 'heading', level: 2, id: 'mix-ratios-explained', text: 'What 1-2-3 and 1-2-4 concrete mix ratios mean' },
+    {
+      type: 'paragraph',
+      text: 'Traditional site-mixed concrete ratios are written by volume in the order Cement : Sand : Gravel. A classic 1-2-3 concrete mix uses 1 part Portland cement, 2 parts clean sharp sand, and 3 parts crushed stone or gravel, typically yielding 3,000 to 3,500 PSI once properly cured.',
+    },
+    {
+      type: 'callout',
+      tone: 'note',
+      title: 'The versatile 1-2-3 rule for DIY & residential slabs',
+      body: 'A 1-2-3 ratio (6 total parts) is the go-to general-purpose mix for patio slabs, walkways, shed pads, and residential footings.',
+    },
+    { type: 'heading', level: 2, id: 'ratio-and-psi-table', text: 'Concrete mix ratio & PSI strength chart' },
+    {
+      type: 'table',
+      headers: ['Mix ratio (C:S:G)', 'Approx. strength', 'Best uses', 'Cement / yd³ (94 lb)', 'Sand / yd³', 'Gravel / yd³'],
+      rows: [
+        ['1 : 2 : 4', '~2,500 PSI', 'Walkways & light sub-slabs', '6 bags', '12 ft³', '24 ft³'],
+        ['1 : 2 : 3', '~3,000–3,500 PSI', 'Patios, slabs & footings', '7 bags', '14 ft³', '21 ft³'],
+        ['1 : 1.5 : 3', '~4,000 PSI', 'Driveways & garage slabs', '7.5 bags', '11.5 ft³', '22.5 ft³'],
+      ],
+    },
+    { type: 'heading', level: 2, id: 'how-to-calculate-ingredients', text: 'How to calculate cement, sand & gravel (the 1.54 factor)' },
+    {
+      type: 'paragraph',
+      text: 'Loose dry sand and gravel contain air voids that disappear once water and cement paste fill the gaps. To get 1 cubic yard of finished wet concrete, you must measure roughly 1.54 times that volume in loose dry ingredients:',
+    },
+    { type: 'formula', expression: 'Dry Volume = Wet Concrete Volume × 1.54' },
+    { type: 'formula', expression: 'Ingredient Volume = Dry Volume × (Ingredient Parts ÷ Sum of Parts)' },
+    {
+      type: 'paragraph',
+      text: 'For 1 cubic yard (27 ft³) of 1-2-3 concrete (6 parts total): Dry Volume = 27 × 1.54 = 41.58 ft³. Cement (1/6) = 6.93 ft³ (about 7 bags of 94 lb Portland cement at 1 ft³ per bag); Sand (2/6) = 13.9 ft³; Gravel (3/6) = 20.8 ft³.',
+    },
+    {
+      type: 'calculator-cta',
+      view: 'concrete-slab-calculator',
+      title: 'Calculate your exact slab volume in 3D first',
+      body: 'Get total cubic yards, cubic feet, and waste allowance before batching Portland cement, sand, and gravel.',
+    },
+    { type: 'heading', level: 2, id: 'water-cement-ratio', text: 'How much water to add (water-to-cement ratio)' },
+    {
+      type: 'paragraph',
+      text: 'Target a water-to-cement ratio of 0.45 to 0.55 by weight—roughly 5 to 6 gallons of clean water per 94 lb bag of Portland cement, reducing slightly if your sand is damp. Adding extra water to make concrete easier to pour drastically reduces cured PSI strength and increases surface shrinkage cracking.',
+    },
+    { type: 'heading', level: 2, id: 'faq', text: 'Frequently asked questions' },
+    {
+      type: 'faq',
+      items: [
+        {
+          question: 'What is the best concrete mix ratio for a slab or patio?',
+          answer: 'A 1-2-3 mix ratio (1 part cement, 2 parts sand, 3 parts gravel) delivers roughly 3,000–3,500 PSI and is ideal for patios, walkways, and shed pads. For driveways, step up to 1-1.5-3 (~4,000 PSI).',
+        },
+        {
+          question: 'Why do you multiply wet concrete volume by 1.54?',
+          answer: 'Dry aggregate has air gaps between stones; when mixed with water and cement paste, the fines fill those voids, shrinking the total bulk volume by about 35%.',
+        },
+      ],
+    },
+  ],
+};
+
 export const ARTICLE_REGISTRY: readonly ArticleDefinition[] = Object.freeze([
   concreteVolumeArticle,
   tenByTenSlabArticle,
   paintRoomArticle,
   losa3x3Article,
   firePitBricksArticle,
+  yardsConcreteArticle,
+  fencePostConcreteArticle,
+  concreteMixRatioArticle,
 ]);
 
 /** Base paths of every article, e.g. `/blog/how-to-calculate-...`. */

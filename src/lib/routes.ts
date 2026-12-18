@@ -14,6 +14,11 @@ export const PAGE_ROUTE_PATHS = [
   '/calculators/concrete-slab-calculator',
   '/calculators/brick-mortar-calculator',
   '/calculators/paint-calculator',
+  '/calculators/concrete-bag-calculator',
+  '/calculators/concrete-cost-calculator',
+  '/calculators/concrete-footing-calculator',
+  '/calculators/concrete-weight-calculator',
+  '/calculators/concrete',
   '/calculators',
   '/guides',
   '/blog',
@@ -63,6 +68,7 @@ export function localizedRoutePaths(): RouteRegistration[] {
 export function viewToPath(view: string, locale: LocaleCode = DEFAULT_LOCALE): string {
   if (view === 'overview' || view === 'home') return localizePath(locale, '/');
   if (view === 'calculators') return localizePath(locale, '/calculators');
+  if (view === 'concrete-hub') return localizePath(locale, '/calculators/concrete');
   if (view === 'concrete' || view === 'concrete-slab-calculator') {
     return localizePath(locale, '/calculators/concrete-slab-calculator');
   }
@@ -71,6 +77,14 @@ export function viewToPath(view: string, locale: LocaleCode = DEFAULT_LOCALE): s
   }
   if (view === 'paint' || view === 'paint-calculator') {
     return localizePath(locale, '/calculators/paint-calculator');
+  }
+  if (
+    view === 'concrete-bag-calculator' ||
+    view === 'concrete-cost-calculator' ||
+    view === 'concrete-footing-calculator' ||
+    view === 'concrete-weight-calculator'
+  ) {
+    return localizePath(locale, `/calculators/${view}`);
   }
   return localizePath(locale, `/${view}`);
 }

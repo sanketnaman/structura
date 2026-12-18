@@ -92,6 +92,34 @@ export const seoRegistry: Record<string, RouteSEOEntry> = {
       },
     },
   },
+  '/calculators/concrete': {
+    title: `Concrete Calculators Hub — Slab, Bags, Footing, Weight & Cost | ${siteConfig.name}`,
+    description:
+      'All five MixTally concrete calculators in one hub: slab volume in cubic yards, bag counts, Sonotube footings, concrete weight and project cost.',
+    canonicalPath: '/calculators/concrete',
+    localized: {
+      es: {
+        title: `Calculadoras de concreto: losa, sacos y costo | ${siteConfig.name}`,
+        description:
+          'Centro con las cinco calculadoras de concreto de MixTally: losa en m³, sacos necesarios, zapatas y sonotubos, peso y presupuesto de obra.',
+      },
+      pt: {
+        title: `Calculadoras de concreto: laje, sacos e custo | ${siteConfig.name}`,
+        description:
+          'Central com as cinco calculadoras de concreto da MixTally: volume de laje em m³, sacos prontos, sapatas e tubos, peso e custo da concretagem.',
+      },
+      fr: {
+        title: `Pôle calculateurs béton : dalle, sacs et coût | ${siteConfig.name}`,
+        description:
+          'Les cinq calculateurs béton MixTally réunis : volume de dalle en m³, sacs de béton, semelles et tubes, poids au m³ et estimation du coût.',
+      },
+      de: {
+        title: `Beton-Rechner Hub: Platte, Säcke & Kosten | ${siteConfig.name}`,
+        description:
+          'Alle fünf Betonrechner von MixTally an einem Ort: Plattenvolumen in m³, Betonsäcke, Fundamente, Betongewicht und Kostenabschätzung.',
+      },
+    },
+  },
   '/calculators': {
     title: `Construction Calculators — ${siteConfig.name}`,
     description:
@@ -204,6 +232,118 @@ export const seoRegistry: Record<string, RouteSEOEntry> = {
         title: `Farbbedarf berechnen: Farbrechner pro m² | ${siteConfig.name}`,
         description:
           'Berechnen Sie die Wandfläche in m², die Farbmenge in Litern oder Gallonen und die Schichten – mit Abzügen für Türen und Fenster und 3D-Ansicht.',
+      },
+    },
+  },
+  '/calculators/concrete-bag-calculator': {
+    title: `Concrete Bag Calculator — Bags Needed & Yield | ${siteConfig.name}`,
+    description:
+      'Find how many 40, 60 or 80 lb pre-mix concrete bags you need for a slab, pad or footing. Get bag counts, volume and waste allowance.',
+    canonicalPath: '/calculators/concrete-bag-calculator',
+    localized: {
+      es: {
+        title: `Calculadora de sacos de concreto: cuántos sacos | ${siteConfig.name}`,
+        description:
+          'Calcula cuántos sacos de concreto de 20, 25 o 30 kg necesitas para una losa, patio o zapata, con volumen, merma y equivalencias.',
+      },
+      pt: {
+        title: `Calculadora de sacos de concreto: quantos sacos | ${siteConfig.name}`,
+        description:
+          'Calcule quantos sacos de concreto de 20, 25 ou 30 kg você precisa para uma laje, pátio ou sapata, com volume, perda e equivalências.',
+      },
+      fr: {
+        title: `Calculateur de sacs de béton : nombre de sacs | ${siteConfig.name}`,
+        description:
+          'Calculez le nombre de sacs de béton de 20, 25 ou 30 kg pour une dalle, une terrasse ou une semelle, avec volume, marge et équivalences.',
+      },
+      de: {
+        title: `Betonsack-Rechner: Säcke & Ergiebigkeit | ${siteConfig.name}`,
+        description:
+          'Berechnen Sie, wie viele Betonsäcke mit 20, 25 oder 30 kg Sie für Platte, Hof oder Fundament brauchen – mit Volumen, Reserve und Vergleich.',
+      },
+    },
+  },
+  '/calculators/concrete-cost-calculator': {
+    title: `Concrete Cost Calculator — Cost to Pour Concrete | ${siteConfig.name}`,
+    description:
+      'Estimate concrete cost from slab dimensions, ready-mix or bag prices, waste allowance and finishing labor per square foot or square meter.',
+    canonicalPath: '/calculators/concrete-cost-calculator',
+    localized: {
+      es: {
+        title: `Calculadora de costo de concreto: precio por m³ | ${siteConfig.name}`,
+        description:
+          'Estima el costo del concreto según las medidas de la losa, el precio por m³ o saco, la merma y la mano de obra por metro cuadrado.',
+      },
+      pt: {
+        title: `Calculadora de custo do concreto: preço por m³ | ${siteConfig.name}`,
+        description:
+          'Estime o custo do concreto pelas medidas da laje, preço por m³ ou saco, perda e mão de obra por metro quadrado, com material e total.',
+      },
+      fr: {
+        title: `Calculateur de coût du béton : prix au m³ | ${siteConfig.name}`,
+        description:
+          'Estimez le coût du béton selon les dimensions de la dalle, le prix au m³ ou au sac, la marge et la main-d’œuvre par mètre carré.',
+      },
+      de: {
+        title: `Betonkosten-Rechner: Preis pro m³ | ${siteConfig.name}`,
+        description:
+          'Schätzen Sie die Betonkosten aus Plattenmaßen, Preis pro m³ oder Sack, Reserve und Lohnkosten pro Quadratmeter – mit Material und Summe.',
+      },
+    },
+  },
+  '/calculators/concrete-footing-calculator': {
+    title: `Concrete Footing Calculator — Sonotube & Trench | ${siteConfig.name}`,
+    description:
+      'Calculate concrete volume and bag counts for round Sonotube piers and rectangular trench footings, with waste allowance and a step-by-step breakdown.',
+    canonicalPath: '/calculators/concrete-footing-calculator',
+    localized: {
+      es: {
+        title: `Calculadora de zapatas y sonotubos: concreto | ${siteConfig.name}`,
+        description:
+          'Calcula el volumen y los sacos de concreto para zapatas corridas y pilares con sonotubo, con merma, cantidad de unidades y desglose paso a paso.',
+      },
+      pt: {
+        title: `Calculadora de sapatas e tubos: concreto | ${siteConfig.name}`,
+        description:
+          'Calcule o volume e os sacos de concreto para sapatas corridas e pilares com tubo, com perda, quantidade de unidades e detalhamento passo a passo.',
+      },
+      fr: {
+        title: `Calculateur de semelles et tubes : béton | ${siteConfig.name}`,
+        description:
+          'Calculez le volume et les sacs de béton pour semelles filantes et poteaux ronds en tube, avec marge, nombre d’unités et détail étape par étape.',
+      },
+      de: {
+        title: `Fundament- & Sonotub-Rechner: Beton | ${siteConfig.name}`,
+        description:
+          'Berechnen Sie Volumen und Säcke für Streifenfundamente und Sonotube-Pfosten – mit Reserve, Anzahl der Fundamente und Schritt-für-Schritt-Übersicht.',
+      },
+    },
+  },
+  '/calculators/concrete-weight-calculator': {
+    title: `Concrete Weight Calculator — Per Yard & Per m³ | ${siteConfig.name}`,
+    description:
+      'Calculate how much concrete weighs from slab dimensions in pounds, kilograms, short tons or tonnes. Compare normal, reinforced and lightweight mixes.',
+    canonicalPath: '/calculators/concrete-weight-calculator',
+    localized: {
+      es: {
+        title: `Calculadora de peso del concreto: kg y toneladas | ${siteConfig.name}`,
+        description:
+          'Calcula cuánto pesa el concreto según las medidas de la losa, en kilos, toneladas y libras. Compara concreto normal, reforzado y ligero.',
+      },
+      pt: {
+        title: `Calculadora de peso do concreto: kg e toneladas | ${siteConfig.name}`,
+        description:
+          'Calcule quanto pesa o concreto pelas medidas da laje, em quilos, toneladas e libras. Compare concreto normal, reforçado e leve.',
+      },
+      fr: {
+        title: `Calculateur de poids du béton : kg et tonnes | ${siteConfig.name}`,
+        description:
+          'Calculez le poids du béton selon les dimensions de la dalle, en kilos, tonnes et livres. Comparez béton normal, armé et léger.',
+      },
+      de: {
+        title: `Beton-Gewichtsrechner: kg und Tonnen | ${siteConfig.name}`,
+        description:
+          'Berechnen Sie das Gewicht von Beton aus Plattenmaßen in Kilogramm, Tonnen und Pfund. Vergleichen Sie Normal-, Stahl- und Leichtbeton.',
       },
     },
   },

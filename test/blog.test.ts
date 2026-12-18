@@ -149,9 +149,15 @@ describe('Blog article registry integrity', () => {
   it('points only at implemented calculators and resolvable related articles', () => {
     expect(article.relatedCalculatorViews).toContain('concrete-slab-calculator');
     for (const view of article.relatedCalculatorViews) {
-      expect(['concrete-slab-calculator', 'brick-mortar-calculator', 'paint-calculator']).toContain(
-        view,
-      );
+      expect([
+        'concrete-slab-calculator',
+        'brick-mortar-calculator',
+        'paint-calculator',
+        'concrete-bag-calculator',
+        'concrete-cost-calculator',
+        'concrete-footing-calculator',
+        'concrete-weight-calculator',
+      ]).toContain(view);
     }
     for (const related of getRelatedArticles(article)) {
       expect(related.slug).not.toBe(article.slug);

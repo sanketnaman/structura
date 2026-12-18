@@ -53,14 +53,14 @@ describe('Locale parsing from a pathname', () => {
 describe('Localized route generation', () => {
   const routes = localizedRoutePaths();
 
-  it('registers the 14 English routes exactly once, unprefixed', () => {
+  it('registers the 19 English routes exactly once, unprefixed', () => {
     const englishPaths = routes.filter((route) => route.locale === 'en').map((route) => route.path);
     expect(englishPaths).toEqual([...PAGE_ROUTE_PATHS]);
     expect(englishPaths.some((path) => path.startsWith('/en'))).toBe(false);
   });
 
   it('adds one prefixed variant per localized locale for every English route', () => {
-    expect(PAGE_ROUTE_PATHS).toHaveLength(14);
+    expect(PAGE_ROUTE_PATHS).toHaveLength(19);
     expect(routes).toHaveLength(PAGE_ROUTE_PATHS.length * LOCALES.length);
 
     for (const locale of LOCALIZED_PREFIX_CODES) {
@@ -160,9 +160,14 @@ describe('Localized internal link mapping (viewToPath)', () => {
     expect(viewToPath('overview')).toBe('/');
     expect(viewToPath('home')).toBe('/');
     expect(viewToPath('calculators')).toBe('/calculators');
+    expect(viewToPath('concrete-hub')).toBe('/calculators/concrete');
     expect(viewToPath('concrete-slab-calculator')).toBe('/calculators/concrete-slab-calculator');
     expect(viewToPath('brick-mortar-calculator')).toBe('/calculators/brick-mortar-calculator');
     expect(viewToPath('paint-calculator')).toBe('/calculators/paint-calculator');
+    expect(viewToPath('concrete-bag-calculator')).toBe('/calculators/concrete-bag-calculator');
+    expect(viewToPath('concrete-cost-calculator')).toBe('/calculators/concrete-cost-calculator');
+    expect(viewToPath('concrete-footing-calculator')).toBe('/calculators/concrete-footing-calculator');
+    expect(viewToPath('concrete-weight-calculator')).toBe('/calculators/concrete-weight-calculator');
     expect(viewToPath('privacy')).toBe('/privacy');
     expect(viewToPath('terms')).toBe('/terms');
     expect(viewToPath('unmapped-view')).toBe('/unmapped-view');

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Check, ChevronDown, Globe } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { useLocale } from '../../lib/i18n/context';
 import type { LocaleCode } from '../../lib/i18n/config';
 import { localizeHref, parseLocalePath } from '../../lib/i18n/routing';
@@ -25,9 +25,76 @@ interface LanguageSelectorProps {
 }
 
 /**
+ * Minimal vector flag badge so every locale displays a crisp flag icon across
+ * Windows, macOS, Linux, and mobile browsers without OS emoji font gaps.
+ */
+const LocaleFlag: React.FC<{ code: LocaleCode; className?: string }> = ({
+  code,
+  className = 'w-5 h-3.5',
+}) => {
+  const shared = `${className} rounded-[2px] shrink-0 ring-1 ring-black/10 dark:ring-white/15`;
+
+  if (code === 'en') {
+    return (
+      <svg viewBox="0 0 24 16" className={shared} aria-hidden="true" data-flag="en">
+        <rect width="24" height="16" fill="#FFFFFF" />
+        <rect y="0" width="24" height="2.3" fill="#B91C1C" />
+        <rect y="4.6" width="24" height="2.3" fill="#B91C1C" />
+        <rect y="9.2" width="24" height="2.3" fill="#B91C1C" />
+        <rect y="13.7" width="24" height="2.3" fill="#B91C1C" />
+        <rect width="10.5" height="9.2" fill="#1E3A8A" />
+        <circle cx="3" cy="2.5" r="0.7" fill="#FFFFFF" />
+        <circle cx="5.5" cy="2.5" r="0.7" fill="#FFFFFF" />
+        <circle cx="8" cy="2.5" r="0.7" fill="#FFFFFF" />
+        <circle cx="4.2" cy="4.6" r="0.7" fill="#FFFFFF" />
+        <circle cx="6.8" cy="4.6" r="0.7" fill="#FFFFFF" />
+        <circle cx="3" cy="6.7" r="0.7" fill="#FFFFFF" />
+        <circle cx="5.5" cy="6.7" r="0.7" fill="#FFFFFF" />
+        <circle cx="8" cy="6.7" r="0.7" fill="#FFFFFF" />
+      </svg>
+    );
+  }
+  if (code === 'es') {
+    return (
+      <svg viewBox="0 0 24 16" className={shared} aria-hidden="true" data-flag="es">
+        <rect width="24" height="16" fill="#C60B1E" />
+        <rect y="4" width="24" height="8" fill="#FFC400" />
+        <rect x="6" y="6.2" width="2.4" height="3.6" rx="0.8" fill="#B45309" />
+      </svg>
+    );
+  }
+  if (code === 'pt') {
+    return (
+      <svg viewBox="0 0 24 16" className={shared} aria-hidden="true" data-flag="pt">
+        <rect width="24" height="16" fill="#009C3B" />
+        <polygon points="12,2 21,8 12,14 3,8" fill="#FFDF00" />
+        <circle cx="12" cy="8" r="3.2" fill="#002776" />
+        <path d="M9.1 7.6 Q12 6.8 14.9 8.2" stroke="#FFFFFF" strokeWidth="0.7" fill="none" />
+      </svg>
+    );
+  }
+  if (code === 'fr') {
+    return (
+      <svg viewBox="0 0 24 16" className={shared} aria-hidden="true" data-flag="fr">
+        <rect x="0" width="8" height="16" fill="#002395" />
+        <rect x="8" width="8" height="16" fill="#FFFFFF" />
+        <rect x="16" width="8" height="16" fill="#ED2939" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 16" className={shared} aria-hidden="true" data-flag="de">
+      <rect y="0" width="24" height="5.35" fill="#111827" />
+      <rect y="5.33" width="24" height="5.35" fill="#DD0000" />
+      <rect y="10.66" width="24" height="5.34" fill="#FFCE00" />
+    </svg>
+  );
+};
+
+/**
  * Language menu matching the existing controls (rounded-tech borders,
- * paper/charcoal surfaces, micro typography). Names are shown in their
- * native form — no emoji flags, so rendering stays consistent everywhere.
+ * paper/charcoal surfaces, micro typography) with crisp vector flag icons
+ * beside every language.
  */
 export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   variant = 'compact',
@@ -131,7 +198,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         aria-controls={open ? menuId : undefined}
         className={triggerClassName}
       >
-        <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <LocaleFlag code={locale} className="w-4 h-3" />
         {variant === 'block' ? (
           <>
             <span className="flex-1 text-left">{t('common.language')}</span>
@@ -176,6 +243,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                         : 'text-slate-700 dark:text-slate-300 hover:bg-paper-100 dark:hover:bg-charcoal-800'
                     }`}
                   >
+                    <LocaleFlag code={item.code} />
                     <span className="flex-1 text-left">{item.nativeName}</span>
                     <span className="text-micro font-mono opacity-60">{item.shortCode}</span>
                     {isActive ? (

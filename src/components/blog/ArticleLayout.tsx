@@ -6,6 +6,7 @@ import { useViewToPath } from '../../lib/routes';
 import type { TranslationKey } from '../../lib/i18n/dictionaries';
 import { getLocaleDefinition } from '../../lib/i18n/config';
 import { getRelatedArticles } from '../../lib/blog/registry';
+import { getConcreteToolCopy, isConcreteToolSlug } from '../../lib/tools/concreteTools';
 import type { ArticleDefinition, ArticleHeadingBlock } from '../../lib/blog/types';
 import { ArticleProse } from './ArticleProse';
 import { ArticleCard, formatArticleDate } from './ArticleCard';
@@ -173,7 +174,9 @@ export const ArticleLayout: React.FC<ArticleLayoutProps> = ({ article }) => {
                     to={viewToPath(view)}
                     className="inline-flex items-center gap-1.5 rounded-tech border border-paper-300 dark:border-charcoal-750 bg-white dark:bg-charcoal-850 px-4 py-2 text-caption font-medium text-slate-700 dark:text-slate-300 hover:border-accent hover:text-accent transition-colors"
                   >
-                    {t(VIEW_LABEL_KEYS[view] ?? 'nav.calculators')}
+                    {isConcreteToolSlug(view)
+                      ? getConcreteToolCopy(view, locale).name
+                      : t(VIEW_LABEL_KEYS[view] ?? 'nav.calculators')}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 ))}

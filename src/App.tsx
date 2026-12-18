@@ -6,6 +6,8 @@ import { HomePage } from './components/home/HomePage';
 import { ConcreteCalculatorWorkspace } from './components/calculators/concrete/ConcreteCalculatorWorkspace';
 import { BrickCalculatorWorkspace } from './components/calculators/brick/BrickCalculatorWorkspace';
 import { PaintCalculatorWorkspace } from './components/calculators/paint/PaintCalculatorWorkspace';
+import { ConcreteToolWorkspace } from './components/calculators/concrete/ConcreteToolWorkspace';
+import { ConcreteHubPage } from './components/calculators/concrete/ConcreteHubPage';
 import { CalculatorsDirectoryPage } from './components/calculators/CalculatorsDirectoryPage';
 import { GuidesPage } from './components/guides/GuidesPage';
 import { BlogListingPage } from './components/blog/BlogListingPage';
@@ -68,6 +70,10 @@ function AppContent() {
         else if (tool === 'concrete' || tool === 'concrete-slab-calculator') targetPath = '/calculators/concrete-slab-calculator';
         else if (tool === 'brick' || tool === 'brick-mortar-calculator') targetPath = '/calculators/brick-mortar-calculator';
         else if (tool === 'paint' || tool === 'paint-calculator') targetPath = '/calculators/paint-calculator';
+        else if (tool === 'concrete-bag-calculator') targetPath = '/calculators/concrete-bag-calculator';
+        else if (tool === 'concrete-cost-calculator') targetPath = '/calculators/concrete-cost-calculator';
+        else if (tool === 'concrete-footing-calculator') targetPath = '/calculators/concrete-footing-calculator';
+        else if (tool === 'concrete-weight-calculator') targetPath = '/calculators/concrete-weight-calculator';
         else if (['guides', 'blog', 'about', 'contact', 'privacy', 'terms', 'disclaimer', 'cookie-policy', 'advertising'].includes(tool)) {
           targetPath = `/${tool}`;
         }
@@ -81,9 +87,14 @@ function AppContent() {
   const getActiveViewFromPath = (path: string) => {
     if (path === '/' || path === '') return 'overview';
     if (path === '/calculators') return 'calculators';
+    if (path === '/calculators/concrete') return 'concrete-hub';
     if (path === '/calculators/concrete-slab-calculator') return 'concrete-slab-calculator';
     if (path === '/calculators/brick-mortar-calculator') return 'brick-mortar-calculator';
     if (path === '/calculators/paint-calculator') return 'paint-calculator';
+    if (path === '/calculators/concrete-bag-calculator') return 'concrete-bag-calculator';
+    if (path === '/calculators/concrete-cost-calculator') return 'concrete-cost-calculator';
+    if (path === '/calculators/concrete-footing-calculator') return 'concrete-footing-calculator';
+    if (path === '/calculators/concrete-weight-calculator') return 'concrete-weight-calculator';
     if (path === '/guides') return 'guides';
     if (path === '/blog') return 'blog';
     if (path.startsWith('/blog/')) return 'blog-article';
@@ -136,7 +147,36 @@ function AppContent() {
         onUnitSystemChange={handleUnitSystemChange}
       />
     ),
+    '/calculators/concrete-bag-calculator': (
+      <ConcreteToolWorkspace
+        slug="concrete-bag-calculator"
+        unitSystem={unitSystem}
+        onUnitSystemChange={handleUnitSystemChange}
+      />
+    ),
+    '/calculators/concrete-cost-calculator': (
+      <ConcreteToolWorkspace
+        slug="concrete-cost-calculator"
+        unitSystem={unitSystem}
+        onUnitSystemChange={handleUnitSystemChange}
+      />
+    ),
+    '/calculators/concrete-footing-calculator': (
+      <ConcreteToolWorkspace
+        slug="concrete-footing-calculator"
+        unitSystem={unitSystem}
+        onUnitSystemChange={handleUnitSystemChange}
+      />
+    ),
+    '/calculators/concrete-weight-calculator': (
+      <ConcreteToolWorkspace
+        slug="concrete-weight-calculator"
+        unitSystem={unitSystem}
+        onUnitSystemChange={handleUnitSystemChange}
+      />
+    ),
     '/calculators': <CalculatorsDirectoryPage />,
+    '/calculators/concrete': <ConcreteHubPage />,
     '/guides': <GuidesPage />,
     '/blog': <BlogListingPage />,
     '/about': <AboutPage />,

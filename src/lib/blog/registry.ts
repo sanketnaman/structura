@@ -1,5 +1,9 @@
 import { DEFAULT_LOCALE, LOCALIZED_PREFIX_CODES, type LocaleCode } from '../i18n/config';
 import { localizePath } from '../i18n/routing';
+import { concreteBagArticle } from './concreteBagArticle';
+import { concreteCostArticle } from './concreteCostArticle';
+import { concreteFootingArticle } from './concreteFootingArticle';
+import { concreteWeightArticle } from './concreteWeightArticle';
 import {
   ARTICLE_CATEGORIES,
   ARTICLE_LOCALES,
@@ -32,6 +36,10 @@ export const VALID_CALCULATOR_VIEWS = [
   'concrete-slab-calculator',
   'brick-mortar-calculator',
   'paint-calculator',
+  'concrete-bag-calculator',
+  'concrete-cost-calculator',
+  'concrete-footing-calculator',
+  'concrete-weight-calculator',
 ] as const;
 
 /**
@@ -12184,6 +12192,10 @@ export const ARTICLE_REGISTRY: readonly ArticleDefinition[] = Object.freeze([
   exteriorPaintArticle,
   roomPaintCostArticle,
   primerDoorPaintArticle,
+  concreteBagArticle,
+  concreteCostArticle,
+  concreteFootingArticle,
+  concreteWeightArticle,
 ]);
 
 /** Base paths of every article, e.g. `/blog/how-to-calculate-...`. */

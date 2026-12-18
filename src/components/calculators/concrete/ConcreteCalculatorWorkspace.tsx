@@ -17,6 +17,7 @@ import { localizePath } from '../../../lib/i18n/routing';
 import { AdSlot } from '../../common/AdSlot';
 import { TechnicalDiagram } from '../../common/TechnicalDiagram';
 import { useLocale } from '../../../lib/i18n/context';
+import { ConcreteSuiteBar } from './ConcreteSuiteBar';
 import {
   Box,
   Truck,
@@ -252,7 +253,7 @@ export const ConcreteCalculatorWorkspace: React.FC<ConcreteCalculatorWorkspacePr
       )}
 
       {/* Breadcrumb Navigation */}
-      <nav aria-label={t('common.breadcrumb')} className="flex items-center gap-2 text-micro font-mono text-slate-500">
+      <nav aria-label={t('common.breadcrumb')} className="flex items-center gap-2 text-micro font-mono text-slate-500 flex-wrap">
         <Link
           to={viewToPath('overview')}
           className="hover:text-accent flex items-center gap-1"
@@ -268,10 +269,28 @@ export const ConcreteCalculatorWorkspace: React.FC<ConcreteCalculatorWorkspacePr
           {t('common.calculators')}
         </Link>
         <span>/</span>
+        <Link
+          to={localizePath(locale, '/calculators/concrete')}
+          className="hover:text-accent"
+        >
+          {locale === 'es'
+            ? 'Concreto'
+            : locale === 'pt'
+              ? 'Concreto'
+              : locale === 'fr'
+                ? 'Béton'
+                : locale === 'de'
+                  ? 'Beton'
+                  : 'Concrete'}
+        </Link>
+        <span>/</span>
         <span className="text-slate-900 dark:text-white font-semibold" aria-current="page">
           {t('nav.concreteSlabCalculator')}
         </span>
       </nav>
+
+      {/* Concrete Suite Switcher */}
+      <ConcreteSuiteBar activeSlug="concrete-slab-calculator" />
 
       {/* 1. TITLE & WORKSPACE HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-paper-300 dark:border-charcoal-750 pb-4">

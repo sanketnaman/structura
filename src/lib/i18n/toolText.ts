@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { useLocale } from './context';
 import type { TranslationKey } from './dictionaries';
+import { getConcreteToolCopy, isConcreteToolSlug } from '../tools/concreteTools';
 
 /**
  * Dictionary keys exist for the fields of implemented tools (see
@@ -45,12 +46,16 @@ export function categoryKey(
  * exists, otherwise the English registry value passed as `fallback`.
  */
 export function useToolText(): (slug: string, field: ToolField, fallback: string) => string {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   return useCallback(
     (slug: string, field: ToolField, fallback: string) => {
+      if (isConcreteToolSlug(slug)) {
+        if (field === 'imageAlt') return fallback;
+        return getConcreteToolCopy(slug, locale)[field] ?? fallback;
+      }
       const key = toolKey(slug, field);
       return key ? t(key) : fallback;
     },
-    [t],
+    [t, locale],
   );
 }

@@ -306,8 +306,9 @@ describe('Menu design, semantics and responsive behavior are unchanged', () => {
     expect(items[0].className).toBe(`${ITEM_CLASS} ${INACTIVE_CLASS}`);
     expect(items[1].getAttribute('aria-checked')).toBe('true');
     expect(items[0].getAttribute('aria-checked')).toBe('false');
-    // One check icon (active) plus spacer spans for the rest.
-    expect(menu.querySelectorAll('svg')).toHaveLength(1);
+    // One check icon (active) plus five vector flag icons (one per locale).
+    expect(menu.querySelectorAll('svg')).toHaveLength(6);
+    expect(menu.querySelectorAll('svg[data-flag]')).toHaveLength(5);
     expect(menu.querySelectorAll('a[aria-checked="true"]')).toHaveLength(1);
   });
 

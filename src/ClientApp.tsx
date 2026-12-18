@@ -29,6 +29,16 @@ const PaintCalculatorWorkspace = lazy(() =>
     default: m.PaintCalculatorWorkspace,
   })),
 );
+const ConcreteToolWorkspace = lazy(() =>
+  import('./components/calculators/concrete/ConcreteToolWorkspace').then((m) => ({
+    default: m.ConcreteToolWorkspace,
+  })),
+);
+const ConcreteHubPage = lazy(() =>
+  import('./components/calculators/concrete/ConcreteHubPage').then((m) => ({
+    default: m.ConcreteHubPage,
+  })),
+);
 const CalculatorsDirectoryPage = lazy(() =>
   import('./components/calculators/CalculatorsDirectoryPage').then((m) => ({
     default: m.CalculatorsDirectoryPage,
@@ -103,6 +113,10 @@ function ClientAppContent() {
           targetPath = '/calculators/brick-mortar-calculator';
         else if (tool === 'paint' || tool === 'paint-calculator')
           targetPath = '/calculators/paint-calculator';
+        else if (tool === 'concrete-bag-calculator') targetPath = '/calculators/concrete-bag-calculator';
+        else if (tool === 'concrete-cost-calculator') targetPath = '/calculators/concrete-cost-calculator';
+        else if (tool === 'concrete-footing-calculator') targetPath = '/calculators/concrete-footing-calculator';
+        else if (tool === 'concrete-weight-calculator') targetPath = '/calculators/concrete-weight-calculator';
         else if (
           [
             'guides',
@@ -128,9 +142,14 @@ function ClientAppContent() {
   const getActiveViewFromPath = (path: string) => {
     if (path === '/' || path === '') return 'overview';
     if (path === '/calculators') return 'calculators';
+    if (path === '/calculators/concrete') return 'concrete-hub';
     if (path === '/calculators/concrete-slab-calculator') return 'concrete-slab-calculator';
     if (path === '/calculators/brick-mortar-calculator') return 'brick-mortar-calculator';
     if (path === '/calculators/paint-calculator') return 'paint-calculator';
+    if (path === '/calculators/concrete-bag-calculator') return 'concrete-bag-calculator';
+    if (path === '/calculators/concrete-cost-calculator') return 'concrete-cost-calculator';
+    if (path === '/calculators/concrete-footing-calculator') return 'concrete-footing-calculator';
+    if (path === '/calculators/concrete-weight-calculator') return 'concrete-weight-calculator';
     if (path === '/guides') return 'guides';
     if (path === '/blog') return 'blog';
     if (path.startsWith('/blog/')) return 'blog-article';
@@ -180,7 +199,36 @@ function ClientAppContent() {
         onUnitSystemChange={handleUnitSystemChange}
       />
     ),
+    '/calculators/concrete-bag-calculator': (
+      <ConcreteToolWorkspace
+        slug="concrete-bag-calculator"
+        unitSystem={unitSystem}
+        onUnitSystemChange={handleUnitSystemChange}
+      />
+    ),
+    '/calculators/concrete-cost-calculator': (
+      <ConcreteToolWorkspace
+        slug="concrete-cost-calculator"
+        unitSystem={unitSystem}
+        onUnitSystemChange={handleUnitSystemChange}
+      />
+    ),
+    '/calculators/concrete-footing-calculator': (
+      <ConcreteToolWorkspace
+        slug="concrete-footing-calculator"
+        unitSystem={unitSystem}
+        onUnitSystemChange={handleUnitSystemChange}
+      />
+    ),
+    '/calculators/concrete-weight-calculator': (
+      <ConcreteToolWorkspace
+        slug="concrete-weight-calculator"
+        unitSystem={unitSystem}
+        onUnitSystemChange={handleUnitSystemChange}
+      />
+    ),
     '/calculators': <CalculatorsDirectoryPage />,
+    '/calculators/concrete': <ConcreteHubPage />,
     '/guides': <GuidesPage />,
     '/blog': <BlogListingPage />,
     '/about': <AboutPage />,

@@ -10,6 +10,7 @@ import type { TranslationKey } from './i18n/dictionaries';
 import { absoluteSiteUrl, getRouteSEO } from './seo';
 import { buildArticleSchemas, buildBlogListingSchemas } from './blog/structuredData';
 import { isArticleBasePath } from './blog/registry';
+import { getConcreteToolCopy, isConcreteToolSlug, type ConcreteToolSlug } from './tools/concreteTools';
 
 /**
  * Pure builder for the dynamic JSON-LD schemas the runtime
@@ -89,6 +90,30 @@ export function buildStructuredDataSchemas(pathname: string): Record<string, unk
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: t('common.home'), item: siteUrl('/') },
         { '@type': 'ListItem', position: 2, name: t('common.calculators'), item: siteUrl('/calculators') },
+      ],
+    });
+  } else if (basePath === '/calculators/concrete') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t('common.home'), item: siteUrl('/') },
+        { '@type': 'ListItem', position: 2, name: t('common.calculators'), item: siteUrl('/calculators') },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name:
+            locale === 'es'
+              ? 'Centro de concreto'
+              : locale === 'pt'
+                ? 'Central de concreto'
+                : locale === 'fr'
+                  ? 'Pôle béton'
+                  : locale === 'de'
+                    ? 'Beton-Hub'
+                    : 'Concrete Hub',
+          item: siteUrl('/calculators/concrete'),
+        },
       ],
     });
   } else if (basePath === '/calculators/concrete-slab-calculator') {
@@ -192,6 +217,42 @@ export function buildStructuredDataSchemas(pathname: string): Record<string, unk
         { '@type': 'ListItem', position: 2, name: t('common.calculators'), item: siteUrl('/calculators') },
         { '@type': 'ListItem', position: 3, name: t('nav.paintCalculator'), item: siteUrl('/calculators/paint-calculator') },
       ],
+    });
+  } else if (
+    basePath.startsWith('/calculators/') &&
+    isConcreteToolSlug(basePath.slice('/calculators/'.length))
+  ) {
+    const slug = basePath.slice('/calculators/'.length) as ConcreteToolSlug;
+    const copy = getConcreteToolCopy(slug, locale);
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: copy.name,
+      url: siteUrl(basePath),
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Web',
+      description: routeDescription(basePath),
+    });
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t('common.home'), item: siteUrl('/') },
+        { '@type': 'ListItem', position: 2, name: t('common.calculators'), item: siteUrl('/calculators') },
+        { '@type': 'ListItem', position: 3, name: copy.name, item: siteUrl(basePath) },
+      ],
+    });
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: copy.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
     });
   }
 

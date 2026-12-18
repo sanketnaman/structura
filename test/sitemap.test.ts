@@ -83,8 +83,8 @@ describe('sitemap.xml structure', () => {
 });
 
 describe('sitemap URL set', () => {
-  it('contains exactly 86 URLs', () => {
-    expect(locs).toHaveLength(52);
+  it('contains exactly 70 URLs', () => {
+    expect(locs).toHaveLength(70);
   });
 
   it('contains the expected URL count for every locale (14 pages + available articles)', () => {

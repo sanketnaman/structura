@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Sun, Moon, Menu, X, ChevronDown } from 'lucide-react';
+import { Sun, Moon, Menu, X, ChevronDown, ChevronRight } from 'lucide-react';
 import type { ThemeMode, UnitSystem } from '../../types/layout';
 import { useViewToPath } from '../../lib/routes';
 import { useLocale } from '../../lib/i18n/context';
@@ -23,13 +23,72 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [calcDropdownOpen, setCalcDropdownOpen] = useState(false);
-  const { t } = useLocale();
+  const [concreteSubOpen, setConcreteSubOpen] = useState(false);
+  const [mobileConcreteOpen, setMobileConcreteOpen] = useState(false);
+  const { t, locale } = useLocale();
   const viewToPath = useViewToPath();
 
-  const isConcrete = activeView === 'concrete' || activeView === 'concrete-slab-calculator';
+  const isConcrete =
+    activeView === 'concrete' ||
+    activeView === 'concrete-hub' ||
+    activeView === 'concrete-slab-calculator' ||
+    activeView === 'concrete-bag-calculator' ||
+    activeView === 'concrete-cost-calculator' ||
+    activeView === 'concrete-footing-calculator' ||
+    activeView === 'concrete-weight-calculator';
   const isBrick = activeView === 'brick' || activeView === 'brick-mortar-calculator';
   const isPaint = activeView === 'paint' || activeView === 'paint-calculator';
   const isCalculators = activeView === 'calculators' || isConcrete || isBrick || isPaint;
+  const concreteHubLabel =
+    locale === 'es'
+      ? 'Centro de concreto'
+      : locale === 'pt'
+        ? 'Central de concreto'
+        : locale === 'fr'
+          ? 'Pôle béton'
+          : locale === 'de'
+            ? 'Beton-Hub'
+            : 'Concrete Hub';
+  const concreteBagShort =
+    locale === 'es'
+      ? 'Sacos de concreto'
+      : locale === 'pt'
+        ? 'Sacos de concreto'
+        : locale === 'fr'
+          ? 'Sacs de béton'
+          : locale === 'de'
+            ? 'Betonsäcke'
+            : 'Concrete Bags';
+  const concreteFootingShort =
+    locale === 'es'
+      ? 'Zapatas y pilares'
+      : locale === 'pt'
+        ? 'Sapatas e tubos'
+        : locale === 'fr'
+          ? 'Semelles et poteaux'
+          : locale === 'de'
+            ? 'Fundamente & Pfosten'
+            : 'Footings & Piers';
+  const concreteWeightShort =
+    locale === 'es'
+      ? 'Peso del concreto'
+      : locale === 'pt'
+        ? 'Peso do concreto'
+        : locale === 'fr'
+          ? 'Poids du béton'
+          : locale === 'de'
+            ? 'Betongewicht'
+            : 'Concrete Weight';
+  const concreteCostShort =
+    locale === 'es'
+      ? 'Costo del concreto'
+      : locale === 'pt'
+        ? 'Custo do concreto'
+        : locale === 'fr'
+          ? 'Coût du béton'
+          : locale === 'de'
+            ? 'Betonkosten'
+            : 'Concrete Cost';
   const isHome = activeView === 'overview' || activeView === 'home';
   const isGuides = activeView === 'guides';
   const isBlog = activeView === 'blog' || activeView === 'blog-article';
@@ -38,6 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
   const closeMenus = () => {
     setMobileMenuOpen(false);
     setCalcDropdownOpen(false);
+    setConcreteSubOpen(false);
   };
 
   return (
@@ -98,7 +158,10 @@ export const Header: React.FC<HeaderProps> = ({
 
               {/* Flyout menu on hover */}
               <div
-                onMouseLeave={() => setCalcDropdownOpen(false)}
+                onMouseLeave={() => {
+                  setCalcDropdownOpen(false);
+                  setConcreteSubOpen(false);
+                }}
                 className={`absolute left-0 top-full pt-2 w-64 transition-all duration-150 ${
                   calcDropdownOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-1'
                 }`}
@@ -107,22 +170,95 @@ export const Header: React.FC<HeaderProps> = ({
                   <Link
                     to={viewToPath('calculators')}
                     onClick={closeMenus}
+                    onMouseEnter={() => setConcreteSubOpen(false)}
                     className="block w-full text-left px-3 py-1.5 rounded-tech text-slate-900 dark:text-white hover:bg-paper-100 dark:hover:bg-charcoal-800 font-medium"
                   >
                     {t('nav.directoryAllTools')}
                   </Link>
                   <div className="h-px bg-paper-200 dark:bg-charcoal-800 my-1" />
-                  <Link
-                    to={viewToPath('concrete-slab-calculator')}
-                    onClick={closeMenus}
-                    className="block w-full text-left px-3 py-1.5 rounded-tech text-slate-700 dark:text-slate-300 hover:bg-paper-100 dark:hover:bg-charcoal-800 flex items-center justify-between"
+
+                  {/* Concrete Hub with cascading sub-navigation */}
+                  <div
+                    className="relative"
+                    onMouseEnter={() => setConcreteSubOpen(true)}
                   >
-                    <span>{t('nav.concreteSlab')}</span>
-                    <span className="text-[10px] font-mono text-emerald-500 font-semibold">3D</span>
-                  </Link>
+                    <Link
+                      to={viewToPath('concrete-hub')}
+                      onClick={closeMenus}
+                      className="block w-full text-left px-3 py-1.5 rounded-tech text-slate-900 dark:text-white hover:bg-paper-100 dark:hover:bg-charcoal-800 flex items-center justify-between font-medium"
+                    >
+                      <span>{concreteHubLabel}</span>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-mono text-accent font-semibold">
+                        <span>5</span>
+                        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                      </span>
+                    </Link>
+
+                    {/* Level-2 Sub-Navigation Panel */}
+                    <div
+                      className={`absolute left-full top-0 pl-1.5 w-64 transition-all duration-150 ${
+                        calcDropdownOpen && concreteSubOpen
+                          ? 'opacity-100 visible translate-x-0'
+                          : 'opacity-0 invisible -translate-x-1 pointer-events-none'
+                      }`}
+                    >
+                      <div className="p-2 rounded-tech bg-white dark:bg-charcoal-900 border border-paper-300 dark:border-charcoal-700 shadow-xl space-y-1 text-caption">
+                        <Link
+                          to={viewToPath('concrete-hub')}
+                          onClick={closeMenus}
+                          className="block w-full text-left px-3 py-1.5 rounded-tech bg-amber-50/70 dark:bg-amber-950/30 text-slate-900 dark:text-white hover:bg-amber-100/70 dark:hover:bg-amber-950/50 flex items-center justify-between font-semibold"
+                        >
+                          <span>{concreteHubLabel}</span>
+                          <span className="text-[10px] font-mono text-accent">5</span>
+                        </Link>
+                        <div className="h-px bg-paper-200 dark:bg-charcoal-800 my-1" />
+                        <Link
+                          to={viewToPath('concrete-slab-calculator')}
+                          onClick={closeMenus}
+                          className="block w-full text-left px-3 py-1.5 rounded-tech text-slate-700 dark:text-slate-300 hover:bg-paper-100 dark:hover:bg-charcoal-800 flex items-center justify-between"
+                        >
+                          <span>{t('nav.concreteSlab')}</span>
+                          <span className="text-[10px] font-mono text-emerald-500 font-semibold">3D</span>
+                        </Link>
+                        <Link
+                          to={viewToPath('concrete-bag-calculator')}
+                          onClick={closeMenus}
+                          className="block w-full text-left px-3 py-1.5 rounded-tech text-slate-700 dark:text-slate-300 hover:bg-paper-100 dark:hover:bg-charcoal-800 flex items-center justify-between"
+                        >
+                          <span>{concreteBagShort}</span>
+                          <span className="text-[10px] font-mono text-emerald-500 font-semibold">3D</span>
+                        </Link>
+                        <Link
+                          to={viewToPath('concrete-footing-calculator')}
+                          onClick={closeMenus}
+                          className="block w-full text-left px-3 py-1.5 rounded-tech text-slate-700 dark:text-slate-300 hover:bg-paper-100 dark:hover:bg-charcoal-800 flex items-center justify-between"
+                        >
+                          <span>{concreteFootingShort}</span>
+                          <span className="text-[10px] font-mono text-emerald-500 font-semibold">3D</span>
+                        </Link>
+                        <Link
+                          to={viewToPath('concrete-weight-calculator')}
+                          onClick={closeMenus}
+                          className="block w-full text-left px-3 py-1.5 rounded-tech text-slate-700 dark:text-slate-300 hover:bg-paper-100 dark:hover:bg-charcoal-800 flex items-center justify-between"
+                        >
+                          <span>{concreteWeightShort}</span>
+                          <span className="text-[10px] font-mono text-emerald-500 font-semibold">3D</span>
+                        </Link>
+                        <Link
+                          to={viewToPath('concrete-cost-calculator')}
+                          onClick={closeMenus}
+                          className="block w-full text-left px-3 py-1.5 rounded-tech text-slate-700 dark:text-slate-300 hover:bg-paper-100 dark:hover:bg-charcoal-800"
+                        >
+                          <span>{concreteCostShort}</span>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+
                   <Link
                     to={viewToPath('brick-mortar-calculator')}
                     onClick={closeMenus}
+                    onMouseEnter={() => setConcreteSubOpen(false)}
                     className="block w-full text-left px-3 py-1.5 rounded-tech text-slate-700 dark:text-slate-300 hover:bg-paper-100 dark:hover:bg-charcoal-800 flex items-center justify-between"
                   >
                     <span>{t('nav.brickMortar')}</span>
@@ -131,6 +267,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <Link
                     to={viewToPath('paint-calculator')}
                     onClick={closeMenus}
+                    onMouseEnter={() => setConcreteSubOpen(false)}
                     className="block w-full text-left px-3 py-1.5 rounded-tech text-slate-700 dark:text-slate-300 hover:bg-paper-100 dark:hover:bg-charcoal-800 flex items-center justify-between"
                   >
                     <span>{t('nav.architecturalPaint')}</span>
@@ -276,17 +413,91 @@ export const Header: React.FC<HeaderProps> = ({
               {t('nav.allCalculatorsDirectory')}
             </NavLink>
             <div className="pl-4 space-y-1 pt-1 border-l-2 border-paper-200 dark:border-charcoal-800 ml-3">
-              <NavLink
-                to={viewToPath('concrete-slab-calculator')}
-                onClick={closeMenus}
-                className={() =>
-                  `block w-full text-left px-2 py-1.5 text-caption rounded-tech ${
-                    isConcrete ? 'text-accent font-semibold' : 'text-slate-600 dark:text-slate-400'
-                  }`
-                }
-              >
-                {t('nav.concreteSlabCalculator')}
-              </NavLink>
+              <div className="flex items-center justify-between gap-2">
+                <NavLink
+                  to={viewToPath('concrete-hub')}
+                  onClick={closeMenus}
+                  className={() =>
+                    `flex-1 text-left px-2 py-1.5 text-caption rounded-tech font-semibold ${
+                      isConcrete ? 'text-accent' : 'text-slate-800 dark:text-slate-200'
+                    }`
+                  }
+                >
+                  {concreteHubLabel} (5)
+                </NavLink>
+                <button
+                  type="button"
+                  onClick={() => setMobileConcreteOpen((open) => !open)}
+                  aria-expanded={mobileConcreteOpen}
+                  aria-label={concreteHubLabel}
+                  className="p-1.5 rounded-tech text-slate-500 hover:bg-paper-100 dark:hover:bg-charcoal-800"
+                >
+                  {mobileConcreteOpen ? (
+                    <ChevronDown className="w-4 h-4" />
+                  ) : (
+                    <ChevronRight className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+              {mobileConcreteOpen && (
+                <div className="pl-3 space-y-0.5 border-l border-paper-200 dark:border-charcoal-800 ml-2">
+                  <NavLink
+                    to={viewToPath('concrete-slab-calculator')}
+                    onClick={closeMenus}
+                    className={() =>
+                      `block w-full text-left px-2 py-1 text-caption rounded-tech ${
+                        activeView === 'concrete-slab-calculator' ? 'text-accent font-semibold' : 'text-slate-600 dark:text-slate-400'
+                      }`
+                    }
+                  >
+                    {t('nav.concreteSlabCalculator')}
+                  </NavLink>
+                  <NavLink
+                    to={viewToPath('concrete-bag-calculator')}
+                    onClick={closeMenus}
+                    className={() =>
+                      `block w-full text-left px-2 py-1 text-caption rounded-tech ${
+                        activeView === 'concrete-bag-calculator' ? 'text-accent font-semibold' : 'text-slate-600 dark:text-slate-400'
+                      }`
+                    }
+                  >
+                    {concreteBagShort}
+                  </NavLink>
+                  <NavLink
+                    to={viewToPath('concrete-footing-calculator')}
+                    onClick={closeMenus}
+                    className={() =>
+                      `block w-full text-left px-2 py-1 text-caption rounded-tech ${
+                        activeView === 'concrete-footing-calculator' ? 'text-accent font-semibold' : 'text-slate-600 dark:text-slate-400'
+                      }`
+                    }
+                  >
+                    {concreteFootingShort}
+                  </NavLink>
+                  <NavLink
+                    to={viewToPath('concrete-weight-calculator')}
+                    onClick={closeMenus}
+                    className={() =>
+                      `block w-full text-left px-2 py-1 text-caption rounded-tech ${
+                        activeView === 'concrete-weight-calculator' ? 'text-accent font-semibold' : 'text-slate-600 dark:text-slate-400'
+                      }`
+                    }
+                  >
+                    {concreteWeightShort}
+                  </NavLink>
+                  <NavLink
+                    to={viewToPath('concrete-cost-calculator')}
+                    onClick={closeMenus}
+                    className={() =>
+                      `block w-full text-left px-2 py-1 text-caption rounded-tech ${
+                        activeView === 'concrete-cost-calculator' ? 'text-accent font-semibold' : 'text-slate-600 dark:text-slate-400'
+                      }`
+                    }
+                  >
+                    {concreteCostShort}
+                  </NavLink>
+                </div>
+              )}
               <NavLink
                 to={viewToPath('brick-mortar-calculator')}
                 onClick={closeMenus}
